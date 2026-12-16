@@ -134,7 +134,10 @@
   "odds_src": "oddsapi:18",
   "low_data": false,
   "espn_id": "401932163",
-  "result": null,
+  "result": [
+   1,
+   0
+  ],
   "canli": [
    {
     "cp": "İY",
@@ -167,7 +170,7 @@
      "1"
     ],
     "prob": 0.732,
-    "hit": null
+    "hit": true
    },
    {
     "cp": "70'",
@@ -200,9 +203,14 @@
      2.5
     ],
     "prob": 0.836,
-    "hit": null
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": true,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "eng.league_cup",
@@ -241,7 +249,10 @@
   "odds_src": "oddsapi:18",
   "low_data": false,
   "espn_id": "401932187",
-  "result": null,
+  "result": [
+   4,
+   2
+  ],
   "kontrol": true,
   "bahis": {
    "1": 2.04,
@@ -283,8 +294,48 @@
     ],
     "prob": 0.763,
     "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     4,
+     1
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 16,
+      "sot": 4,
+      "poss": 43.7,
+      "corners": 3
+     },
+     "away": {
+      "shots": 13,
+      "sot": 4,
+      "poss": 56.3,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     1.65,
+     1.41
+    ],
+    "kind": [
+     "next",
+     "0",
+     4,
+     1
+    ],
+    "prob": 0.443,
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -323,7 +374,10 @@
   "odds_src": "oddsapi:13",
   "low_data": false,
   "espn_id": "401938081",
-  "result": null,
+  "result": [
+   0,
+   5
+  ],
   "kontrol": true,
   "bahis": {
    "1": 25.94,
@@ -362,9 +416,49 @@
      1.5
     ],
     "prob": 0.882,
-    "hit": null
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     3
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 34.6,
+      "corners": 3
+     },
+     "away": {
+      "shots": 16,
+      "sot": 8,
+      "poss": 65.4,
+      "corners": 4
+     }
+    },
+    "xg_live": [
+     0.63,
+     3.54
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     3
+    ],
+    "prob": 0.569,
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -403,7 +497,10 @@
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938084",
-  "result": null,
+  "result": [
+   1,
+   2
+  ],
   "kontrol": true,
   "bahis": {
    "1": 3.99,
@@ -444,9 +541,49 @@
      0.5
     ],
     "prob": 0.833,
-    "hit": null
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     0
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 9,
+      "sot": 5,
+      "poss": 46.4,
+      "corners": 5
+     },
+     "away": {
+      "shots": 13,
+      "sot": 6,
+      "poss": 53.6,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     1.46,
+     2.0
+    ],
+    "kind": [
+     "next",
+     "0",
+     1,
+     0
+    ],
+    "prob": 0.397,
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -485,7 +622,10 @@
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938067",
-  "result": null,
+  "result": [
+   2,
+   1
+  ],
   "kontrol": true,
   "bahis": {
    "1": 5.07,
@@ -527,8 +667,48 @@
     ],
     "prob": 0.725,
     "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     2,
+     1
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 5,
+      "sot": 1,
+      "poss": 34.9,
+      "corners": 3
+     },
+     "away": {
+      "shots": 11,
+      "sot": 3,
+      "poss": 65.1,
+      "corners": 4
+     }
+    },
+    "xg_live": [
+     0.75,
+     1.61
+    ],
+    "kind": [
+     "next",
+     "0",
+     2,
+     1
+    ],
+    "prob": 0.533,
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -567,7 +747,10 @@
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938069",
-  "result": null,
+  "result": [
+   1,
+   2
+  ],
   "kontrol": true,
   "bahis": {
    "1": 4.78,
@@ -608,9 +791,49 @@
      1.5
     ],
     "prob": 0.788,
-    "hit": null
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     1
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 11,
+      "sot": 3,
+      "poss": 36.8,
+      "corners": 0
+     },
+     "away": {
+      "shots": 15,
+      "sot": 5,
+      "poss": 63.2,
+      "corners": 6
+     }
+    },
+    "xg_live": [
+     1.06,
+     1.87
+    ],
+    "kind": [
+     "next",
+     "0",
+     1,
+     1
+    ],
+    "prob": 0.458,
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "ita.coppa_italia",
@@ -649,7 +872,10 @@
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401912251",
-  "result": null,
+  "result": [
+   1,
+   1
+  ],
   "kontrol": true,
   "bahis": {
    "1": 1.94,
@@ -690,9 +916,54 @@
      1.5
     ],
     "prob": 0.83,
-    "hit": null
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     1
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 13,
+      "sot": 6,
+      "poss": 58.4,
+      "corners": 8
+     },
+     "away": {
+      "shots": 12,
+      "sot": 5,
+      "poss": 41.6,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     2.06,
+     1.38
+    ],
+    "kind": [
+     "next",
+     "0",
+     0,
+     1
+    ],
+    "prob": 0.4,
+    "hit": false
    }
-  ]
+  ],
+  "final": [
+   1,
+   1
+  ],
+  "final_note": "pen.",
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "ned.cup",
@@ -731,7 +1002,10 @@
   "odds_src": "espn",
   "low_data": false,
   "espn_id": "401932557",
-  "result": null,
+  "result": [
+   3,
+   0
+  ],
   "kontrol": true,
   "bahis": {
    "1": 1.07,
@@ -770,8 +1044,48 @@
      0.5
     ],
     "prob": 0.873,
-    "hit": null
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     3,
+     0
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 21,
+      "sot": 7,
+      "poss": 74.6,
+      "corners": 6
+     },
+     "away": {
+      "shots": 2,
+      "sot": 1,
+      "poss": 25.4,
+      "corners": 0
+     }
+    },
+    "xg_live": [
+     3.45,
+     0.75
+    ],
+    "kind": [
+     "next",
+     "1",
+     3,
+     0
+    ],
+    "prob": 0.554,
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": true,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  }
 ]
