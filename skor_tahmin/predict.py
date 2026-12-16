@@ -5,7 +5,7 @@ import difflib
 
 import numpy as np
 
-from .model import DixonColes, blend_matrix, market_probs, outcome_probs
+from .model import DixonColes, blend_matrix, market_matrix, market_probs, outcome_probs
 
 
 def match_team(name: str, teams: list[str]) -> str:
@@ -49,6 +49,39 @@ def tier_of(p_max: float) -> tuple[str, str]:
     return TIERS[-1][1], TIERS[-1][2]
 
 
+def summarize(m: np.ndarray, lh: float, la: float, p_model=None, p_market=None) -> dict:
+    """Skor matrisinden tahmin özeti (skor, 1X2, alt/üst, KG, güven)."""
+    p = outcome_probs(m)
+    flat = sorted(((m[i, j], i, j) for i in range(m.shape[0]) for j in range(m.shape[1])), reverse=True)
+    g = np.arange(m.shape[0])
+    return {
+        "xg_home": lh, "xg_away": la,
+        "p_home": p[0], "p_draw": p[1], "p_away": p[2],
+        "p_model": p_model if p_model is not None else p, "p_market": p_market,
+        "score": pick_score(m),
+        "top_scores": [(i, j, float(pr)) for pr, i, j in flat[:5]],
+        "over25": float(m[(g[:, None] + g[None, :]) >= 3].sum()),
+        "btts": float(m[1:, 1:].sum()),
+        "matrix": m,
+        "pick": "1X2"[int(np.argmax(p))],
+        "tier": tier_of(float(p.max()))[0],
+        "low_data": False,
+    }
+
+
+def predict_market(odds: dict) -> dict | None:
+    """Yalnız oranlardan tahmin (oranlar marjdan arındırılır)."""
+    pm = market_probs(odds.get("H"), odds.get("D"), odds.get("A"))
+    if pm is None:
+        return None
+    p_over = None
+    if odds.get("O") and odds.get("U"):
+        io, iu = 1 / odds["O"], 1 / odds["U"]
+        p_over = io / (io + iu)
+    m, lh, la = market_matrix(pm, p_over)
+    return summarize(m, lh, la, None, pm)
+
+
 def predict_match(model: DixonColes, home: str, away: str, odds: dict | None = None,
                   market_w: float | None = None) -> dict:
     home = match_team(home, model.teams)
@@ -65,26 +98,9 @@ def predict_match(model: DixonColes, home: str, away: str, odds: dict | None = N
         m = blend_matrix(m, target)
     p = outcome_probs(m)
 
-    flat = [(m[i, j], i, j) for i in range(m.shape[0]) for j in range(m.shape[1])]
-    flat.sort(reverse=True)
-    g = np.arange(m.shape[0])
-    total = g[:, None] + g[None, :]
-    over25 = float(m[total >= 3].sum())
-    btts = float(m[1:, 1:].sum())
-
-    res = {
-        "home": home, "away": away,
-        "xg_home": lh, "xg_away": la,
-        "p_home": p[0], "p_draw": p[1], "p_away": p[2],
-        "p_model": p_model, "p_market": pm,
-        "score": pick_score(m),
-        "top_scores": [(i, j, float(pr)) for pr, i, j in flat[:5]],
-        "over25": over25, "btts": btts,
-        "matrix": m,
-        "pick": "1X2"[int(np.argmax(p))],
-        "tier": tier_of(float(p.max()))[0],
-        "low_data": min(model.n_matches.get(home, 0), model.n_matches.get(away, 0)) < 8,
-    }
+    res = summarize(m, lh, la, p_model, pm)
+    res.update({"home": home, "away": away,
+                "low_data": min(model.n_matches.get(home, 0), model.n_matches.get(away, 0)) < 8})
     # Değer (value) kontrolü: olasılık * oran > 1
     if odds and all(k in odds and odds[k] and odds[k] > 1 for k in ("H", "D", "A")):
         res["value"] = {k: p[n] * odds[k] - 1 for n, k in enumerate(("H", "D", "A"))}

@@ -1,7 +1,9 @@
 # Skor Tahmin
 
 Süper Lig ve 7 Avrupa ligi (Premier League, La Liga, Bundesliga, Serie A, Ligue 1,
-Eredivisie, Liga Portugal) için maç skoru tahmin programı.
+Eredivisie, Liga Portugal) için maç skoru tahmin programı. Bu ülkelerin kupaları ile
+Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçları da tahmin edilir (en az bir
+takımı bu 8 ligden olan maçlar). Türkiye Kupası veri kaynağında olmadığı için yok.
 
 ## Kurulum ve kullanım
 
@@ -58,8 +60,8 @@ güncel oranlarla yeniden hesaplanıp gönderilir.
 | Kaynak | Ne alıyoruz | Neden |
 |---|---|---|
 | football-data.co.uk `mmz4281/<sezon>/<lig>.csv` | Son 4 sezonun sonuçları, şutlar, isabetli şutlar, 10+ bahis şirketinin oranları | Ücretsiz, API anahtarı yok, Süper Lig dahil, düzenli güncelleniyor |
-| ESPN skor servisi (`site.api.espn.com`) | Fikstür (haftalar öncesinden) ve maç sonuçları (maç biter bitmez) | football-data fikstürü maçlara ancak 1-2 gün kala yayınlıyor, sonuçları da geç giriyor |
-| football-data.co.uk `fixtures.csv` | Yaklaşan maçların bahis oranları | Maç listede varsa oranlar modelle harmanlanır; yoksa yalnız model kullanılır |
+| ESPN skor servisi (`site.api.espn.com`) | Lig, kupa ve Avrupa fikstürü (haftalar öncesinden), sonuçlar (maç biter bitmez), DraftKings oranları | football-data fikstürü maçlara ancak 1-2 gün kala yayınlıyor, kupaları hiç kapsamıyor |
+| football-data.co.uk `fixtures.csv` | Lig maçlarının bahis oranları (çok şirketin ortalaması) | Varsa öncelikli; yoksa ESPN oranları kullanılır |
 
 ESPN ve football-data takım adlarını farklı yazar ("Istanbul Basaksehir" / "Buyuksehyr").
 Eşleşme tablosu `skor_tahmin/isimler.json` dosyasındadır ve geçmiş maçların tarih + skor
@@ -83,7 +85,12 @@ benzerlikle eşleştirmeye çalışır ve çıktıda uyarı verir.
    faktörünü biraz törpüler.
 4. **Piyasa harmanı.** Maçın oranı varsa marjı temizlenmiş piyasa olasılığı modelle
    harmanlanır. Skor matrisi yeni 1X2 olasılıklarına göre yeniden ölçeklenir.
-5. **Çıktılar.** Tahmini skor (en olası sonucun içindeki en olası skor), xG, 1/X/2,
+5. **Kupa ve Avrupa maçları.** İki takım aynı ligdense lig modeli + oranlar kullanılır.
+   Farklı liglerden ya da alt ligden bir takım varsa model iki takımı karşılaştıramaz:
+   bu durumda skor dağılımı yalnız oranlardan çıkarılır (1X2 ve 2.5 Alt/Üst oranlarını
+   tutturan gol beklentileri bulunur). Mesajda 📈 ile işaretlenir. Kupa tahminleri ve
+   karnesi 90 dakikaya göredir; uzatmaya giden maçta karnede son skor ayrıca gösterilir.
+6. **Çıktılar.** Tahmini skor (en olası sonucun içindeki en olası skor), xG, 1/X/2,
    2.5 Üst, KG Var, en olası 4 skor ve oranlar verildiyse "değerli" görünen seçenek.
 
 Bütün parametreler (xi, α, piyasa ağırlığı) bir önceki sezonda ayarlanır ve sonraki

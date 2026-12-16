@@ -165,3 +165,25 @@ def blend_matrix(m: np.ndarray, target: np.ndarray) -> np.ndarray:
     out[np.diag_indices_from(m)] *= target[1] / max(cur[1], 1e-12)
     out[iu] *= target[2] / max(cur[2], 1e-12)
     return out / out.sum()
+
+
+def market_matrix(p1x2: np.ndarray, p_over: float | None = None, rho: float = -0.03):
+    """Yalnız oranlardan skor matrisi: 1X2 (ve varsa 2.5 Üst) olasılıklarını en iyi
+    karşılayan ev/deplasman gol beklentisi bulunur. (Takımları karşılaştıracak
+    lig verisi olmayan maçlar için.)"""
+    p1x2 = np.asarray(p1x2, float)
+
+    def loss(x):
+        lh, la = np.exp(x)
+        m = score_matrix(lh, la, rho)
+        err = np.sum((outcome_probs(m) - p1x2) ** 2)
+        if p_over is not None:
+            g = np.arange(m.shape[0])
+            err += (m[(g[:, None] + g[None, :]) >= 3].sum() - p_over) ** 2
+        return err
+
+    best = min((minimize(loss, x0, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-9})
+                for x0 in ([0.4, 0.1], [0.1, 0.4], [0.9, -0.5], [-0.5, 0.9])), key=lambda r: r.fun)
+    lh, la = np.exp(best.x)
+    m = blend_matrix(score_matrix(lh, la, rho), p1x2)
+    return m, float(lh), float(la)

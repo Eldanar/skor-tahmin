@@ -1,7 +1,12 @@
 """Günlük tahmin mesajı + sonuçlanan maçların karnesi.
 
-Tahminler tahminler/YYYY-MM-DD.json dosyalarında saklanır (Türkiye saatine göre maç günü). Karne, sonucu açıklanmış ama henüz puanlanmamış tahminleri
-football-data.co.uk sonuçlarıyla karşılaştırır.
+Tahminler tahminler/YYYY-MM-DD.json dosyalarında saklanır (Türkiye saatine göre maç günü).
+Fikstür ve sonuçlar ESPN'den; bahis oranları önce football-data.co.uk'den (çok şirketin
+ortalaması), yoksa ESPN'den (DraftKings) alınır.
+
+Lig maçları: Dixon-Coles modeli + oranlar.
+Kupa / Avrupa maçları: iki takım aynı ligdense model + oranlar; değilse (farklı ligler,
+alt lig takımı) yalnız oranlardan skor dağılımı. Kupa tahminleri 90 dakika içindir.
 """
 from __future__ import annotations
 
@@ -14,23 +19,34 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from . import espn
+from .adlar import display
 from .data import load_fixtures, load_league
 from .leagues import LEAGUES, current_season_end_year
 from .model import DixonColes, Params
-from .predict import TIERS, predict_match
+from .predict import TIERS, predict_market, predict_match
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "tahminler"
 TR = ZoneInfo("Europe/Istanbul")
 UK = ZoneInfo("Europe/London")
 FLAGS = {"T1": "🇹🇷", "E0": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "SP1": "🇪🇸", "D1": "🇩🇪", "I1": "🇮🇹", "F1": "🇫🇷", "N1": "🇳🇱", "P1": "🇵🇹"}
+ORDER = list(LEAGUES) + list(espn.CUPS)
 ICON = {name: icon for _, name, icon in TIERS}
 TIER_ORDER = {name: i for i, (_, name, _) in enumerate(TIERS)}
-FOOTER = "🟢 yüksek güven  🟡 orta  ⚪ düşük\n<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"
+MARKET_ICON = "📈"
+DONE_STATUSES = ("STATUS_FINAL_AET", "STATUS_FINAL_PEN")
+CANCEL_STATUSES = ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED")
 
 
 def today_tr() -> dt.date:
     return dt.datetime.now(TR).date()
+
+
+def comp_title(key: str) -> tuple[str, str]:
+    if key in LEAGUES:
+        return FLAGS.get(key, ""), LEAGUES[key]
+    name, flag = espn.CUPS.get(key, (key, "⚽"))
+    return flag, name
 
 
 def _tr_kickoff(date: pd.Timestamp, time_str) -> tuple[dt.date, str]:
@@ -47,105 +63,90 @@ def _e(s) -> str:
     return html.escape(str(s), quote=False)
 
 
-# ------------------------------------------------------------------ tahmin
+def _num(v):
+    return None if v is None or (isinstance(v, float) and pd.isna(v)) else v
+
+
+def _record(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, time_tr: str,
+            home: str, away: str, home_disp: str, away_disp: str, r: dict,
+            odds: dict | None, source: str, espn_id: str | None, cup: bool) -> dict:
+    return {
+        "div": comp, "slug": slug, "cup": cup, "source": source,
+        "date": date_uk.isoformat(), "date_tr": date_tr.isoformat(), "time_tr": time_tr,
+        "home": home, "away": away, "home_disp": home_disp, "away_disp": away_disp,
+        "score": list(r["score"]), "pick": r["pick"], "tier": r["tier"],
+        "p": [round(float(x), 4) for x in (r["p_home"], r["p_draw"], r["p_away"])],
+        "over25": round(r["over25"], 4), "btts": round(r["btts"], 4),
+        "xg": [round(r["xg_home"], 2), round(r["xg_away"], 2)],
+        "odds": [round(float(odds[k]), 2) for k in "HDA"] if odds else None,
+        "low_data": bool(r.get("low_data")),
+        "espn_id": espn_id,
+        "result": None,
+    }
+
+
+class Models:
+    """Lig modellerini bir kez kurup paylaşır."""
+
+    def __init__(self, p: Params, ref_date: pd.Timestamp | None = None,
+                 history: dict[str, pd.DataFrame] | None = None):
+        self.p, self.ref, self.history, self._m = p, ref_date, history, {}
+
+    def __getitem__(self, div: str) -> DixonColes:
+        if div not in self._m:
+            hist = self.history[div] if self.history else load_league(div)
+            ref = self.ref or pd.Timestamp(today_tr())
+            self._m[div] = DixonColes(self.p).fit(hist[hist["Date"] < ref], ref_date=ref)
+        return self._m[div]
+
+
+# ------------------------------------------------------------- lig maçları
 def predict_rows(rows: pd.DataFrame, p: Params, ref_date: pd.Timestamp | None = None,
-                 history: dict[str, pd.DataFrame] | None = None) -> list[dict]:
-    """Fikstür satırlarını tahmin edip kaydedilecek sözlüklere çevirir."""
-    out, models = [], {}
+                 history: dict[str, pd.DataFrame] | None = None, models: Models | None = None) -> list[dict]:
+    """Lig fikstür satırlarını (football-data biçimi) tahmin edip kayıtlara çevirir."""
+    models = models or Models(p, ref_date, history)
+    out = []
     for _, g in rows.iterrows():
         div = g["Div"]
-        if div not in models:
-            hist = history[div] if history else load_league(div)
-            ref = ref_date or pd.Timestamp(today_tr())
-            models[div] = DixonColes(p).fit(hist[hist["Date"] < ref], ref_date=ref)
-        odds = {"H": g.get("AvgH"), "D": g.get("AvgD"), "A": g.get("AvgA")}
-        odds = odds if all(pd.notna(v) for v in odds.values()) else None
+        odds = {"H": _num(g.get("AvgH")), "D": _num(g.get("AvgD")), "A": _num(g.get("AvgA"))}
+        odds = odds if all(v is not None for v in odds.values()) else None
         try:
             r = predict_match(models[div], g["HomeTeam"], g["AwayTeam"], odds)
         except KeyError as e:
             print(f"[atlandı] {e}")
             continue
         d_tr, t_tr = _tr_kickoff(g["Date"], g.get("Time"))
-        out.append({
-            "div": div, "date": g["Date"].strftime("%Y-%m-%d"), "date_tr": d_tr.isoformat(), "time_tr": t_tr,
-            "home": r["home"], "away": r["away"],
-            "score": list(r["score"]), "pick": r["pick"], "tier": r["tier"],
-            "p": [round(float(x), 4) for x in (r["p_home"], r["p_draw"], r["p_away"])],
-            "over25": round(r["over25"], 4), "btts": round(r["btts"], 4),
-            "xg": [round(r["xg_home"], 2), round(r["xg_away"], 2)],
-            "odds": [round(float(odds[k]), 2) for k in "HDA"] if odds else None,
-            "low_data": bool(r["low_data"]),
-            "espn_id": g.get("espn_id") if isinstance(g.get("espn_id"), str) else None,
-            "result": None,
-        })
+        eid = g.get("espn_id")
+        out.append(_record(
+            comp=div, slug=espn.SLUGS.get(div), date_uk=g["Date"].date(), date_tr=d_tr, time_tr=t_tr,
+            home=r["home"], away=r["away"],
+            home_disp=display(div, r["home"], _num(g.get("HomeEspn"))),
+            away_disp=display(div, r["away"], _num(g.get("AwayEspn"))),
+            r=r, odds=odds, source="model+oran" if odds else "model",
+            espn_id=eid if isinstance(eid, str) else None, cup=False))
     return out
 
 
-def save_predictions(preds: list[dict]) -> list[Path]:
-    """Maç tarihine göre dosyalara yazar; puanlanmış kayıtlara dokunmaz."""
-    STORE.mkdir(exist_ok=True)
-    by_day: dict[str, list[dict]] = {}
-    for x in preds:
-        by_day.setdefault(x["date_tr"], []).append(x)
-    paths = []
-    for day, items in by_day.items():
-        path = STORE / f"{day}.json"
-        old = json.loads(path.read_text()) if path.exists() else []
-        key = lambda x: (x["div"], x["home"], x["away"])
-        merged = {key(x): x for x in old}
-        for x in items:
-            if key(x) not in merged or merged[key(x)].get("result") is None:
-                merged[key(x)] = x
-        path.write_text(json.dumps(sorted(merged.values(), key=lambda x: (x["time_tr"], x["div"])),
-                                   ensure_ascii=False, indent=1))
-        paths.append(path)
-    return paths
-
-
-def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") -> str:
-    head = f"⚽ <b>Günün Tahminleri — {day:%d.%m.%Y}</b>"
-    if not preds:
-        return head + "\n\nBugün takip edilen liglerde maç yok (ya da fikstür henüz yayınlanmadı)."
-    shown = [x for x in preds if TIER_ORDER[x["tier"]] <= TIER_ORDER[min_tier]]
-    parts = [head]
-    for div in LEAGUES:
-        games = sorted([x for x in shown if x["div"] == div], key=lambda x: x["time_tr"])
-        if not games:
-            continue
-        lines = [f"{FLAGS.get(div, '')} <b>{_e(LEAGUES[div])}</b>"]
-        for x in games:
-            p1, px, p2 = (round(100 * v) for v in x["p"])
-            lines.append(
-                f"{ICON[x['tier']]} {x['time_tr']}  {_e(x['home'])} <b>{x['score'][0]}-{x['score'][1]}</b> {_e(x['away'])}\n"
-                f"      1 %{p1} · X %{px} · 2 %{p2} | 2.5Ü %{round(100*x['over25'])} | KG %{round(100*x['btts'])}"
-                + ("  ⚠️ az veri" if x["low_data"] else ""))
-        parts.append("\n".join(lines))
-    hidden = len(preds) - len(shown)
-    if hidden:
-        parts.append(f"<i>{hidden} maç güven eşiğinin altında kaldığı için gösterilmedi.</i>")
-    parts.append(FOOTER)
-    return "\n\n".join(parts)
-
-
-def _espn_day(div: str, day: dt.date, cache: dict) -> list[dict]:
+def _espn_day(key: str, day: dt.date, cache: dict) -> list[dict]:
     """ESPN günü ABD saatine göre olduğu için komşu günlerle birlikte çekip kimliğe göre birleştirir."""
     out = {}
     for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
-        if (div, d) not in cache:
-            cache[(div, d)] = espn.events(div, d)
-        for e in cache[(div, d)]:
+        if (key, d) not in cache:
+            cache[(key, d)] = espn.events(key, d)
+        for e in cache[(key, d)]:
             out[e["id"]] = e
     return list(out.values())
 
 
-def fixtures_for(day: dt.date) -> pd.DataFrame:
-    """Günün maçları: ESPN'den (Türkiye saatine göre o gün), oranlar football-data'dan."""
+def fixtures_for(day: dt.date, cache: dict | None = None) -> pd.DataFrame:
+    """Günün lig maçları: ESPN'den; oranlar football-data'dan, yoksa ESPN'den."""
+    cache = {} if cache is None else cache
     try:
-        odds = load_fixtures(list(LEAGUES), refresh_hours=1)
-    except Exception as e:  # oran yoksa da tahmin yapılır
-        print(f"[uyarı] football-data fikstür/oran alınamadı: {e}")
-        odds = pd.DataFrame()
-    names, rows, cache = espn.load_names(), [], {}
+        fdx = load_fixtures(list(LEAGUES), refresh_hours=1)
+    except Exception as e:
+        print(f"[uyarı] football-data oranları alınamadı: {e}")
+        fdx = pd.DataFrame()
+    names, rows = espn.load_names(), []
     for div in LEAGUES:
         try:
             evs = _espn_day(div, day, cache)
@@ -168,23 +169,138 @@ def fixtures_for(day: dt.date) -> pd.DataFrame:
                 print(f"[uyarı] benzerlikle eşleşti: {e['home_espn']}→{h}, {e['away_espn']}→{a}")
             uk = e["kickoff"].tz_convert(UK)
             row = {"Div": div, "Date": pd.Timestamp(uk.date()), "Time": uk.strftime("%H:%M"),
-                   "HomeTeam": h, "AwayTeam": a, "espn_id": e["id"]}
-            if not odds.empty:
-                m = odds[(odds["Div"] == div) & (odds["HomeTeam"] == h) & (odds["AwayTeam"] == a)]
-                if not m.empty:
-                    for c in ("AvgH", "AvgD", "AvgA"):
-                        row[c] = m.iloc[0].get(c)
+                   "HomeTeam": h, "AwayTeam": a, "espn_id": e["id"],
+                   "HomeEspn": e["home_espn"], "AwayEspn": e["away_espn"]}
+            m = fdx[(fdx["Div"] == div) & (fdx["HomeTeam"] == h) & (fdx["AwayTeam"] == a)] if not fdx.empty else fdx
+            if not m.empty and pd.notna(m.iloc[0].get("AvgH")):
+                row.update({c: m.iloc[0].get(c) for c in ("AvgH", "AvgD", "AvgA")})
+            elif e.get("odds") and e["odds"].get("H"):
+                row.update({"AvgH": e["odds"]["H"], "AvgD": e["odds"]["D"], "AvgA": e["odds"]["A"]})
             rows.append(row)
     if rows:
         return pd.DataFrame(rows)
     # ESPN tamamen başarısız olursa football-data fikstürüne dön
-    return odds[odds["Div"].isin(list(LEAGUES))] if not odds.empty else odds
+    return fdx[fdx["Div"].isin(list(LEAGUES))] if not fdx.empty else fdx
+
+
+# ------------------------------------------------------ kupa / Avrupa maçları
+def _team_index() -> dict[str, tuple[str, str]]:
+    """ESPN adı -> (lig, football-data adı), takip edilen 8 lig için."""
+    return {en: (div, fd) for div, m in espn.load_names().items() for en, fd in m.items()}
+
+
+def cup_predictions(day: dt.date, models: Models, cache: dict | None = None) -> list[dict]:
+    """Kupa ve Avrupa maçları. En az bir takımı takip edilen liglerden olanlar alınır."""
+    cache = {} if cache is None else cache
+    idx, out = _team_index(), []
+    for slug in espn.CUPS:
+        try:
+            evs = _espn_day(slug, day, cache)
+        except Exception as e:
+            print(f"[uyarı] ESPN {slug} alınamadı: {e}")
+            continue
+        for e in evs:
+            if e["kickoff"].tz_convert(TR).date() != day or e["state"] != "pre":
+                continue
+            hk, ak = idx.get(e["home_espn"]), idx.get(e["away_espn"])
+            if not hk and not ak:
+                continue  # iki takım da takip edilen liglerin dışında
+            odds = e.get("odds") if e.get("odds") and e["odds"].get("H") else None
+            r, source = None, None
+            if hk and ak and hk[0] == ak[0]:
+                try:
+                    r = predict_match(models[hk[0]], hk[1], ak[1], odds)
+                    source = "model+oran" if odds else "model"
+                except KeyError:
+                    r = None
+            if r is None and odds:
+                r, source = predict_market(odds), "oran"
+            if r is None:
+                print(f"[atlandı] oran yok ve iki takım aynı takip edilen ligden değil: {e['home_espn']} - {e['away_espn']}")
+                continue
+            uk = e["kickoff"].tz_convert(UK)
+            tr = e["kickoff"].tz_convert(TR)
+            out.append(_record(
+                comp=slug, slug=slug, date_uk=uk.date(), date_tr=tr.date(), time_tr=tr.strftime("%H:%M"),
+                home=hk[1] if hk else e["home_espn"], away=ak[1] if ak else e["away_espn"],
+                home_disp=display(hk[0] if hk else None, hk[1] if hk else None, e["home_espn"]),
+                away_disp=display(ak[0] if ak else None, ak[1] if ak else None, e["away_espn"]),
+                r=r, odds=odds, source=source, espn_id=e["id"], cup=True))
+    return out
+
+
+# ------------------------------------------------------------ kayıt / mesaj
+def save_predictions(preds: list[dict]) -> list[Path]:
+    """Maç tarihine göre dosyalara yazar; puanlanmış kayıtlara dokunmaz."""
+    STORE.mkdir(exist_ok=True)
+    by_day: dict[str, list[dict]] = {}
+    for x in preds:
+        by_day.setdefault(x["date_tr"], []).append(x)
+    paths = []
+    for day, items in by_day.items():
+        path = STORE / f"{day}.json"
+        old = json.loads(path.read_text()) if path.exists() else []
+        key = lambda x: (x["div"], x["home"], x["away"])
+        merged = {key(x): x for x in old}
+        for x in items:
+            if key(x) not in merged or merged[key(x)].get("result") is None:
+                merged[key(x)] = x
+        path.write_text(json.dumps(sorted(merged.values(), key=lambda x: (x["time_tr"], x["div"])),
+                                   ensure_ascii=False, indent=1))
+        paths.append(path)
+    return paths
+
+
+def _names(x: dict) -> tuple[str, str]:
+    div = x["div"] if x["div"] in LEAGUES else None
+    return (x.get("home_disp") or display(div, x["home"]), x.get("away_disp") or display(div, x["away"]))
+
+
+def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") -> str:
+    head = f"⚽ <b>Günün Tahminleri — {day:%d.%m.%Y}</b>"
+    if not preds:
+        return head + "\n\nBugün takip edilen lig ve kupalarda maç yok."
+    shown = [x for x in preds if TIER_ORDER[x["tier"]] <= TIER_ORDER[min_tier]]
+    parts = [head]
+    for key in ORDER:
+        games = sorted([x for x in shown if x["div"] == key], key=lambda x: x["time_tr"])
+        if not games:
+            continue
+        flag, name = comp_title(key)
+        lines = [f"{flag} <b>{_e(name)}</b>"]
+        for x in games:
+            h, a = _names(x)
+            p1, px, p2 = (round(100 * v) for v in x["p"])
+            mark = f" {MARKET_ICON}" if x.get("source") == "oran" else ""
+            lines.append(
+                f"{ICON[x['tier']]} {x['time_tr']}  {_e(h)} <b>{x['score'][0]}-{x['score'][1]}</b> {_e(a)}{mark}\n"
+                f"      1 %{p1} · X %{px} · 2 %{p2} | 2.5Ü %{round(100*x['over25'])} | KG %{round(100*x['btts'])}"
+                + ("  ⚠️ az veri" if x["low_data"] else ""))
+        parts.append("\n".join(lines))
+    hidden = len(preds) - len(shown)
+    if hidden:
+        parts.append(f"<i>{hidden} maç güven eşiğinin altında kaldığı için gösterilmedi.</i>")
+    legend = ["🟢 yüksek güven  🟡 orta  ⚪ düşük"]
+    if any(x.get("source") == "oran" for x in shown):
+        legend.append(f"{MARKET_ICON} takımlar farklı liglerden/alt ligden: yalnız oranlardan hesaplandı")
+    if any(x.get("cup") for x in shown):
+        legend.append("Kupa maçlarında tahmin 90 dakika içindir (uzatma/penaltı hariç).")
+    legend.append("<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>")
+    parts.append("\n".join(legend))
+    return "\n\n".join(parts)
+
+
+def predict_day(p: Params, day: dt.date) -> list[dict]:
+    cache, models = {}, Models(p)
+    fx = fixtures_for(day, cache)
+    preds = predict_rows(fx, p, models=models) if not fx.empty else []
+    preds += cup_predictions(day, models, cache)
+    return preds
 
 
 def run_daily(p: Params, day: dt.date | None = None, min_tier: str = "düşük") -> str:
     day = day or today_tr()
-    fx = fixtures_for(day)
-    preds = predict_rows(fx, p) if not fx.empty else []
+    preds = predict_day(p, day)
     if preds:
         save_predictions(preds)
     todays = [x for x in preds if x["date_tr"] == day.isoformat()]
@@ -204,6 +320,39 @@ def _grade(x: dict, hg: int, ag: int) -> None:
     x["hit_btts"] = (x["btts"] > 0.5) == (hg > 0 and ag > 0)
 
 
+def _grade_espn(x: dict, cache: dict) -> bool:
+    """ESPN sonucuyla puanlar. Değişiklik olduysa True."""
+    key = x.get("slug") or espn.SLUGS.get(x["div"]) or x["div"]
+    try:
+        evs = _espn_day(key, dt.date.fromisoformat(x["date_tr"]), cache)
+        e = next((e for e in evs if e["id"] == x["espn_id"]), None)
+    except Exception as err:
+        print(f"[uyarı] ESPN sonucu alınamadı: {err}")
+        return False
+    if not e:
+        return False
+    if e["status"] in CANCEL_STATUSES:
+        x["iptal"] = e["status"]
+        return True
+    if not e["completed"] or e["hg"] is None:
+        return False
+    if e["status"] in DONE_STATUSES:  # uzatma/penaltı: 90 dakika skorunu bul
+        try:
+            rs = espn.regulation_score(key, e["id"], e["home_espn"], e["away_espn"])
+        except Exception as err:
+            print(f"[uyarı] 90 dk skoru alınamadı: {err}")
+            return False
+        if rs is None:
+            x["iptal"] = "90dk-skoru-belirsiz"
+            return True
+        _grade(x, *rs)
+        x["final"] = [e["hg"], e["ag"]]
+        x["final_note"] = "pen." if e["status"] == "STATUS_FINAL_PEN" else "uzt."
+        return True
+    _grade(x, e["hg"], e["ag"])
+    return True
+
+
 def grade_pending(today: dt.date | None = None) -> list[dict]:
     """Sonucu çıkmış, puanlanmamış tahminleri puanlar. Yeni puanlananları döndürür."""
     today = today or today_tr()
@@ -214,22 +363,13 @@ def grade_pending(today: dt.date | None = None) -> list[dict]:
         for x in items:
             if x.get("result") is not None or x.get("iptal") or x["date_tr"] >= today.isoformat():
                 continue
-            if x.get("espn_id"):
-                try:
-                    evs = _espn_day(x["div"], dt.date.fromisoformat(x["date_tr"]), espn_cache)
-                    e = next((e for e in evs if e["id"] == x["espn_id"]), None)
-                except Exception as err:
-                    print(f"[uyarı] ESPN sonucu alınamadı: {err}")
-                    e = None
-                if e and e["completed"] and e["hg"] is not None:
-                    _grade(x, e["hg"], e["ag"])
+            if x.get("espn_id") and _grade_espn(x, espn_cache):
+                changed = True
+                if x.get("result") is not None:
                     newly.append(x)
-                    changed = True
-                    continue
-                if e and e["status"] in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED"):
-                    x["iptal"] = e["status"]
-                    changed = True
-                    continue
+                continue
+            if x["div"] not in LEAGUES:
+                continue
             d = pd.Timestamp(x["date"])
             ck = (x["div"], current_season_end_year(d.date()))
             if ck not in results_cache:
@@ -269,19 +409,22 @@ def format_report(items: list[dict]) -> str | None:
     rng = (f"{dt.date.fromisoformat(days[0]):%d.%m}" if len(days) == 1 else
            f"{dt.date.fromisoformat(days[0]):%d.%m} – {dt.date.fromisoformat(days[-1]):%d.%m}")
     parts = [f"📋 <b>Karne — {rng} maçları</b>"]
-    for div in LEAGUES:
-        games = [x for x in items if x["div"] == div]
+    for key in ORDER:
+        games = [x for x in items if x["div"] == key]
         if not games:
             continue
-        lines = [f"{FLAGS.get(div, '')} <b>{_e(LEAGUES[div])}</b>"]
+        flag, name = comp_title(key)
+        lines = [f"{flag} <b>{_e(name)}</b>"]
         for x in sorted(games, key=lambda x: (x["date_tr"], x["time_tr"])):
+            h, a = _names(x)
             mark = "✅" if x["hit_1x2"] else "❌"
             star = " 🎯" if x["hit_score"] else ""
-            lines.append(f"{mark} {_e(x['home'])} <b>{x['result'][0]}-{x['result'][1]}</b> {_e(x['away'])}"
+            extra = f" [{x['final_note']} {x['final'][0]}-{x['final'][1]}]" if x.get("final") else ""
+            lines.append(f"{mark} {_e(h)} <b>{x['result'][0]}-{x['result'][1]}</b> {_e(a)}{extra}"
                          f"  <i>(tahmin {x['score'][0]}-{x['score'][1]}, {x['pick']})</i>{star}")
         parts.append("\n".join(lines))
     parts.append(_summary(items))
-    parts.append("✅/❌ = 1X2 tuttu mu · 🎯 = tam skor bildi")
+    parts.append("✅/❌ = 1X2 tuttu mu · 🎯 = tam skor bildi · kupada 90 dk skoru esas alınır")
     return "\n\n".join(parts)
 
 
@@ -309,5 +452,11 @@ def weekly_due(today: dt.date | None = None) -> str | None:
         return None
     sent.append(start.isoformat())
     log_path.write_text(json.dumps(sent))
-    return (f"📊 <b>Haftalık Karne — {start:%d.%m} – {end:%d.%m}</b>\n"
-            f"{len(graded)} maç puanlandı\n\n" + _summary(graded))
+    league = [x for x in graded if not x.get("cup")]
+    cups = [x for x in graded if x.get("cup")]
+    msg = (f"📊 <b>Haftalık Karne — {start:%d.%m} – {end:%d.%m}</b>\n"
+           f"{len(graded)} maç puanlandı\n\n" + _summary(graded))
+    if league and cups:
+        msg += f"\n\n<b>Lig maçları</b> ({len(league)})\n" + _summary(league)
+        msg += f"\n\n<b>Kupa / Avrupa</b> ({len(cups)})\n" + _summary(cups)
+    return msg

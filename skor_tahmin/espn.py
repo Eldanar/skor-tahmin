@@ -21,6 +21,21 @@ import requests
 
 SLUGS = {"T1": "tur.1", "E0": "eng.1", "SP1": "esp.1", "D1": "ger.1",
          "I1": "ita.1", "F1": "fra.1", "N1": "ned.1", "P1": "por.1"}
+
+# Kupalar ve Avrupa kupaları: ESPN kodu -> (ad, bayrak). Türkiye Kupası ESPN'de yok.
+CUPS = {
+    "uefa.champions": ("Şampiyonlar Ligi", "🏆"),
+    "uefa.europa": ("Avrupa Ligi", "🏆"),
+    "uefa.europa.conf": ("Konferans Ligi", "🏆"),
+    "eng.fa": ("İngiltere FA Kupası", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"),
+    "eng.league_cup": ("İngiltere Lig Kupası", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"),
+    "esp.copa_del_rey": ("İspanya Kral Kupası", "🇪🇸"),
+    "ger.dfb_pokal": ("Almanya Kupası", "🇩🇪"),
+    "ita.coppa_italia": ("İtalya Kupası", "🇮🇹"),
+    "fra.coupe_de_france": ("Fransa Kupası", "🇫🇷"),
+    "ned.cup": ("Hollanda Kupası", "🇳🇱"),
+    "por.taca.portugal": ("Portekiz Kupası", "🇵🇹"),
+}
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
 NAMES_FILE = Path(__file__).resolve().parent / "isimler.json"
 UA = {"User-Agent": "skor-tahmin/1.0"}
@@ -28,32 +43,100 @@ _STOP = {"fc", "afc", "cf", "sc", "sk", "sfk", "fk", "ac", "as", "ss", "us", "sv
          "tsg", "rc", "cd", "ud", "sd", "rcd", "club", "de", "spor", "kulubu", "calcio", "bk"}
 
 
-def _fetch(div: str, day: dt.date) -> dict:
-    r = requests.get(URL.format(slug=SLUGS[div]), params={"dates": day.strftime("%Y%m%d")},
+def _slug(key: str) -> str:
+    return SLUGS.get(key, key)
+
+
+def _fetch(key: str, day: dt.date) -> dict:
+    r = requests.get(URL.format(slug=_slug(key)), params={"dates": day.strftime("%Y%m%d")},
                      headers=UA, timeout=30)
     r.raise_for_status()
     return r.json()
 
 
-def events(div: str, day: dt.date) -> list[dict]:
-    """ESPN'in o güne verdiği maçlar (ESPN günü ABD saatine göredir; çağıran filtreler)."""
+def _american(v) -> float | None:
+    """Amerikan oranını (-150, +320) ondalığa (1.67, 4.20) çevirir."""
+    try:
+        x = float(str(v).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+    if x >= 100:
+        return round(1 + x / 100, 3)
+    if x <= -100:
+        return round(1 + 100 / -x, 3)
+    return None
+
+
+def _odds(comp: dict) -> dict | None:
+    """ESPN olay kaydındaki oranlar: H, D, A ve (varsa) 2.5 Üst/Alt (O, U)."""
+    o = next((x for x in (comp.get("odds") or []) if isinstance(x, dict)), None)
+    if o is None:
+        return None
+    ml = o.get("moneyline") or {}
+    pick = lambda side: (ml.get(side) or {}).get("close", {}).get("odds") or (ml.get(side) or {}).get("open", {}).get("odds")
+    h, a, d = _american(pick("home")), _american(pick("away")), _american(pick("draw"))
+    if d is None:
+        d = _american((o.get("drawOdds") or {}).get("moneyLine"))
+    if h is None:
+        h = _american((o.get("homeTeamOdds") or {}).get("moneyLine"))
+    if a is None:
+        a = _american((o.get("awayTeamOdds") or {}).get("moneyLine"))
+    out = {"H": h, "D": d, "A": a} if None not in (h, d, a) else {}
+    tot = o.get("total") or {}
+    ov, un = (tot.get("over") or {}).get("close", {}), (tot.get("under") or {}).get("close", {})
+    if ov.get("line") == "o2.5" and un.get("line") == "u2.5":
+        oo, uu = _american(ov.get("odds")), _american(un.get("odds"))
+        if oo and uu:
+            out.update({"O": oo, "U": uu})
+    return out or None
+
+
+def _safe_odds(comp: dict) -> dict | None:
+    try:
+        return _odds(comp)
+    except Exception:  # oran biçimi değişirse tahmin yine yapılsın
+        return None
+
+
+def events(key: str, day: dt.date) -> list[dict]:
+    """ESPN'in o güne verdiği maçlar (ESPN günü ABD saatine göredir; çağıran filtreler).
+    key: lig kodu (T1, E0, ...) ya da kupa kodu (esp.copa_del_rey, ...)."""
     out = []
-    for e in _fetch(div, day).get("events", []):
+    for e in _fetch(key, day).get("events", []):
         c = e["competitions"][0]
         teams = {x["homeAway"]: x for x in c["competitors"]}
         st = c["status"]["type"]
         hs, as_ = teams["home"].get("score"), teams["away"].get("score")
         out.append({
-            "div": div, "id": e["id"],
+            "div": key, "slug": _slug(key), "id": e["id"],
             "kickoff": pd.Timestamp(e["date"]).tz_convert("UTC"),
             "home_espn": teams["home"]["team"]["displayName"],
             "away_espn": teams["away"]["team"]["displayName"],
             "state": st.get("state"), "completed": bool(st.get("completed")),
             "status": st.get("name"),
+            "odds": _safe_odds(c),
             "hg": int(hs) if st.get("completed") and hs not in (None, "") else None,
             "ag": int(as_) if st.get("completed") and as_ not in (None, "") else None,
         })
     return out
+
+
+def regulation_score(key: str, event_id: str, home: str, away: str) -> tuple[int, int] | None:
+    """Uzatmaya/penaltıya giden maçın 90 dakika skoru (gol dakikalarından)."""
+    r = requests.get(URL.format(slug=_slug(key)).replace("/scoreboard", "/summary"),
+                     params={"event": event_id}, headers=UA, timeout=30)
+    r.raise_for_status()
+    s = r.json()
+    goals = [k for k in s.get("keyEvents", []) if k.get("scoringPlay") and not k.get("shootout")
+             and (k.get("period") or {}).get("number", 9) <= 4]
+    def count(team, max_period):
+        return sum(1 for k in goals if (k.get("team") or {}).get("displayName") == team
+                   and k["period"]["number"] <= max_period)
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    final = {x["homeAway"]: int(x.get("score") or 0) for x in comp.get("competitors", [])}
+    if (count(home, 4), count(away, 4)) != (final.get("home"), final.get("away")):
+        return None  # gol listesi skorla tutmuyor; tahmin etme
+    return count(home, 2), count(away, 2)
 
 
 def calendar(div: str) -> list[dt.date]:
