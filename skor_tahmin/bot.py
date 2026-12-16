@@ -636,6 +636,66 @@ def coupon_result_block(day: str, c: dict) -> str:
     return "\n".join(lines)
 
 
+def live_tips(items: list[dict]) -> list[tuple[dict, dict]]:
+    """Kayıtlardaki canlı tahminler: [(maç, tahmin), ...] (tahmin yapılmayan kontrol noktaları hariç)."""
+    return [(x, t) for x in items for t in x.get("canli", []) if t.get("market")]
+
+
+def live_stats(tips: list[tuple[dict, dict]]) -> dict | None:
+    done = [t for _, t in tips if t.get("hit") is not None]
+    if not done:
+        return None
+    hit = sum(bool(t["hit"]) for t in done)
+    probs = [t["prob"] for t in done if t.get("prob")]
+    by = {}
+    for cp, name in (("İY", "Devre arası"), ("70'", "70. dakika")):
+        d = [t for t in done if t.get("cp") == cp]
+        if d:
+            by[name] = (sum(bool(t["hit"]) for t in d), len(d))
+    return {"hit": hit, "n": len(done), "avg_p": sum(probs) / len(probs) if probs else None, "by": by}
+
+
+def live_summary_lines(st: dict) -> list[str]:
+    lines = [_stat("Canlı tahmin isabeti", st["hit"], st["n"], bold=True)]
+    if st["avg_p"] is not None:
+        real = 100 * st["hit"] / st["n"]
+        exp = 100 * st["avg_p"]
+        verdict = ("bot iddiasıyla uyumlu" if abs(real - exp) <= 10 else
+                   "bot fazla iyimser" if real < exp else "bot temkinli kalmış")
+        lines.append(f"Bot ortalama %{exp:.0f} ihtimal dedi, %{real:.0f} tuttu → <i>{verdict}</i>")
+    if st["by"]:
+        lines.append(" · ".join(f"{k}: {h}/{n}" for k, (h, n) in st["by"].items()))
+    return lines
+
+
+def live_tip_line(x: dict, t: dict) -> str:
+    from .canli import tip_plain
+    h, a = _names(x)
+    sh, sa = t.get("score") or (0, 0)
+    try:
+        plain, _ = tip_plain(tuple(t["kind"]), x, sh, sa)
+    except Exception:
+        plain = t["market"]
+    mark = "✅" if t.get("hit") else ("❌" if t.get("hit") is False else "❔")
+    when = "İY" if t.get("cp") == "İY" else f"{t.get('minute', 70)}'"
+    prob = f" · %{round(100 * t['prob'])} (adil {1 / t['prob']:.2f})" if t.get("prob") else ""
+    final = f" → son {x['result'][0]}-{x['result'][1]}" if x.get("result") else ""
+    return (f"{mark} <b>{when}</b> {_e(h)} {sh}-{sa} {_e(a)}\n"
+            f"      {_e(plain)}{prob}{final}")
+
+
+def live_section(items: list[dict]) -> list[str]:
+    tips = live_tips(items)
+    st = live_stats(tips)
+    if not st:
+        return []
+    head = (f"━━━━━━━━━━━━━━\n🔴 <b>CANLI TAHMİNLER</b>  ·  {st['hit']}/{st['n']} tuttu\n\n"
+            + "\n".join(live_summary_lines(st)))
+    tips = sorted(tips, key=lambda xt: (xt[0]["date_tr"], xt[0]["time_tr"], xt[1].get("minute", 0)))
+    return [head, "\n\n".join(live_tip_line(x, t) for x, t in tips),
+            "<i>Adil oran: o an İddaa bundan yüksek oran veriyorsa bahis bota göre değerliydi.</i>"]
+
+
 def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = None) -> str | None:
     if not items and not coupons:
         return None
@@ -653,6 +713,7 @@ def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = No
         parts.append(f"━━━━━━━━━━━━━━\n🎟 <b>KUPONLAR</b>  ·  {won}/{len(coupons)} tuttu\n\n"
                      + coupon_result_block(*coupons[0]))
         parts.extend(coupon_result_block(d, c) for d, c in coupons[1:])
+    parts.extend(live_section(items))
     for key in ORDER:
         games = sorted([x for x in items if x["div"] == key], key=lambda x: (x["date_tr"], x["time_tr"]))
         if not games:
@@ -703,6 +764,9 @@ def weekly_due(today: dt.date | None = None) -> str | None:
         msg += (f"\n\n<b>Lig ve kupa ayrı</b>\n"
                 f"⚽ Lig maçları: {lh}/{len(league)} · %{round(100 * lh / len(league))}\n"
                 f"🏆 Kupa / Avrupa: {ch}/{len(cups)} · %{round(100 * ch / len(cups))}")
+    lst = live_stats(live_tips(graded))
+    if lst:
+        msg += "\n\n<b>🔴 Canlı tahminler</b>\n" + "\n".join(live_summary_lines(lst))
     rows = kupon.week_stats(start.isoformat(), end.isoformat())
     if rows:
         msg += "\n\n<b>Kuponlar</b>\n" + "\n".join(
