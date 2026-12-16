@@ -2,6 +2,11 @@ name: Kupon (anlık)
 
 on:
   workflow_dispatch:          # Actions sekmesinden: başlamamış maçlardan kupon üretir ve gönderir
+    inputs:
+      gonder:
+        description: "Telegram'a gönder"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -36,14 +41,14 @@ jobs:
           restore-keys: veri-
 
       - name: Kuponlar
-        run: python tahmin.py kupon --gonder
+        run: python tahmin.py kupon ${{ inputs.gonder && '--gonder' || '' }}
 
       - name: Kuponları depoya işle
         run: |
           git config user.name "skor-tahmin-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p tahminler
-          git add -A tahminler/kuponlar.json 2>/dev/null || true
+          git add -A tahminler
           git diff --cached --quiet && { echo "Kaydedilecek kupon yok."; exit 0; }
           git commit -m "Kuponlar: $(TZ=Europe/Istanbul date +%F)"
-          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash --quiet && git push && break; sleep 5; done
