@@ -84,18 +84,10 @@ def adjust_xg(xg_h: float, xg_a: float, stats: dict | None, elapsed: float) -> t
 def fair_table(m: np.ndarray, hg: int, ag: int) -> str:
     """İddaa'da hangi bahis açıksa onunla karşılaştırmak için başlıca bahislerin adil oranları."""
     fo = lambda p: f"{1 / p:.2f}" if p >= 0.02 else "—"
-    t = hg + ag
     p1, px, p2 = _p(m, lambda i, j: i > j), _p(m, lambda i, j: i == j), _p(m, lambda i, j: i < j)
     lines = [f"MS 1 {fo(p1)} · X {fo(px)} · 2 {fo(p2)}"]
-    for line in (t + 0.5, t + 1.5, t + 2.5):
-        po = _p(m, lambda i, j: i + j > line)
-        if line >= 1.5 and 0.03 <= po <= 0.97:
-            lines.append(f"Alt/Üst {_goals(line)}: Alt {fo(1 - po)} · Üst {fo(po)}")
-    for place, g, sel in (("Ev sahibi", hg, lambda i, j: i), ("Deplasman", ag, lambda i, j: j)):
-        for line in (g + 0.5, g + 1.5):
-            po = _p(m, lambda i, j, s_=sel, l_=line: s_(i, j) > l_)
-            if 0.03 <= po <= 0.97:
-                lines.append(f"{place} {_goals(line)}: Alt {fo(1 - po)} · Üst {fo(po)}")
+    pg = goal_prob(m, hg, ag)
+    lines.append(f"Kalan sürede gol: Olur {fo(pg)} · Olmaz {fo(1 - pg)}")
     if not (hg > 0 and ag > 0):
         pb = _p(m, lambda i, j: (i > 0) & (j > 0))
         lines.append(f"KG Var {fo(pb)} · Yok {fo(1 - pb)}")
@@ -128,28 +120,25 @@ def _p(m: np.ndarray, cond) -> float:
     return float(m[cond(i, j)].sum())
 
 
-def total_lines(t: int) -> list[float]:
-    """İddaa'da maç toplam gol barajları 1,5'ten başlar (0,5 yok)."""
-    return [line for line in (t + 0.5, t + 1.5, t + 2.5) if line >= 1.5][:2]
+def goal_prob(m: np.ndarray, hg: int, ag: int) -> float:
+    """Kalan sürede en az bir gol olma olasılığı."""
+    return _p(m, lambda i, j: i + j > hg + ag)
+
+
+def goal_tip(m: np.ndarray, hg: int, ag: int) -> tuple[str, tuple, float]:
+    """70. dakika tahmini: maçın kalanında gol olur mu, olmaz mı (hangisi daha olasıysa)."""
+    p = goal_prob(m, hg, ag)
+    line = hg + ag + 0.5
+    return ("Gol olur", ("ng", True, line), p) if p >= 0.5 else ("Gol olmaz", ("ng", False, line), 1 - p)
 
 
 def market_probs(m: np.ndarray, hg: int, ag: int) -> list[tuple[str, tuple, float]]:
     """Kesinleşmemiş pazarlar ve olasılıkları: (etiket, tür, olasılık)."""
-    t = hg + ag
     out = [("MS 1", ("ms", "1"), _p(m, lambda i, j: i > j)),
            ("MS X", ("ms", "X"), _p(m, lambda i, j: i == j)),
            ("MS 2", ("ms", "2"), _p(m, lambda i, j: i < j)),
            ("Çifte şans 1X", ("dc", "1X"), _p(m, lambda i, j: i >= j)),
            ("Çifte şans X2", ("dc", "X2"), _p(m, lambda i, j: i <= j))]
-    for line in total_lines(t):
-        out.append((f"Üst {line}", ("over", line), _p(m, lambda i, j: i + j > line)))
-        out.append((f"Alt {line}", ("under", line), _p(m, lambda i, j: i + j < line)))
-    for side, g, sel in (("1", hg, lambda i, j: i), ("2", ag, lambda i, j: j)):
-        tag = "Ev" if side == "1" else "Dep"
-        for line in (g + 0.5, g + 1.5):
-            po = _p(m, lambda i, j, s_=sel, l_=line: s_(i, j) > l_)
-            out.append((f"{tag} Üst {line}", ("team_over", side, line), po))
-            out.append((f"{tag} Alt {line}", ("team_under", side, line), 1 - po))
     if not (hg > 0 and ag > 0):
         out.append(("KG Var", ("btts", True), _p(m, lambda i, j: (i > 0) & (j > 0))))
         out.append(("KG Yok", ("btts", False), _p(m, lambda i, j: ~((i > 0) & (j > 0)))))
@@ -157,8 +146,8 @@ def market_probs(m: np.ndarray, hg: int, ag: int) -> list[tuple[str, tuple, floa
 
 
 def best_tip(m: np.ndarray, hg: int, ag: int, used: set[str]) -> tuple[str, tuple, float] | None:
-    """Önce maç sonucu, sonra alt/üst, KG, en son çifte şans; her grupta en yüksek olasılık."""
-    groups = {"ms": 0, "over": 1, "under": 1, "team_over": 2, "team_under": 2, "btts": 3, "dc": 4}
+    """Devre arası: önce maç sonucu, sonra KG, en son çifte şans; her grupta en yüksek olasılık."""
+    groups = {"ms": 0, "btts": 1, "dc": 2}
     cands = [c for c in market_probs(m, hg, ag) if LIVE_MIN <= c[2] <= LIVE_MAX and c[0] not in used]
     if not cands:
         return None
@@ -180,6 +169,11 @@ def tip_plain(kind: tuple, x: dict, hg: int, ag: int) -> tuple[str, str]:
         who = h if v == "1X" else a
         return (f"{who} kaybetmez (kazanır ya da berabere)", f"Çifte Şans {v[0]}-{v[1]}")
     now = f"şu an {t} gol var" if t else "şu an gol yok"
+    if k == "ng":
+        if v:
+            return (f"Maçın kalanında gol olur ({now})", f"Alt/Üst {_goals(kind[2])} → Üst")
+        return (f"Maçın kalanında gol olmaz ({hg}-{ag} biter)",
+                f"Sıradaki Golü Kim Atar → Olmaz (ya da Alt/Üst {_goals(kind[2])} → Alt)")
     if k == "over":
         total = int(v + 0.5)
         return (f"Maç sonunda toplam en az {total} gol olur ({now}, {total - t} gol daha lazım)",
@@ -207,6 +201,10 @@ def tip_plain(kind: tuple, x: dict, hg: int, ag: int) -> tuple[str, str]:
 def tip_result(kind: tuple, hg: int, ag: int, final: bool) -> bool | None:
     """Tahmin tuttu mu? final=False iken yalnız kesinleşenler için True/False döner."""
     k, v = kind[0], kind[1]
+    if k == "ng":
+        if hg + ag > kind[2]:
+            return bool(v)
+        return (not v) if final else None
     if k in ("team_over", "team_under"):
         g = hg if kind[1] == "1" else ag
         line = kind[2]
@@ -351,7 +349,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                     xg_live = adjust_xg(x["xg"][0], x["xg"][1], stats, elapsed)
                     m = live_matrix(xg_live[0], xg_live[1], hg, ag, e["clock"],
                                     e["red_home"], e["red_away"], halftime)
-                    tip = best_tip(m, hg, ag, used)
+                    tip = goal_tip(m, hg, ag) if at is not None else best_tip(m, hg, ag, used)
                     rec = {"cp": label, "minute": round(e["clock"]), "score": [hg, ag], "market": None,
                            "stats": stats, "xg_live": [round(v, 2) for v in xg_live]}
                     if tip:
@@ -454,13 +452,11 @@ def cmd_live(files: dict, now: dt.datetime) -> str:
             xg_live = adjust_xg(x["xg"][0], x["xg"][1], stats, 45.0 if ht else e["clock"])
             m = live_matrix(xg_live[0], xg_live[1], hg, ag, e["clock"], e["red_home"], e["red_away"], ht)
             p = [_p(m, lambda i, j: i > j), _p(m, lambda i, j: i == j), _p(m, lambda i, j: i < j)]
-            t = hg + ag
-            tl = total_lines(t)[0]
-            over = _p(m, lambda i, j: i + j > tl)
+            pg = goal_prob(m, hg, ag)
             block = (f"⏱ <b>{e['display_clock']}</b>  {_line(x, hg, ag)}\n"
                      + (f"📈 {stats_text(stats)}\n" if stats else "")
                      + f"1 %{round(100*p[0])} · X %{round(100*p[1])} · 2 %{round(100*p[2])} · "
-                       f"{_goals(tl)} Üst %{round(100*over)}")
+                       f"kalan sürede gol %{round(100*pg)}")
             lines.append(block)
     return "🔴 <b>Süren maçlar</b>\n\n" + "\n\n".join(lines) if lines else "Şu an süren (takip edilen) maç yok."
 
