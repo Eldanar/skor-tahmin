@@ -124,6 +124,8 @@ def events(key: str, day: dt.date) -> list[dict]:
             "kickoff": pd.Timestamp(e["date"]).tz_convert("UTC"),
             "home_espn": teams["home"]["team"]["displayName"],
             "away_espn": teams["away"]["team"]["displayName"],
+            "home_id": str(teams["home"]["team"].get("id") or ""),
+            "away_id": str(teams["away"]["team"].get("id") or ""),
             "state": st.get("state"), "completed": bool(st.get("completed")),
             "status": st.get("name"),
             "odds": _safe_odds(c),

@@ -73,6 +73,20 @@ bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftal
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
 Eşikler `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
 
+### Maç öncesi analiz notları
+
+Her maçın altına, durum dikkat çekiciyse kısa notlar eklenir (`skor_tahmin/analiz.py`):
+
+- 🔋 **Maç yoğunluğu:** takım en fazla 3 gün önce oynadıysa (özellikle Avrupa'da) ve
+  rakibi daha çok dinlendiyse. Kaynak: ESPN'deki son 7 günün tüm lig/kupa/Avrupa maçları.
+- 🔄 **Yakında Avrupa maçı:** 4 gün içinde Avrupa maçı olan takım (rotasyon olabilir).
+- 📊 **Puan durumu:** lider / zirve yarışı / Avrupa sırası / düşme hattı / baskısız orta sıra
+  (ESPN puan durumu ve bölgeleri; en az 8 maç oynanmışsa).
+
+Kuponlarda, rakibinden en az 2 gün az dinlenmiş (yorgun) takımın ya da sezonun son
+10 maçında baskısız orta sıradaki takımın düşme/zirve yarışındaki rakibine karşı galibiyeti
+seçilmez. Tahmin olasılıkları değiştirilmez; oranlar bu bilgilerin çoğunu zaten içerir.
+
 ### Kurulum (bir kerelik)
 
 1. **Telegram botu oluştur:** Telegram'da `@BotFather`'a `/newbot` yaz, bir isim ver.

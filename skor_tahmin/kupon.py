@@ -48,16 +48,21 @@ def candidates(preds: list[dict]) -> list[dict]:
         if x.get("low_data") or x.get("geri_cekildi"):
             continue
         b = bahis(x)
+        an = x.get("analiz") or {}
+        dez = an.get("dez") or {}
         probs = {"1": x["p"][0], "X": x["p"][1], "2": x["p"][2],
                  "ust": x["over25"], "alt": 1 - x["over25"]}
         for sel, p in probs.items():
             o = b.get(sel)
             if not o or p < MIN_P or o < MIN_ODD or p * o < MIN_VALUE:
                 continue
+            if dez.get(sel):  # yorgun / motivasyonu düşük takımın galibiyeti kupona girmez
+                continue
             out.append({"id": _match_id(x), "date_tr": x["date_tr"], "time_tr": x["time_tr"],
                         "div": x["div"], "home": x["home"], "away": x["away"],
                         "home_disp": x.get("home_disp"), "away_disp": x.get("away_disp"),
-                        "sel": sel, "p": round(p, 4), "odd": round(float(o), 2)})
+                        "sel": sel, "p": round(p, 4), "odd": round(float(o), 2),
+                        "notlar": an.get("notlar", [])})
     return out
 
 

@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import espn, kupon
+from . import analiz, espn, kupon
 from .oddsapi import OddsAPI
 from .adlar import display
 from .data import load_fixtures, load_league
@@ -333,10 +333,11 @@ def _match_block(x: dict) -> str:
     odd = lambda k: f" ({b[k]:.2f})" if b.get(k) else ""
     pick_odd = f" · oran <b>{b[x['pick']]:.2f}</b>" if b.get(x["pick"]) else ""
     ou_odd = odd("ust" if x["over25"] >= 0.5 else "alt")
+    notes = "".join(f"\n{_e(n)}" for n in (x.get("analiz") or {}).get("notlar", []))
     return (f"<b>{x['time_tr']}</b>  {_e(h)} – {_e(a)}\n"
             f"{ICON[x['tier']]} <b>{_e(pick_text(x))}</b> · %{pmax}{pick_odd}{note}\n"
             f"Skor <b>{x['score'][0]}-{x['score'][1]}</b> · {ou}{ou_odd} · {kg}\n"
-            f"<i>1 %{p1}{odd('1')} · X %{px}{odd('X')} · 2 %{p2}{odd('2')}</i>")
+            f"<i>1 %{p1}{odd('1')} · X %{px}{odd('X')} · 2 %{p2}{odd('2')}</i>{notes}")
 
 
 def sel_text(leg: dict) -> str:
@@ -350,7 +351,9 @@ def coupon_block(c: dict) -> str:
     lines = [f"{kind[0]} <b>{kind[1]}</b> · toplam oran <b>{c['oran']:.2f}</b> · tutma ihtimali %{round(100 * c['p'])}"]
     for leg in c["legs"]:
         h, a = _names(leg)
-        lines.append(f"• <b>{_e(sel_text(leg))}</b> · {leg['odd']:.2f}\n   <i>{leg['time_tr']} {_e(h)} – {_e(a)}</i>")
+        lines.append(f"• <b>{_e(sel_text(leg))}</b> · {leg['odd']:.2f} · %{round(100 * leg['p'])}\n"
+                     f"   <i>{leg['time_tr']} {_e(h)} – {_e(a)}</i>"
+                     + "".join(f"\n   {_e(n)}" for n in leg.get("notlar", [])))
     return "\n".join(lines)
 
 
@@ -373,8 +376,9 @@ def coupons_section(coupons: list[dict]) -> list[str]:
         return []
     return (["━━━━━━━━━━━━━━\n🎟 <b>GÜNÜN KUPONLARI</b>\n\n" + coupon_block(coupons[0])]
             + [coupon_block(c) for c in coupons[1:]]
-            + ["<i>Tutma ihtimali modelin hesabıdır. Oranlar Avrupa bahis sitelerinin ortalamasıdır; "
-               "İddaa oranları genelde biraz daha düşüktür.</i>"])
+            + ["<i>Her seçimde oran ve modelin tutma ihtimali yazılıdır. Bot, yorgun (rakibinden az dinlenmiş) "
+               "ya da sezon sonunda motivasyonu düşük takımın galibiyetini kupona koymaz. Oranlar Avrupa bahis "
+               "sitelerinin ortalamasıdır; İddaa oranları genelde biraz daha düşüktür.</i>"])
 
 
 def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
@@ -420,9 +424,21 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
         legend.append(f"{MARKET_ICON} takımlar farklı liglerden: yalnız oranlardan hesaplandı")
     if any(x.get("cup") for x in shown):
         legend.append("🏆 Kupa tahminleri 90 dakika içindir")
+    if any((x.get("analiz") or {}).get("notlar") for x in shown):
+        legend.append("🔋 maç yoğunluğu · 🔄 yakında Avrupa maçı · 📊 puan durumu")
     legend.append("<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>")
     parts.append("\n".join(legend))
     return "\n\n".join(parts)
+
+
+def _add_analysis(rec: dict, key: str, e: dict, day: dt.date, ctx: Context) -> None:
+    """Maç yoğunluğu ve puan durumu notları (hata olursa tahmini etkilemez)."""
+    try:
+        if getattr(ctx, "analyzer", None) is None or ctx.analyzer_day != day:
+            ctx.analyzer, ctx.analyzer_day = analiz.Analyzer(day, ctx.cache), day
+        rec["analiz"] = ctx.analyzer.analyze(key, e, *_names(rec))
+    except Exception as err:
+        print(f"[uyarı] analiz yapılamadı ({rec['home']} - {rec['away']}): {err}")
 
 
 def predict_day(p: Params, day: dt.date, ctx: Context | None = None) -> list[dict]:
@@ -440,6 +456,7 @@ def predict_day(p: Params, day: dt.date, ctx: Context | None = None) -> list[dic
                 continue
             rec = predict_event(key, e, ctx)
             if rec:
+                _add_analysis(rec, key, e, day, ctx)
                 preds.append(rec)
     if not espn_ok:
         fx = fixtures_fallback()
