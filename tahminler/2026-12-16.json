@@ -52,6 +52,39 @@
      0.5
     ],
     "prob": 0.901,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     1
+    ],
+    "market": "Alt 3.5",
+    "stats": {
+     "home": {
+      "shots": 3,
+      "sot": 1,
+      "poss": 35.7,
+      "corners": 0
+     },
+     "away": {
+      "shots": 9,
+      "sot": 3,
+      "poss": 64.3,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     0.8,
+     2.48
+    ],
+    "kind": [
+     "under",
+     3.5
+    ],
+    "prob": 0.781,
     "hit": null
    }
   ]
@@ -94,7 +127,41 @@
   "low_data": false,
   "espn_id": "401932163",
   "result": null,
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     0
+    ],
+    "market": "MS 1",
+    "stats": {
+     "home": {
+      "shots": 7,
+      "sot": 3,
+      "poss": 57.6,
+      "corners": 6
+     },
+     "away": {
+      "shots": 4,
+      "sot": 2,
+      "poss": 42.4,
+      "corners": 1
+     }
+    },
+    "xg_live": [
+     1.54,
+     1.23
+    ],
+    "kind": [
+     "ms",
+     "1"
+    ],
+    "prob": 0.732,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "eng.league_cup",
