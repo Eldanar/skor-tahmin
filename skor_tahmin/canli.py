@@ -99,6 +99,32 @@ def best_tip(m: np.ndarray, hg: int, ag: int, used: set[str]) -> tuple[str, tupl
     return sorted(cands, key=lambda c: (groups[c[1][0]], -c[2]))[0]
 
 
+def _goals(n: int) -> str:
+    return f"{n:g}".replace(".", ",")
+
+
+def tip_plain(kind: tuple, x: dict, hg: int, ag: int) -> tuple[str, str]:
+    """Canlı tahmini düz cümleyle ve İddaa'daki bahis adıyla: ('Maçta en az 1 gol daha olur', '0,5 Üst')."""
+    h, a = bot._names(x)
+    k, v = kind[0], kind[1]
+    t = hg + ag
+    if k == "ms":
+        return ({"1": f"{h} kazanır", "X": "Maç berabere biter", "2": f"{a} kazanır"}[v], f"Maç Sonucu {v}")
+    if k == "dc":
+        who = h if v == "1X" else a
+        return (f"{who} kaybetmez (kazanır ya da berabere)", f"Çifte Şans {v[0]}-{v[1]}")
+    if k == "over":
+        need = int(v + 0.5) - t
+        return (f"Maçta en az {need} gol daha olur", f"{_goals(v)} Üst")
+    if k == "under":
+        more = int(v - 0.5) - t
+        txt = "Maçta başka gol olmaz" if more == 0 else f"Maçta en fazla {more} gol daha olur"
+        return (txt, f"{_goals(v)} Alt")
+    if k == "btts":
+        return ("İki takım da gol atar", "KG Var") if v else ("İki takımdan en az biri gol atamaz", "KG Yok")
+    return (str(v), str(v))
+
+
 def tip_result(kind: tuple, hg: int, ag: int, final: bool) -> bool | None:
     """Tahmin tuttu mu? final=False iken yalnız kesinleşenler için True/False döner."""
     k, v = kind[0], kind[1]
@@ -238,7 +264,15 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         rec.update({"market": tip[0], "kind": list(tip[1]), "prob": round(tip[2], 3), "hit": None})
                         used.add(tip[0])
                         red = f" 🟥{e['red_home']}-{e['red_away']}" if (e["red_home"] or e["red_away"]) else ""
-                        msgs["live"].append(f"⏱ {label}  {_line(x, hg, ag)}{red}\n      → <b>{tip[0]}</b> (%{round(100*tip[2])}) · adil oran <b>{1 / tip[2]:.2f}</b>")
+                        when = "Devre arası" if halftime else f"{round(e['clock'])}. dakika"
+                        fair = 1 / tip[2]
+                        plain, iddaa = tip_plain(tuple(tip[1]), x, hg, ag)
+                        msgs["live"].append(
+                            f"⏱ <b>{when}</b>{red}\n{_line(x, hg, ag)}\n"
+                            f"👉 <b>{bot._e(plain)}</b>\n"
+                            f"      İddaa'da: <b>{iddaa}</b> (maç sonuna kadar)\n"
+                            f"📊 Bot: %{round(100 * tip[2])} ihtimal · adil oran <b>{fair:.2f}</b>\n"
+                            f"💡 İddaa canlı oranı <b>{fair:.2f}</b>'den yüksekse değerli; değilse oynama.")
                     tips.append(rec)
                     done.add(label)
 
@@ -269,9 +303,9 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
     if msgs["recheck"]:
         out.append("🕐 <b>Maça 1 saat kala kontrol</b>\n" + "\n".join(msgs["recheck"]))
     if msgs["live"]:
-        out.append("🔴 <b>Canlı tahmin</b>\n" + "\n".join(msgs["live"])
-                   + "\n<i>Adil oran = 1 ÷ olasılık. İddaa'daki canlı oran bundan yüksekse bahis değerli; "
-                   "düşükse değil.</i>")
+        out.append("🔴 <b>Canlı tahmin</b>\n\n" + "\n\n".join(msgs["live"])
+                   + "\n\n<i>Adil oran: botun hesabına göre hakkaniyetli oran (1 ÷ ihtimal). İddaa daha "
+                   "yüksek oran veriyorsa bahis uzun vadede kârlı olabilir; daha düşükse zarar ettirir.</i>")
     if msgs["settled"]:
         out.append("⚡ <b>Canlı tahmin sonucu</b>\n" + "\n".join(msgs["settled"]))
     if msgs["ft"]:
