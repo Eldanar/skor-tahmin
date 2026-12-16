@@ -1,0 +1,115 @@
+# Skor Tahmin
+
+Süper Lig ve 7 Avrupa ligi (Premier League, La Liga, Bundesliga, Serie A, Ligue 1,
+Eredivisie, Liga Portugal) için maç skoru tahmin programı.
+
+## Kurulum ve kullanım
+
+```bash
+pip install -r requirements.txt
+
+python tahmin.py fikstur                       # önümüzdeki maçlar, tüm ligler
+python tahmin.py fikstur --lig T1 E0 --csv hafta.csv
+python tahmin.py mac T1 Galatasaray Fenerbahce --matris
+python tahmin.py mac T1 Besiktas Trabzon --oran 1.95 3.60 3.90
+python tahmin.py guc T1                        # takım güç sıralaması
+python tahmin.py test --ayarla                 # geriye dönük test + parametre ayarı (~2-3 dk)
+python tahmin.py gunluk                        # günün tahmin mesajı (ekrana)
+python tahmin.py karne                         # sonuçlanan tahminlerin karnesi (ekrana)
+```
+
+Takım adları football-data.co.uk yazımıyla eşleşir (Fenerbahce, Besiktas, Man City...).
+Yarım yazarsan en yakın adı bulmaya çalışır.
+
+## Telegram botu (GitHub üzerinde otomatik)
+
+Bot her sabah **08:17 (TR)** saatinde GitHub Actions'ta kendiliğinden çalışır:
+
+1. **Karne:** Sonucu açıklanan tahminleri puanlar ve gönderir (✅/❌ 1X2, 🎯 tam skor,
+   güven seviyesine göre isabet). Sonuçlar football-data.co.uk'ye genelde 1-2 gün içinde
+   düşer, bu yüzden bazı maçların karnesi bir iki gün gecikebilir.
+2. **Haftalık karne:** Geçen haftanın (Pzt–Paz) özeti, tüm sonuçlar gelince (en geç perşembe) bir kez.
+3. **Günün tahminleri:** Bugünün maçları, Türkiye saatiyle, güven seviyesine göre işaretli
+   (🟢 yüksek ≥%70, 🟡 orta %55-70, ⚪ düşük).
+
+Tüm tahminler `tahminler/YYYY-AA-GG.json` dosyalarına kaydedilip depoya işlenir.
+Yani botun geçmiş performansı her zaman depoda durur.
+
+### Kurulum (bir kerelik)
+
+1. **Telegram botu oluştur:** Telegram'da `@BotFather`'a `/newbot` yaz, bir isim ver.
+   Sana verdiği **token**'ı kopyala. Sonra kendi botunu aç ve `/start` yaz.
+2. **Token'ı GitHub'a ekle:** Depoda *Settings → Secrets and variables → Actions →
+   New repository secret*. Adı: `TELEGRAM_BOT_TOKEN`, değeri: token.
+3. **Chat id'ni bul:** *Actions* sekmesi → **Telegram chat id bul** → *Run workflow*.
+   Bitince işin çıktısında `TELEGRAM_CHAT_ID = 123456789` yazar. Bunu da
+   `TELEGRAM_CHAT_ID` adıyla secret olarak ekle. (Bir gruba göndermek istersen botu gruba
+   ekleyip grupta bir mesaj yaz, sonra bu adımı tekrarla. Grup id'leri eksiyle başlar.)
+4. **Dene:** *Actions* → **Günlük tahmin ve karne** → *Run workflow*. Telegram'a mesaj gelmeli.
+
+İsteğe bağlı: *Settings → Secrets and variables → Actions → Variables* altında
+`MIN_GUVEN` = `orta` dersen mesajda yalnızca orta ve yüksek güvenli maçlar gösterilir.
+
+Not: football-data.co.uk fikstür listesini maçlardan birkaç gün önce yayınlar. Hafta içi
+maçlar listeye geç girerse o gün "maç yok" mesajı gelebilir.
+
+## Veri: nereden geliyor?
+
+| Kaynak | Ne alıyoruz | Neden |
+|---|---|---|
+| football-data.co.uk `mmz4281/<sezon>/<lig>.csv` | Son 4 sezonun sonuçları, şutlar, isabetli şutlar, 10+ bahis şirketinin oranları | Ücretsiz, API anahtarı yok, Süper Lig dahil, düzenli güncelleniyor |
+| football-data.co.uk `fixtures.csv` | Önümüzdeki günlerin maçları ve oranları | Aynı takım adları, eşleştirme sorunu çıkmıyor |
+
+İndirilen dosyalar `data/` klasöründe tutulur. Güncel sezon 12 saatte bir, fikstür 3 saatte bir yenilenir.
+
+## Analiz: nasıl tahmin ediyor?
+
+1. **Dixon-Coles modeli.** Her takımın bir hücum ve bir savunma gücü var. Ev sahibinin
+   gol beklentisi `exp(ortalama + ev avantajı + hücum_ev + savunma_dep)` ile hesaplanır.
+   Goller Poisson dağılımıyla modellenir. Poisson'un yanlış tahmin ettiği düşük skorlar
+   (0-0, 1-1, 1-0, 0-1) "rho" katsayısıyla düzeltilir. Sonuçta 0-0'dan 10-10'a kadar
+   her skorun olasılığını veren bir matris elde edilir.
+2. **Zaman ağırlığı.** Eski maçlar `exp(-xi × gün)` oranında daha az sayılır. Böylece
+   güncel form öne çıkar. Ayarlanan değer xi=0.004, yani yaklaşık 6 aylık yarı ömür.
+3. **İsabetli şut düzeltmesi (basit xG).** Model gol sayısının yanında isabetli şutları da
+   hedef olarak kullanır: `y = α·gol + (1-α)·isabetli_şut·lig_dönüşüm_oranı`. Bu şans
+   faktörünü biraz törpüler.
+4. **Piyasa harmanı.** Maçın oranı varsa marjı temizlenmiş piyasa olasılığı modelle
+   harmanlanır. Skor matrisi yeni 1X2 olasılıklarına göre yeniden ölçeklenir.
+5. **Çıktılar.** Tahmini skor (en olası sonucun içindeki en olası skor), xG, 1/X/2,
+   2.5 Üst, KG Var, en olası 4 skor ve oranlar verildiyse "değerli" görünen seçenek.
+
+Bütün parametreler (xi, α, piyasa ağırlığı) bir önceki sezonda ayarlanır ve sonraki
+sezonda test edilir. Test, her haftayı yalnızca o haftadan önceki verilerle tahmin
+eder (walk-forward), yani gelecek bilgisi sızmaz.
+
+## Sonuçlar (8 lig toplamı, haftalık walk-forward)
+
+Güven seviyesine göre (2025/26): 🟢 yüksek %80 tuttu (ort. oran 1.25), 🟡 orta %66
+(1.56), ⚪ düşük %45. Yüksek isabet düşük oranlı favorilerden geliyor ve kâr anlamına gelmiyor.
+
+| Sezon | Maç | 1X2 isabet | Tam skor | 2.5 Alt/Üst | RPS (düşük iyi) |
+|---|---|---|---|---|---|
+| 2025/26 | 2658 | %53.7 | %11.9 | %57.3 | 0.1936 |
+| 2026/27 (bugüne kadar) | 1091 | %54.4 | %9.9 | %61.0 | 0.199 |
+
+Aynı sezonlarda yalnızca model RPS 0.1986 aldı, yalnızca piyasa 0.1934. Kısacası:
+
+- **Tek başına istatistik modeli bahis piyasasından biraz daha kötü.** Bu normal: oranlar
+  sakatlık, kadro ve haber gibi bizim görmediğimiz bilgileri de içeriyor.
+- Harman 1X2'de neredeyse piyasa kadar iyi. Modelin asıl katkısı **skor dağılımı**
+  (tam skor, alt/üst, KG) ve **oranı olmayan maçlar**.
+- **"Değer bahsi" simülasyonu 2025/26'da 560 bahiste yaklaşık %-30 getiri verdi.**
+  Bu programla bahisçiyi sistematik olarak yenmeyi bekleme. Değerli görünen işaretini
+  kazanç sinyali olarak kullanma.
+- Tam skor tahmini doğası gereği zor. En olası skorun olasılığı genelde %10-13, maçların
+  ~%10-12'sinde tutuyor.
+
+## Bilinen sınırlar / sonraki adımlar
+
+- Yeni yükselen takımların sezon başında verisi az. Bu durumda program uyarı veriyor.
+- Kadro, sakatlık ve kart bilgisi yok. Bir API (ör. API-Football) eklenebilir.
+- Gerçek xG verisi (Understat, FBref) ile şut düzeltmesi iyileştirilebilir.
+- Canlı maç bildirimleri için canlı skor veren bir API gerekir (ör. API-Football).
+- Tahminleri Türkçe yorumlayan bir LLM katmanı eklenebilir. Rakamları üreten bu
+  istatistik modeli olmalı, LLM yalnızca anlatmalı.

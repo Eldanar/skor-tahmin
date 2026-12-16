@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Skor Tahmin — Türkiye ve Avrupa ligleri için maç skoru tahmin botu.
+
+Kullanım örnekleri:
+  python tahmin.py fikstur                     # önümüzdeki maçlar (tüm ligler)
+  python tahmin.py fikstur --lig T1 E0
+  python tahmin.py mac T1 Galatasaray Fenerbahce
+  python tahmin.py mac T1 Galatasaray Fenerbahce --oran 2.10 3.40 3.30
+  python tahmin.py guc T1                      # takım güç sıralaması
+  python tahmin.py test --ayarla               # geriye dönük test + parametre ayarı
+  python tahmin.py gunluk [--gonder]           # günün tahminleri (Telegram'a)
+  python tahmin.py karne  [--gonder]           # sonuçlanan maçların karnesi
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from skor_tahmin.backtest import evaluate, market_only, walk_forward
+from skor_tahmin.data import load_fixtures, load_league
+from skor_tahmin.leagues import LEAGUES, current_season_end_year, resolve
+from skor_tahmin.model import DixonColes, Params
+from skor_tahmin.predict import format_match, predict_match
+
+CONFIG = Path(__file__).resolve().parent / "config.json"
+
+
+def load_params() -> Params:
+    if CONFIG.exists():
+        return Params(**json.loads(CONFIG.read_text()))
+    return Params()
+
+
+def fit_league(div: str, p: Params) -> DixonColes:
+    df = load_league(div)
+    return DixonColes(p).fit(df, ref_date=pd.Timestamp.today().normalize())
+
+
+def odds_of(row) -> dict | None:
+    o = {"H": row.get("AvgH"), "D": row.get("AvgD"), "A": row.get("AvgA")}
+    return o if all(pd.notna(v) for v in o.values()) else None
+
+
+# ------------------------------------------------------------------ komutlar
+def cmd_fikstur(a):
+    p = load_params()
+    divs = [resolve(x) for x in a.lig] if a.lig else list(LEAGUES)
+    fx = load_fixtures(divs)
+    if fx.empty:
+        print("Seçilen liglerde fixtures.csv içinde yaklaşan maç yok.\n"
+              "football-data.co.uk listeyi genelde hafta içi günceller; "
+              "tek maç için: python tahmin.py mac T1 EvSahibi Deplasman")
+        return
+    models, rows = {}, []
+    for _, g in fx.iterrows():
+        div = g["Div"]
+        if div not in models:
+            models[div] = fit_league(div, p)
+        try:
+            r = predict_match(models[div], g["HomeTeam"], g["AwayTeam"], odds_of(g))
+        except KeyError as e:
+            print(f"[atlandı] {e}")
+            continue
+        hdr = f"{LEAGUES[div]} · {g['Date']:%d.%m.%Y} {g.get('Time', '') or ''}"
+        print(format_match(r, hdr))
+        print()
+        rows.append({"Lig": div, "Tarih": g["Date"].date(), "Ev": r["home"], "Dep": r["away"],
+                     "Skor": f"{r['score'][0]}-{r['score'][1]}",
+                     "1": round(r["p_home"], 3), "X": round(r["p_draw"], 3), "2": round(r["p_away"], 3),
+                     "2.5Ü": round(r["over25"], 3), "KG": round(r["btts"], 3),
+                     "xG_ev": round(r["xg_home"], 2), "xG_dep": round(r["xg_away"], 2)})
+    if a.csv and rows:
+        pd.DataFrame(rows).to_csv(a.csv, index=False)
+        print(f"CSV yazıldı: {a.csv}")
+
+
+def cmd_mac(a):
+    p = load_params()
+    div = resolve(a.lig)
+    model = fit_league(div, p)
+    odds = dict(zip("HDA", a.oran)) if a.oran else None
+    r = predict_match(model, a.ev, a.dep, odds)
+    print(format_match(r, LEAGUES[div]))
+    if a.matris:
+        m = pd.DataFrame(r["matrix"][:6, :6] * 100, index=[f"{r['home'][:10]} {i}" for i in range(6)],
+                         columns=[f"{j}" for j in range(6)])
+        print("\n  Skor olasılık matrisi (%, satır=ev, sütun=deplasman):")
+        print(m.round(1).to_string())
+
+
+def cmd_guc(a):
+    div = resolve(a.lig)
+    model = fit_league(div, load_params())
+    cur = load_league(div, n_seasons=1)
+    teams = set(cur["HomeTeam"]) | set(cur["AwayTeam"])
+    r = model.ratings()
+    r = r[r["Takım"].isin(teams)].reset_index(drop=True)
+    r.index += 1
+    print(f"{LEAGUES[div]} — güç sıralaması (0 = model ortalaması)\n"
+          f"Ev sahibi avantajı: +{model.home:.2f} (log), rho={model.rho:.3f}")
+    print(r.round(3).to_string())
+
+
+def cmd_test(a):
+    divs = [resolve(x) for x in a.lig] if a.lig else list(LEAGUES)
+    end = current_season_end_year()
+    tune_year, test_years = end - 2, [end - 1, end]
+    p = load_params()
+
+    if a.ayarla:
+        print(f"Parametre ayarı {tune_year - 1}/{tune_year % 100} sezonunda yapılıyor ...")
+        best = None
+        for xi, alpha in itertools.product([0.0015, 0.0025, 0.004], [1.0, 0.6, 0.3]):
+            pp = Params(xi=xi, alpha=alpha)
+            recs = sum((walk_forward(d, tune_year, pp) for d in divs), [])
+            for mw in (0.0, 0.25, 0.5, 0.75, 0.9):
+                s = evaluate(recs, mw)
+                print(f"  xi={xi:<7} alpha={alpha:<4} piyasa={mw:<5} RPS={s['RPS']:.4f} "
+                      f"LogLoss={s['LogLoss']:.4f} 1X2=%{s['1X2 isabet %']:.1f} skor=%{s['Tam skor %']:.1f}")
+                if best is None or s["RPS"] < best[0]:
+                    best = (s["RPS"], Params(xi=xi, alpha=alpha, market_w=mw))
+        p = best[1]
+        CONFIG.write_text(json.dumps(p.__dict__, indent=2))
+        print(f"\nEn iyi: {p}  → {CONFIG.name} dosyasına yazıldı\n")
+
+    for y in test_years:
+        print(f"=== Test sezonu {y - 1}/{y % 100} (ayardan bağımsız, haftalık walk-forward) ===")
+        all_recs = []
+        table = []
+        for d in divs:
+            recs = walk_forward(d, y, p)
+            all_recs += recs
+            if recs:
+                s = evaluate(recs, p.market_w)
+                table.append({"Lig": d, **s})
+        table.append({"Lig": "TOPLAM", **evaluate(all_recs, p.market_w)})
+        print(pd.DataFrame(table).round(3).to_string(index=False))
+        mo = market_only(all_recs)
+        mm = evaluate(all_recs, 0.0)
+        print(f"  Karşılaştırma → sadece model: RPS {mm['RPS']:.4f}, 1X2 %{mm['1X2 isabet %']:.1f} | "
+              f"sadece piyasa: RPS {mo['RPS']:.4f}, 1X2 %{mo['1X2 isabet %']:.1f}\n")
+
+
+def cmd_gunluk(a):
+    from skor_tahmin import bot, telegram
+    day = dt.date.fromisoformat(a.tarih) if a.tarih else bot.today_tr()
+    msg = bot.run_daily(load_params(), day, a.min_guven)
+    telegram.send(msg, a.gonder)
+
+
+def cmd_karne(a):
+    from skor_tahmin import bot, telegram
+    msg = bot.format_report(bot.grade_pending())
+    if msg:
+        telegram.send(msg, a.gonder)
+    else:
+        print("Yeni sonuçlanan tahmin yok.")
+    weekly = bot.weekly_due()
+    if weekly:
+        telegram.send(weekly, a.gonder)
+
+
+def cmd_chatid(a):
+    from skor_tahmin import telegram
+    ids = telegram.find_chat_ids()
+    if not ids:
+        print("Hiç mesaj bulunamadı. Telegram'da botuna /start yaz, sonra tekrar çalıştır.")
+    for cid, name in ids:
+        print(f"TELEGRAM_CHAT_ID = {cid}   ← {name}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Maç skoru tahmin botu")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("fikstur", help="yaklaşan maçları tahmin et")
+    s.add_argument("--lig", nargs="*", help=f"lig kodları ({', '.join(LEAGUES)})")
+    s.add_argument("--csv", help="sonuçları CSV'ye yaz")
+    s.set_defaults(f=cmd_fikstur)
+
+    s = sub.add_parser("mac", help="tek maç tahmini")
+    s.add_argument("lig")
+    s.add_argument("ev")
+    s.add_argument("dep")
+    s.add_argument("--oran", nargs=3, type=float, metavar=("1", "X", "2"), help="bahis oranları (opsiyonel)")
+    s.add_argument("--matris", action="store_true", help="skor olasılık matrisini göster")
+    s.set_defaults(f=cmd_mac)
+
+    s = sub.add_parser("guc", help="takım güç sıralaması")
+    s.add_argument("lig")
+    s.set_defaults(f=cmd_guc)
+
+    s = sub.add_parser("test", help="geriye dönük test")
+    s.add_argument("--lig", nargs="*")
+    s.add_argument("--ayarla", action="store_true", help="parametreleri önceki sezonda ayarla")
+    s.set_defaults(f=cmd_test)
+
+    s = sub.add_parser("gunluk", help="günün tahminlerini üret, kaydet, (Telegram'a) gönder")
+    s.add_argument("--gonder", action="store_true", help="Telegram'a gönder")
+    s.add_argument("--tarih", help="YYYY-AA-GG (varsayılan: bugün, Türkiye saati)")
+    s.add_argument("--min-guven", default="düşük", choices=["yüksek", "orta", "düşük"],
+                   help="bu güvenin altındaki maçları mesajda gösterme")
+    s.set_defaults(f=cmd_gunluk)
+
+    s = sub.add_parser("karne", help="sonuçlanan tahminleri puanla ve karne gönder")
+    s.add_argument("--gonder", action="store_true")
+    s.set_defaults(f=cmd_karne)
+
+    s = sub.add_parser("chatid", help="Telegram chat id'ni bul (TELEGRAM_BOT_TOKEN gerekli)")
+    s.set_defaults(f=cmd_chatid)
+
+    a = ap.parse_args(argv)
+    a.f(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

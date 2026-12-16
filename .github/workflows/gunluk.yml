@@ -1,0 +1,57 @@
+name: Günlük tahmin ve karne
+
+on:
+  schedule:
+    - cron: "17 5 * * *"     # her gün 05:17 UTC = 08:17 Türkiye saati
+  workflow_dispatch:          # Actions sekmesinden elle çalıştırmak için
+    inputs:
+      min_guven:
+        description: "Mesajda gösterilecek en düşük güven"
+        default: "düşük"
+        type: choice
+        options: ["düşük", "orta", "yüksek"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Veri önbelleği
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: veri-${{ github.run_id }}
+          restore-keys: veri-
+
+      - name: Karne (sonuçlanan maçlar + haftalık özet)
+        run: python tahmin.py karne --gonder
+
+      - name: Günün tahminleri
+        run: python tahmin.py gunluk --gonder --min-guven "${{ inputs.min_guven || vars.MIN_GUVEN || 'düşük' }}"
+
+      - name: Tahmin kayıtlarını depoya işle
+        run: |
+          git config user.name "skor-tahmin-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tahminler
+          git diff --cached --quiet || git commit -m "Tahminler ve karne: $(TZ=Europe/Istanbul date +%F)"
+          git push

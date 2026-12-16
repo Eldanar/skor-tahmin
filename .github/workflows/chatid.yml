@@ -1,0 +1,17 @@
+name: Telegram chat id bul
+
+on:
+  workflow_dispatch:
+
+jobs:
+  chatid:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -c "from skor_tahmin.telegram import find_chat_ids as f; [print('TELEGRAM_CHAT_ID =', c, '<-', n) for c, n in f()] or print('Mesaj yok - Telegram da bota /start yazip tekrar calistir.')"
