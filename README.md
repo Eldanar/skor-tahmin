@@ -66,7 +66,7 @@ Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir (her biri 
 | ⚖️ Standart | en az 4.00 | 〃 |
 | 🚀 Yüksek oranlı | en az 10.00 | 〃 |
 
-Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Modelin %30'un altında gördüğü ve
+Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Oranı 1.30'un altında olan, modelin %30'un altında gördüğü ya da
 piyasayla çok ayrıştığı seçimler alınmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
 (İddaa genelde biraz düşüktür). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
 bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftalık karnede her

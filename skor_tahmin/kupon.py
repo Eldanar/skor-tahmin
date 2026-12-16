@@ -18,7 +18,7 @@ KINDS = [  # (anahtar, simge, ad, en düşük toplam oran)
 ]
 MIN_LEGS, MAX_LEGS = 2, 4
 MIN_P = 0.30        # modelin bu olasılığın altında gördüğü seçimler kupona girmez
-MIN_ODD = 1.03      # bundan düşük oranlı seçimler kupona hiçbir şey katmaz
+MIN_ODD = 1.30      # bundan düşük oranlı seçimler kupona alınmaz
 MIN_VALUE = 0.88    # olasılık × oran; model ile piyasanın çok ayrıştığı (zararlı) seçimler elenir
 TOP_LEGS = 30       # arama bu kadar en olası seçim arasında yapılır
 
