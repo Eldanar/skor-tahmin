@@ -261,17 +261,10 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                     hg, ag = e["hg"], e["ag"]
                 bot._grade(x, hg, ag)
                 x["bitti"] = True
-                live_txt = []
                 for t in x.get("canli", []):
-                    if t.get("market"):
-                        if t.get("hit") is None:
-                            t["hit"] = tip_result(tuple(t["kind"]), hg, ag, final=True)
-                        live_txt.append(f"{t['market']} {'✅' if t['hit'] else '❌'}")
-                mark = "✅" if x["hit_1x2"] else "❌"
-                star = " 🎯" if x["hit_score"] else ""
-                extra = f" [{x['final_note']} {x['final'][0]}-{x['final'][1]}]" if x.get("final") else ""
-                msgs["ft"].append(f"{mark} {_line(x, hg, ag)}{extra}  <i>(tahmin {x['score'][0]}-{x['score'][1]}, "
-                                  f"{x['pick']})</i>{star}" + (f"\n      canlı: {', '.join(live_txt)}" if live_txt else ""))
+                    if t.get("market") and t.get("hit") is None:
+                        t["hit"] = tip_result(tuple(t["kind"]), hg, ag, final=True)
+                msgs["ft"].append(bot.result_block(x, hg, ag))
     out = []
     if msgs["recheck"]:
         out.append("🕐 <b>Maça 1 saat kala kontrol</b>\n" + "\n".join(msgs["recheck"]))
@@ -280,7 +273,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
     if msgs["settled"]:
         out.append("⚡ <b>Canlı tahmin sonucu</b>\n" + "\n".join(msgs["settled"]))
     if msgs["ft"]:
-        out.append("🏁 <b>Maç sonu</b>\n" + "\n".join(msgs["ft"]))
+        out.append("🏁 <b>Maç sonu</b>\n\n" + "\n\n".join(msgs["ft"]))
     return out
 
 
@@ -331,7 +324,9 @@ def cmd_report(today: dt.date) -> str:
             items += [x for x in json.loads(p.read_text()) if x.get("result") is not None]
     if not items:
         return "Son 7 günde puanlanmış tahmin yok."
-    return f"📊 <b>Son 7 gün</b> — {len(items)} maç\n\n" + bot._summary(items)
+    hit = sum(bool(x["hit_1x2"]) for x in items)
+    return (f"🗓 <b>Son 7 gün</b>\n{len(items)} maç  ·  ✅ {hit} tuttu  ❌ {len(items) - hit} yattı\n\n"
+            + bot._summary(items))
 
 
 def _reply(text: str, chat: str) -> None:

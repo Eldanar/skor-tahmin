@@ -476,52 +476,86 @@ def grade_pending(today: dt.date | None = None) -> list[dict]:
     return newly
 
 
+def _bar(h: int, n: int, width: int = 10) -> str:
+    k = round(width * h / n) if n else 0
+    return "▰" * k + "▱" * (width - k)
+
+
+def _stat(label: str, h: int, n: int, bold: bool = False) -> str:
+    val = f"{h}/{n}"
+    val = f"<b>{val}</b>" if bold else val
+    return f"{label}\n{_bar(h, n)}  {val} · %{round(100 * h / n) if n else 0}"
+
+
 def _summary(items: list[dict]) -> str:
     n = len(items)
-    pct = lambda k: f"{sum(x[k] for x in items)}/{n} (%{round(100 * sum(x[k] for x in items) / n)})"
-    lines = [f"1X2: <b>{pct('hit_1x2')}</b>", f"Tam skor: {pct('hit_score')}",
-             f"2.5 Alt/Üst: {pct('hit_ou')}", f"KG Var/Yok: {pct('hit_btts')}"]
+    cnt = lambda k: sum(bool(x[k]) for x in items)
+    lines = ["📊 <b>Özet</b>",
+             _stat("Maç sonucu (1-X-2)", cnt("hit_1x2"), n, bold=True),
+             _stat("2.5 Alt/Üst", cnt("hit_ou"), n),
+             _stat("KG Var/Yok", cnt("hit_btts"), n),
+             _stat("Tam skor", cnt("hit_score"), n)]
+    tips = [t for x in items for t in x.get("canli", []) if t.get("market") and t.get("hit") is not None]
+    if tips:
+        lines.append(_stat("Canlı tahminler", sum(bool(t["hit"]) for t in tips), len(tips)))
     by = []
     for _, name, icon in TIERS:
         t = [x for x in items if x["tier"] == name]
         if t:
-            h = sum(x["hit_1x2"] for x in t)
-            by.append(f"{icon} {name}: {h}/{len(t)} (%{round(100 * h / len(t))})")
+            h = sum(bool(x["hit_1x2"]) for x in t)
+            by.append(f"{icon} {name}: {h}/{len(t)} · %{round(100 * h / len(t))}")
     if by:
-        lines.append("Güvene göre 1X2: " + " · ".join(by))
-    tips = [t for x in items for t in x.get("canli", []) if t.get("market") and t.get("hit") is not None]
+        lines.append("<b>Güvene göre maç sonucu</b>\n" + "\n".join(by))
+    return "\n\n".join([lines[0] + "\n" + lines[1]] + lines[2:])
+
+
+def result_block(x: dict, hg: int | None = None, ag: int | None = None) -> str:
+    """Bir maçın sonucu + tahmini + canlı tahminleri (karne ve maç sonu bildirimi için)."""
+    h, a = _names(x)
+    hg, ag = (x["result"] if hg is None else (hg, ag))
+    mark = "✅" if x["hit_1x2"] else "❌"
+    extra = f"  <i>({x['final_note']} {x['final'][0]}-{x['final'][1]})</i>" if x.get("final") else ""
+    star = "  🎯 tam skor!" if x["hit_score"] else ""
+    lines = [f"{mark} {_e(h)} <b>{hg}-{ag}</b> {_e(a)}{extra}",
+             f"      Tahmin: {_e(pick_text(x))} %{round(100 * max(x['p']))} · skor {x['score'][0]}-{x['score'][1]}{star}"]
+    tips = [t for t in x.get("canli", []) if t.get("market")]
     if tips:
-        h = sum(bool(t["hit"]) for t in tips)
-        lines.append(f"Canlı tahminler: {h}/{len(tips)} (%{round(100 * h / len(tips))})")
+        lines.append("      Canlı: " + " · ".join(
+            f"{t['market']} {'✅' if t.get('hit') else ('❌' if t.get('hit') is False else '⏳')}" for t in tips))
     return "\n".join(lines)
+
+
+def _day_range(days: list[str]) -> str:
+    d0, d1 = dt.date.fromisoformat(days[0]), dt.date.fromisoformat(days[-1])
+    if d0 == d1:
+        return tr_date(d0)
+    if d0.month == d1.month:
+        return f"{d0.day}–{d1.day} {AYLAR[d1.month - 1]}"
+    return f"{d0.day} {AYLAR[d0.month - 1]} – {d1.day} {AYLAR[d1.month - 1]}"
 
 
 def format_report(items: list[dict]) -> str | None:
     if not items:
         return None
     days = sorted({x["date_tr"] for x in items})
-    rng = (f"{dt.date.fromisoformat(days[0]):%d.%m}" if len(days) == 1 else
-           f"{dt.date.fromisoformat(days[0]):%d.%m} – {dt.date.fromisoformat(days[-1]):%d.%m}")
-    parts = [f"📋 <b>Karne — {rng} maçları</b>"]
+    n = len(items)
+    hit = sum(bool(x["hit_1x2"]) for x in items)
+    exact = sum(bool(x["hit_score"]) for x in items)
+    head = (f"📋 <b>Karne</b>\n📅 {_day_range(days)} maçları\n"
+            f"{n} maç  ·  ✅ {hit} tuttu  ❌ {n - hit} yattı" + (f"  🎯 {exact} tam skor" if exact else ""))
+    parts = [head, _summary(items)]
     for key in ORDER:
-        games = [x for x in items if x["div"] == key]
+        games = sorted([x for x in items if x["div"] == key], key=lambda x: (x["date_tr"], x["time_tr"]))
         if not games:
             continue
         flag, name = comp_title(key)
-        lines = [f"{flag} <b>{_e(name)}</b>"]
-        for x in sorted(games, key=lambda x: (x["date_tr"], x["time_tr"])):
-            h, a = _names(x)
-            mark = "✅" if x["hit_1x2"] else "❌"
-            star = " 🎯" if x["hit_score"] else ""
-            extra = f" [{x['final_note']} {x['final'][0]}-{x['final'][1]}]" if x.get("final") else ""
-            live = " ".join(("✅" if t["hit"] else "❌") for t in x.get("canli", [])
-                            if t.get("market") and t.get("hit") is not None)
-            lines.append(f"{mark} {_e(h)} <b>{x['result'][0]}-{x['result'][1]}</b> {_e(a)}{extra}"
-                         f"  <i>(tahmin {x['score'][0]}-{x['score'][1]}, {x['pick']})</i>{star}"
-                         + (f"  canlı {live}" if live else ""))
-        parts.append("\n".join(lines))
-    parts.append(_summary(items))
-    parts.append("✅/❌ = 1X2 tuttu mu · 🎯 = tam skor bildi · kupada 90 dk skoru esas alınır")
+        blocks = [result_block(x) for x in games]
+        parts.append(f"━━━━━━━━━━━━━━\n{flag} <b>{_e(tr_upper(name))}</b>\n\n" + blocks[0])
+        parts.extend(blocks[1:])
+    legend = ["━━━━━━━━━━━━━━", "✅/❌ maç sonucu tahmini tuttu mu · 🎯 skoru da bildi"]
+    if any(x.get("cup") for x in items):
+        legend.append("🏆 Kupada 90 dakika skoru esas alınır")
+    parts.append("\n".join(legend))
     return "\n\n".join(parts)
 
 
@@ -551,9 +585,13 @@ def weekly_due(today: dt.date | None = None) -> str | None:
     log_path.write_text(json.dumps(sent))
     league = [x for x in graded if not x.get("cup")]
     cups = [x for x in graded if x.get("cup")]
-    msg = (f"📊 <b>Haftalık Karne — {start:%d.%m} – {end:%d.%m}</b>\n"
-           f"{len(graded)} maç puanlandı\n\n" + _summary(graded))
+    hit = sum(bool(x["hit_1x2"]) for x in graded)
+    msg = (f"🗓 <b>Haftalık Karne</b>\n📅 {_day_range([start.isoformat(), end.isoformat()])}\n"
+           f"{len(graded)} maç  ·  ✅ {hit} tuttu  ❌ {len(graded) - hit} yattı\n\n" + _summary(graded))
     if league and cups:
-        msg += f"\n\n<b>Lig maçları</b> ({len(league)})\n" + _summary(league)
-        msg += f"\n\n<b>Kupa / Avrupa</b> ({len(cups)})\n" + _summary(cups)
+        lh = sum(bool(x["hit_1x2"]) for x in league)
+        ch = sum(bool(x["hit_1x2"]) for x in cups)
+        msg += (f"\n\n<b>Lig ve kupa ayrı</b>\n"
+                f"⚽ Lig maçları: {lh}/{len(league)} · %{round(100 * lh / len(league))}\n"
+                f"🏆 Kupa / Avrupa: {ch}/{len(cups)} · %{round(100 * ch / len(cups))}")
     return msg
