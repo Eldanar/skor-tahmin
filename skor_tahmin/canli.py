@@ -238,7 +238,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         rec.update({"market": tip[0], "kind": list(tip[1]), "prob": round(tip[2], 3), "hit": None})
                         used.add(tip[0])
                         red = f" 🟥{e['red_home']}-{e['red_away']}" if (e["red_home"] or e["red_away"]) else ""
-                        msgs["live"].append(f"⏱ {label}  {_line(x, hg, ag)}{red}\n      → <b>{tip[0]}</b> (%{round(100*tip[2])})")
+                        msgs["live"].append(f"⏱ {label}  {_line(x, hg, ag)}{red}\n      → <b>{tip[0]}</b> (%{round(100*tip[2])}) · adil oran <b>{1 / tip[2]:.2f}</b>")
                     tips.append(rec)
                     done.add(label)
 
@@ -269,7 +269,9 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
     if msgs["recheck"]:
         out.append("🕐 <b>Maça 1 saat kala kontrol</b>\n" + "\n".join(msgs["recheck"]))
     if msgs["live"]:
-        out.append("🔴 <b>Canlı tahmin</b>\n" + "\n".join(msgs["live"]))
+        out.append("🔴 <b>Canlı tahmin</b>\n" + "\n".join(msgs["live"])
+                   + "\n<i>Adil oran = 1 ÷ olasılık. İddaa'daki canlı oran bundan yüksekse bahis değerli; "
+                   "düşükse değil.</i>")
     if msgs["settled"]:
         out.append("⚡ <b>Canlı tahmin sonucu</b>\n" + "\n".join(msgs["settled"]))
     if msgs["ft"]:
