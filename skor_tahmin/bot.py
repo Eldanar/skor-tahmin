@@ -281,35 +281,83 @@ def _names(x: dict) -> tuple[str, str]:
     return (x.get("home_disp") or display(div, x["home"]), x.get("away_disp") or display(div, x["away"]))
 
 
+GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
+         "Eylül", "Ekim", "Kasım", "Aralık"]
+TIER_LABEL = {"yüksek": "yüksek", "orta": "orta", "düşük": "düşük"}
+
+
+def tr_upper(t: str) -> str:
+    return t.replace("i", "İ").replace("ı", "I").upper()
+
+
+def tr_date(d: dt.date) -> str:
+    return f"{d.day} {AYLAR[d.month - 1]} {GUNLER[d.weekday()]}"
+
+
+def pick_text(x: dict) -> str:
+    """Tahmini cümleyle: 'Fenerbahçe kazanır' / 'Beraberlik'."""
+    h, a = _names(x)
+    return {"1": f"{h} kazanır", "X": "Beraberlik", "2": f"{a} kazanır"}[x["pick"]]
+
+
+def _match_block(x: dict) -> str:
+    h, a = _names(x)
+    p1, px, p2 = (round(100 * v) for v in x["p"])
+    pmax = round(100 * max(x["p"]))
+    ou = (f"2.5 Üst %{round(100 * x['over25'])}" if x["over25"] >= 0.5
+          else f"2.5 Alt %{round(100 * (1 - x['over25']))}")
+    kg = (f"KG Var %{round(100 * x['btts'])}" if x["btts"] >= 0.5
+          else f"KG Yok %{round(100 * (1 - x['btts']))}")
+    notes = []
+    if x.get("source") == "oran":
+        notes.append(MARKET_ICON)
+    if x.get("low_data"):
+        notes.append("⚠️ az veri")
+    note = ("  " + " ".join(notes)) if notes else ""
+    return (f"<b>{x['time_tr']}</b>  {_e(h)} – {_e(a)}\n"
+            f"{ICON[x['tier']]} <b>{_e(pick_text(x))}</b> · %{pmax}{note}\n"
+            f"Skor <b>{x['score'][0]}-{x['score'][1]}</b> · {ou} · {kg}\n"
+            f"<i>1 %{p1} · X %{px} · 2 %{p2}</i>")
+
+
 def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") -> str:
-    head = f"⚽ <b>Günün Tahminleri — {day:%d.%m.%Y}</b>"
+    head = f"⚽ <b>Günün Tahminleri</b>\n📅 {tr_date(day)}"
     if not preds:
         return head + "\n\nBugün takip edilen lig ve kupalarda maç yok."
     shown = [x for x in preds if TIER_ORDER[x["tier"]] <= TIER_ORDER[min_tier]]
-    parts = [head]
+    counts = {name: sum(x["tier"] == name for x in shown) for _, name, _ in TIERS}
+    summary = f"{len(shown)} maç  ·  " + "  ".join(f"{ICON[n]} {c} {TIER_LABEL[n]}" for n, c in counts.items() if c)
+    parts = [head + "\n" + summary]
+
+    top = sorted([x for x in shown if x["tier"] != "düşük"], key=lambda x: -max(x["p"]))[:5]
+    if len(shown) >= 4 and top:
+        lines = ["⭐ <b>Öne çıkanlar</b>"]
+        for x in top:
+            lines.append(f"{ICON[x['tier']]} {x['time_tr']} <b>{_e(pick_text(x))}</b> %{round(100 * max(x['p']))}\n"
+                         f"      <i>{_e(' – '.join(_names(x)))}</i>")
+        parts.append("\n".join(lines))
+
     for key in ORDER:
-        games = sorted([x for x in shown if x["div"] == key], key=lambda x: x["time_tr"])
+        games = sorted([x for x in shown if x["div"] == key], key=lambda x: (x["time_tr"], x["home"]))
         if not games:
             continue
         flag, name = comp_title(key)
-        lines = [f"{flag} <b>{_e(name)}</b>"]
-        for x in games:
-            h, a = _names(x)
-            p1, px, p2 = (round(100 * v) for v in x["p"])
-            mark = f" {MARKET_ICON}" if x.get("source") == "oran" else ""
-            lines.append(
-                f"{ICON[x['tier']]} {x['time_tr']}  {_e(h)} <b>{x['score'][0]}-{x['score'][1]}</b> {_e(a)}{mark}\n"
-                f"      1 %{p1} · X %{px} · 2 %{p2} | 2.5Ü %{round(100*x['over25'])} | KG %{round(100*x['btts'])}"
-                + ("  ⚠️ az veri" if x["low_data"] else ""))
-        parts.append("\n".join(lines))
+        blocks = [_match_block(x) for x in games]
+        # başlık ilk maçla aynı parçada kalsın (uzun mesaj bölünürken ayrılmasın)
+        parts.append(f"━━━━━━━━━━━━━━\n{flag} <b>{_e(tr_upper(name))}</b>\n\n" + blocks[0])
+        parts.extend(blocks[1:])
+
     hidden = len(preds) - len(shown)
     if hidden:
         parts.append(f"<i>{hidden} maç güven eşiğinin altında kaldığı için gösterilmedi.</i>")
-    legend = ["🟢 yüksek güven  🟡 orta  ⚪ düşük"]
+    legend = ["━━━━━━━━━━━━━━",
+              "🟢 yüksek (≥%70)  🟡 orta (%55-70)  ⚪ düşük",
+              "Yüzde: tahminin gerçekleşme olasılığı"]
     if any(x.get("source") == "oran" for x in shown):
-        legend.append(f"{MARKET_ICON} takımlar farklı liglerden/alt ligden: yalnız oranlardan hesaplandı")
+        legend.append(f"{MARKET_ICON} takımlar farklı liglerden: yalnız oranlardan hesaplandı")
     if any(x.get("cup") for x in shown):
-        legend.append("Kupa maçlarında tahmin 90 dakika içindir (uzatma/penaltı hariç).")
+        legend.append("🏆 Kupa tahminleri 90 dakika içindir")
     legend.append("<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>")
     parts.append("\n".join(legend))
     return "\n\n".join(parts)

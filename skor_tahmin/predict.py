@@ -43,6 +43,7 @@ TIERS = [(0.70, "yüksek", "🟢"), (0.55, "orta", "🟡"), (0.0, "düşük", "�
 
 def tier_of(p_max: float) -> tuple[str, str]:
     """Güven seviyesi: en olası sonucun (1/X/2) olasılığına göre."""
+    p_max = round(p_max, 2)  # ekranda görünen yüzdeyle tutarlı olsun (%54,9 → %55 → orta)
     for th, name, icon in TIERS:
         if p_max >= th:
             return name, icon
