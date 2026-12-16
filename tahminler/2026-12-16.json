@@ -38,7 +38,23 @@
   "result": null,
   "kontrol": true,
   "odds_src": "espn",
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Üst 0.5",
+    "kind": [
+     "over",
+     0.5
+    ],
+    "prob": 0.901,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "eng.league_cup",
@@ -77,7 +93,8 @@
   "odds_src": "oddsapi:18",
   "low_data": false,
   "espn_id": "401932163",
-  "result": null
+  "result": null,
+  "canli": []
  },
  {
   "div": "eng.league_cup",
@@ -98,25 +115,34 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4547,
-   0.249,
-   0.2962
+   0.4607,
+   0.2419,
+   0.2974
   ],
-  "over25": 0.5636,
-  "btts": 0.5886,
+  "over25": 0.5663,
+  "btts": 0.587,
   "xg": [
    1.65,
    1.27
   ],
   "odds": [
-   2.2,
-   4.04,
-   3.36
+   2.17,
+   4.18,
+   3.35
   ],
   "odds_src": "oddsapi:18",
   "low_data": false,
   "espn_id": "401932187",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 2.04,
+   "X": 3.93,
+   "2": 3.15,
+   "ust": 1.46,
+   "alt": 2.56
+  },
+  "canli": []
  },
  {
   "div": "esp.copa_del_rey",
@@ -137,25 +163,32 @@
   "pick": "2",
   "tier": "yüksek",
   "p": [
-   0.038,
-   0.0844,
-   0.8777
+   0.0377,
+   0.0784,
+   0.8839
   ],
-  "over25": 0.7827,
-  "btts": 0.4807,
+  "over25": 0.8193,
+  "btts": 0.5192,
   "xg": [
-   0.68,
-   3.47
+   0.76,
+   3.68
   ],
   "odds": [
-   26.34,
-   11.85,
-   1.14
+   26.49,
+   12.76,
+   1.13
   ],
   "odds_src": "oddsapi:13",
   "low_data": false,
   "espn_id": "401938081",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 25.94,
+   "X": 12.2,
+   "2": 1.06
+  },
+  "canli": []
  },
  {
   "div": "esp.copa_del_rey",
@@ -170,31 +203,40 @@
   "home_disp": "Mirandés",
   "away_disp": "Deportivo La Coruña",
   "score": [
-   1,
-   2
+   0,
+   1
   ],
   "pick": "2",
   "tier": "düşük",
   "p": [
-   0.2381,
-   0.2561,
-   0.5059
+   0.2317,
+   0.2591,
+   0.5092
   ],
-  "over25": 0.5395,
-  "btts": 0.5622,
+  "over25": 0.535,
+  "btts": 0.5588,
   "xg": [
-   1.13,
+   1.11,
    1.73
   ],
   "odds": [
-   4.2,
-   3.9,
-   1.98
+   4.32,
+   3.86,
+   1.96
   ],
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938084",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 3.99,
+   "X": 3.56,
+   "2": 1.81,
+   "ust": 1.69,
+   "alt": 2.02
+  },
+  "canli": []
  },
  {
   "div": "esp.copa_del_rey",
@@ -215,25 +257,34 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.1875,
-   0.2423,
-   0.5702
+   0.1828,
+   0.2433,
+   0.5739
   ],
-  "over25": 0.5242,
-  "btts": 0.5233,
+  "over25": 0.5232,
+  "btts": 0.5214,
   "xg": [
-   0.96,
-   1.82
+   0.95,
+   1.83
   ],
   "odds": [
-   5.33,
-   4.13,
-   1.75
+   5.47,
+   4.11,
+   1.74
   ],
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938067",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 5.07,
+   "X": 3.8,
+   "2": 1.61,
+   "ust": 1.75,
+   "alt": 1.97
+  },
+  "canli": []
  },
  {
   "div": "esp.copa_del_rey",
@@ -254,25 +305,34 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.2002,
-   0.2507,
-   0.5491
+   0.1939,
+   0.2493,
+   0.5569
   ],
-  "over25": 0.5124,
-  "btts": 0.523,
+  "over25": 0.5086,
+  "btts": 0.5163,
   "xg": [
-   0.98,
+   0.96,
    1.76
   ],
   "odds": [
-   4.99,
-   3.99,
-   1.82
+   5.16,
+   4.01,
+   1.8
   ],
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401938069",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 4.78,
+   "X": 3.71,
+   "2": 1.66,
+   "ust": 1.8,
+   "alt": 1.9
+  },
+  "canli": []
  },
  {
   "div": "ita.coppa_italia",
@@ -293,25 +353,34 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.5114,
-   0.2471,
-   0.2415
+   0.4889,
+   0.2584,
+   0.2527
   ],
-  "over25": 0.5167,
-  "btts": 0.528,
+  "over25": 0.5118,
+  "btts": 0.5318,
   "xg": [
    1.82,
    0.98
   ],
   "odds": [
-   1.98,
-   3.99,
-   4.08
+   2.09,
+   3.8,
+   3.88
   ],
   "odds_src": "oddsapi:15",
   "low_data": false,
   "espn_id": "401912251",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 1.94,
+   "X": 3.53,
+   "2": 3.6,
+   "ust": 1.72,
+   "alt": 2.02
+  },
+  "canli": []
  },
  {
   "div": "ned.cup",
@@ -326,30 +395,37 @@
   "home_disp": "PSV Eindhoven",
   "away_disp": "Vitesse",
   "score": [
-   4,
+   3,
    0
   ],
   "pick": "1",
   "tier": "yüksek",
   "p": [
-   0.8887,
-   0.0711,
-   0.0402
+   0.8668,
+   0.0844,
+   0.0489
   ],
-  "over25": 0.8798,
-  "btts": 0.6059,
+  "over25": 0.8502,
+  "btts": 0.5967,
   "xg": [
-   4.1,
-   0.96
+   3.79,
+   0.94
   ],
   "odds": [
-   1.04,
-   13.0,
-   23.0
+   1.07,
+   11.0,
+   19.0
   ],
   "odds_src": "espn",
   "low_data": false,
   "espn_id": "401932557",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "bahis": {
+   "1": 1.07,
+   "X": 11.0,
+   "2": 19.0
+  },
+  "canli": []
  }
 ]
