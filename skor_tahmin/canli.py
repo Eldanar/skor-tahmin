@@ -81,6 +81,22 @@ def adjust_xg(xg_h: float, xg_a: float, stats: dict | None, elapsed: float) -> t
     return upd(xg_h, stats["home"]["sot"]), upd(xg_a, stats["away"]["sot"])
 
 
+def fair_table(m: np.ndarray, hg: int, ag: int) -> str:
+    """İddaa'da hangi bahis açıksa onunla karşılaştırmak için başlıca bahislerin adil oranları."""
+    fo = lambda p: f"{1 / p:.2f}" if p >= 0.02 else "—"
+    t = hg + ag
+    p1, px, p2 = _p(m, lambda i, j: i > j), _p(m, lambda i, j: i == j), _p(m, lambda i, j: i < j)
+    lines = [f"MS 1 {fo(p1)} · X {fo(px)} · 2 {fo(p2)}"]
+    for line in (t + 0.5, t + 1.5, t + 2.5):
+        po = _p(m, lambda i, j: i + j > line)
+        if 0.03 <= po <= 0.97:
+            lines.append(f"{_goals(line)} Alt {fo(1 - po)} · Üst {fo(po)}")
+    if not (hg > 0 and ag > 0):
+        pb = _p(m, lambda i, j: (i > 0) & (j > 0))
+        lines.append(f"KG Var {fo(pb)} · Yok {fo(1 - pb)}")
+    return "📋 <i>Diğer bahislerin adil oranları:</i>\n" + "\n".join(f"      {x}" for x in lines)
+
+
 def stats_text(stats: dict) -> str:
     h, a = stats["home"], stats["away"]
     poss = f" · Topla oynama %{h['poss']:.0f}–{a['poss']:.0f}" if h.get("poss") is not None and a.get("poss") is not None else ""
@@ -319,7 +335,8 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                             f"👉 <b>{bot._e(plain)}</b>\n"
                             f"      İddaa'da: <b>{iddaa}</b> (maç sonuna kadar)\n"
                             f"📊 Bot: %{round(100 * tip[2])} ihtimal · adil oran <b>{fair:.2f}</b>\n"
-                            f"💡 İddaa canlı oranı <b>{fair:.2f}</b>'den yüksekse değerli; değilse oynama.")
+                            f"💡 İddaa canlı oranı <b>{fair:.2f}</b>'den yüksekse değerli; değilse oynama.\n"
+                            f"{fair_table(m, hg, ag)}")
                     tips.append(rec)
                     done.add(label)
 
