@@ -81,7 +81,14 @@ güncel oranlarla yeniden hesaplanıp gönderilir.
 |---|---|---|
 | football-data.co.uk `mmz4281/<sezon>/<lig>.csv` | Son 4 sezonun sonuçları, şutlar, isabetli şutlar, 10+ bahis şirketinin oranları | Ücretsiz, API anahtarı yok, Süper Lig dahil, düzenli güncelleniyor |
 | ESPN skor servisi (`site.api.espn.com`) | Lig, kupa ve Avrupa fikstürü (haftalar öncesinden), sonuçlar (maç biter bitmez), DraftKings oranları | football-data fikstürü maçlara ancak 1-2 gün kala yayınlıyor, kupaları hiç kapsamıyor |
-| football-data.co.uk `fixtures.csv` | Lig maçlarının bahis oranları (çok şirketin ortalaması) | Varsa öncelikli; yoksa ESPN oranları kullanılır |
+| football-data.co.uk `fixtures.csv` | Lig maçlarının bahis oranları (çok şirketin ortalaması) | Lig maçlarında öncelikli |
+| The Odds API (`the-odds-api.com`, isteğe bağlı) | Avrupa bürolarının oranları (Pinnacle dahil); her büronun marjı ayrı çıkarılıp ortalanır | Kupa/Avrupa maçlarında birincil; lig maçında football-data oranı yoksa kullanılır. Yoksa ESPN (DraftKings) |
+
+**The Odds API kurulumu (isteğe bağlı):** the-odds-api.com'da ücretsiz plana kaydol, e-postayla
+gelen anahtarı GitHub'da `ODDS_API_KEY` adıyla secret olarak ekle, sonra *Actions → Oran servisi
+testi → Run workflow* ile dene. Ücretsiz plan ayda 500 kredi verir (bir turnuva sorgusu 2 kredi);
+bot kalan krediyi ayın kalan günlerine bölerek günlük sınır uygular, sınır dolunca ESPN oranına
+döner. Kullanım `tahminler/oran_kota.json` dosyasında görülür.
 
 ESPN ve football-data takım adlarını farklı yazar ("Istanbul Basaksehir" / "Buyuksehyr").
 Eşleşme tablosu `skor_tahmin/isimler.json` dosyasındadır ve geçmiş maçların tarih + skor

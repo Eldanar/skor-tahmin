@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from . import espn
+from .oddsapi import OddsAPI
 from .adlar import display
 from .data import load_fixtures, load_league
 from .leagues import LEAGUES, current_season_end_year
@@ -69,7 +70,8 @@ def _num(v):
 
 def _record(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, time_tr: str,
             home: str, away: str, home_disp: str, away_disp: str, r: dict,
-            odds: dict | None, source: str, espn_id: str | None, cup: bool) -> dict:
+            odds: dict | None, source: str, espn_id: str | None, cup: bool,
+            odds_src: str | None = None) -> dict:
     return {
         "div": comp, "slug": slug, "cup": cup, "source": source,
         "date": date_uk.isoformat(), "date_tr": date_tr.isoformat(), "time_tr": time_tr,
@@ -79,6 +81,7 @@ def _record(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, 
         "over25": round(r["over25"], 4), "btts": round(r["btts"], 4),
         "xg": [round(r["xg_home"], 2), round(r["xg_away"], 2)],
         "odds": [round(float(odds[k]), 2) for k in "HDA"] if odds else None,
+        "odds_src": odds_src if odds else None,
         "low_data": bool(r.get("low_data")),
         "espn_id": espn_id,
         "result": None,
@@ -154,6 +157,16 @@ class Context:
         self.cache: dict = {}
         self._teams: dict[str, list[str]] = {}
         self._fdx = None
+        self.oa = OddsAPI()
+
+    def market_odds(self, key: str, e: dict) -> tuple[dict | None, str | None]:
+        """Oranlar: önce The Odds API (çok büro ortalaması), yoksa ESPN (DraftKings)."""
+        if self.oa.enabled:
+            o = self.oa.odds_for(key, e, today_tr())
+            if o:
+                return o, f"oddsapi:{o.get('books', 0)}"
+        o = _espn_odds(e)
+        return (o, "espn") if o else (None, None)
 
     def fdx(self) -> pd.DataFrame:
         if self._fdx is None:
@@ -190,13 +203,15 @@ def predict_event(key: str, e: dict, ctx: Context) -> dict | None:
             return None
         if min(sh, sa) < 1.0:
             print(f"[uyarı] benzerlikle eşleşti: {e['home_espn']}→{h}, {e['away_espn']}→{a}")
-        odds = None
+        odds, src = None, None
         fdx = ctx.fdx()
         if not fdx.empty:
             m = fdx[(fdx["Div"] == key) & (fdx["HomeTeam"] == h) & (fdx["AwayTeam"] == a)]
             if not m.empty and pd.notna(m.iloc[0].get("AvgH")):
                 odds = {k: float(m.iloc[0][c]) for k, c in zip("HDA", ("AvgH", "AvgD", "AvgA"))}
-        odds = odds or _espn_odds(e)
+                src = "football-data"
+        if odds is None:
+            odds, src = ctx.market_odds(key, e)
         try:
             r = predict_match(ctx.models[key], h, a, odds)
         except KeyError as err:
@@ -205,12 +220,12 @@ def predict_event(key: str, e: dict, ctx: Context) -> dict | None:
         return _record(comp=key, home=r["home"], away=r["away"],
                        home_disp=display(key, r["home"], e["home_espn"]),
                        away_disp=display(key, r["away"], e["away_espn"]),
-                       r=r, odds=odds, source="model+oran" if odds else "model", cup=False, **common)
+                       r=r, odds=odds, odds_src=src, source="model+oran" if odds else "model", cup=False, **common)
 
     hk, ak = ctx.idx.get(e["home_espn"]), ctx.idx.get(e["away_espn"])
     if not hk and not ak:
         return None  # iki takım da takip edilen liglerin dışında
-    odds = _espn_odds(e)
+    odds, src = ctx.market_odds(key, e)
     r, source = None, None
     if hk and ak and hk[0] == ak[0]:
         try:
@@ -226,7 +241,7 @@ def predict_event(key: str, e: dict, ctx: Context) -> dict | None:
     return _record(comp=key, home=hk[1] if hk else e["home_espn"], away=ak[1] if ak else e["away_espn"],
                    home_disp=display(hk[0] if hk else None, hk[1] if hk else None, e["home_espn"]),
                    away_disp=display(ak[0] if ak else None, ak[1] if ak else None, e["away_espn"]),
-                   r=r, odds=odds, source=source, cup=True, **common)
+                   r=r, odds=odds, odds_src=src, source=source, cup=True, **common)
 
 
 def fixtures_fallback() -> pd.DataFrame:

@@ -187,6 +187,47 @@ def cmd_canli(a):
     canli.run(load_params(), max_minutes=a.sure, once=not a.dongu)
 
 
+def cmd_oran_test(a):
+    """The Odds API bağlantı testi: anahtar, kota, turnuva eşlemesi, örnek maçlar."""
+    from skor_tahmin import bot, espn, oddsapi
+    oa = oddsapi.OddsAPI()
+    if not oa.enabled:
+        print("ODDS_API_KEY tanımlı değil. GitHub'da Settings → Secrets → Actions altına ekleyin.")
+        return
+    try:
+        sports = oa.sports()
+    except Exception as e:
+        print(f"Bağlantı/anahtar hatası: {e}")
+        return
+    print(f"Anahtar çalışıyor. Futbol turnuvası sayısı: {sum(k.startswith('soccer_') for k in sports)}")
+    print("\nTurnuva eşlemesi:")
+    for comp in list(LEAGUES) + list(espn.CUPS):
+        sk = oa.sport_key(comp)
+        active = sports.get(sk, {}).get("active") if sk else None
+        print(f"  {comp:22} → {sk or 'YOK'}{'' if sk is None else (' (aktif)' if active else ' (şu an pasif)')}")
+    day = bot.today_tr()
+    comps = [resolve(a.lig)] if a.lig and a.lig.upper() in LEAGUES else ([a.lig] if a.lig else list(espn.CUPS) + list(LEAGUES))
+    for comp in comps:
+        evs = [e for d in (day, day + dt.timedelta(days=1)) for e in espn.events(comp, d) if e["state"] == "pre"]
+        if not evs:
+            continue
+        print(f"\nÖrnek: {comp} ({len(evs)} maç) — 2 kredi harcanır")
+        got = oa.events(comp, day)
+        print(f"  The Odds API'den gelen maç: {len(got)}")
+        for e in evs[:12]:
+            m = oddsapi.match_event(e, got)
+            esp = e.get("odds") or {}
+            if m:
+                o = m["odds"]
+                print(f"  ✓ {e['home_espn']} - {e['away_espn']}  ←  {m['home']} - {m['away']} | {o['books']} büro | "
+                      f"adil oran {o['H']:.2f} {o['D']:.2f} {o['A']:.2f}"
+                      + (f" | ESPN {esp.get('H')} {esp.get('D')} {esp.get('A')}" if esp else ""))
+            else:
+                print(f"  ✗ {e['home_espn']} - {e['away_espn']}  (eşleşmedi)")
+        break
+    print(f"\nKota: {oddsapi._quota()}")
+
+
 def cmd_isim(a):
     from skor_tahmin import espn
     names = espn.load_names()
@@ -251,6 +292,10 @@ def main(argv=None):
     s.add_argument("--dongu", action="store_true", help="maç kalmayana kadar ~3 dakikada bir tekrarla")
     s.add_argument("--sure", type=float, default=330, help="en fazla kaç dakika çalışsın")
     s.set_defaults(f=cmd_canli)
+
+    s = sub.add_parser("oran-test", help="The Odds API bağlantı testi (ODDS_API_KEY gerekli)")
+    s.add_argument("--lig", help="denenecek turnuva (ör. T1, uefa.europa.conf); boş = bugün maçı olan ilk kupa")
+    s.set_defaults(f=cmd_oran_test)
 
     s = sub.add_parser("isim-esle", help="ESPN→football-data takım adı tablosunu yeniden üret (sezon başında)")
     s.add_argument("--lig", nargs="*")
