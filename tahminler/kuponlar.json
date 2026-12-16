@@ -1,0 +1,116 @@
+{
+ "2026-12-16": [
+  {
+   "tur": "banko",
+   "oran": 2.74,
+   "p": 0.3132,
+   "legs": [
+    {
+     "id": "401938067",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "esp.copa_del_rey",
+     "home": "Rayo Majadahonda",
+     "away": "Osasuna",
+     "home_disp": "Rayo Majadahonda",
+     "away_disp": "Osasuna",
+     "sel": "2",
+     "p": 0.5715,
+     "odd": 1.62
+    },
+    {
+     "id": "401938069",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "esp.copa_del_rey",
+     "home": "Sant Andreu",
+     "away": "Valencia",
+     "home_disp": "Sant Andreu",
+     "away_disp": "Valencia",
+     "sel": "2",
+     "p": 0.5481,
+     "odd": 1.69
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 4.16,
+   "p": 0.2394,
+   "legs": [
+    {
+     "id": "401932187",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "eng.league_cup",
+     "home": "Liverpool",
+     "away": "Bournemouth",
+     "home_disp": "Liverpool",
+     "away_disp": "Bournemouth",
+     "sel": "alt",
+     "p": 0.4367,
+     "odd": 2.46
+    },
+    {
+     "id": "401938069",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "esp.copa_del_rey",
+     "home": "Sant Andreu",
+     "away": "Valencia",
+     "home_disp": "Sant Andreu",
+     "away_disp": "Valencia",
+     "sel": "2",
+     "p": 0.5481,
+     "odd": 1.69
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 10.24,
+   "p": 0.0987,
+   "legs": [
+    {
+     "id": "401932187",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "eng.league_cup",
+     "home": "Liverpool",
+     "away": "Bournemouth",
+     "home_disp": "Liverpool",
+     "away_disp": "Bournemouth",
+     "sel": "alt",
+     "p": 0.4367,
+     "odd": 2.46
+    },
+    {
+     "id": "401938084",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "esp.copa_del_rey",
+     "home": "Mirandés",
+     "away": "La Coruna",
+     "home_disp": "Mirandés",
+     "away_disp": "Deportivo La Coruña",
+     "sel": "alt",
+     "p": 0.4634,
+     "odd": 2.03
+    },
+    {
+     "id": "401912251",
+     "date_tr": "2026-12-16",
+     "time_tr": "23:00",
+     "div": "ita.coppa_italia",
+     "home": "Napoli",
+     "away": "Fiorentina",
+     "home_disp": "Napoli",
+     "away_disp": "Fiorentina",
+     "sel": "alt",
+     "p": 0.4877,
+     "odd": 2.05
+    }
+   ]
+  }
+ ]
+}
