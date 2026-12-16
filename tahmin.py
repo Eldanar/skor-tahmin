@@ -147,9 +147,24 @@ def cmd_test(a):
               f"sadece piyasa: RPS {mo['RPS']:.4f}, 1X2 %{mo['1X2 isabet %']:.1f}\n")
 
 
+def parse_date(s: str) -> dt.date:
+    """'2026-12-19', '19.12.2026', '19/12/2026' veya '19.12' kabul eder."""
+    s = s.strip()
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    try:
+        d = dt.datetime.strptime(s, "%d.%m").date()
+        return d.replace(year=dt.date.today().year)
+    except ValueError:
+        raise SystemExit(f"Tarih anlaşılamadı: {s!r}. Örnek: 19.12.2026 veya 2026-12-19")
+
+
 def cmd_gunluk(a):
     from skor_tahmin import bot, telegram
-    day = dt.date.fromisoformat(a.tarih) if a.tarih else bot.today_tr()
+    day = parse_date(a.tarih) if a.tarih else bot.today_tr()
     msg = bot.run_daily(load_params(), day, a.min_guven)
     telegram.send(msg, a.gonder)
 

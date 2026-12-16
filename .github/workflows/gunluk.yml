@@ -11,7 +11,7 @@ on:
         type: choice
         options: ["düşük", "orta", "yüksek"]
       tarih:
-        description: "Tahmin günü (YYYY-AA-GG). Boş = bugün"
+        description: "Tahmin günü (ör. 19.12.2026). Boş = bugün"
         required: false
         default: ""
 
