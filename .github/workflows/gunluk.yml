@@ -10,6 +10,10 @@ on:
         default: "düşük"
         type: choice
         options: ["düşük", "orta", "yüksek"]
+      tarih:
+        description: "Tahmin günü (YYYY-AA-GG). Boş = bugün"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,7 +50,10 @@ jobs:
         run: python tahmin.py karne --gonder
 
       - name: Günün tahminleri
-        run: python tahmin.py gunluk --gonder --min-guven "${{ inputs.min_guven || vars.MIN_GUVEN || 'düşük' }}"
+        env:
+          TARIH: ${{ inputs.tarih }}
+          MIN_GUVEN: ${{ inputs.min_guven || vars.MIN_GUVEN || 'düşük' }}
+        run: python tahmin.py gunluk --gonder --min-guven "$MIN_GUVEN" ${TARIH:+--tarih "$TARIH"}
 
       - name: Tahmin kayıtlarını depoya işle
         run: |

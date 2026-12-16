@@ -26,8 +26,7 @@ Yarım yazarsan en yakın adı bulmaya çalışır.
 Bot her sabah **08:17 (TR)** saatinde GitHub Actions'ta kendiliğinden çalışır:
 
 1. **Karne:** Sonucu açıklanan tahminleri puanlar ve gönderir (✅/❌ 1X2, 🎯 tam skor,
-   güven seviyesine göre isabet). Sonuçlar football-data.co.uk'ye genelde 1-2 gün içinde
-   düşer, bu yüzden bazı maçların karnesi bir iki gün gecikebilir.
+   güven seviyesine göre isabet). Sonuçlar ESPN'den alındığı için dünün maçları ertesi sabah puanlanır. Ertelenen maçlar atlanır.
 2. **Haftalık karne:** Geçen haftanın (Pzt–Paz) özeti, tüm sonuçlar gelince (en geç perşembe) bir kez.
 3. **Günün tahminleri:** Bugünün maçları, Türkiye saatiyle, güven seviyesine göre işaretli
    (🟢 yüksek ≥%70, 🟡 orta %55-70, ⚪ düşük).
@@ -50,15 +49,23 @@ Yani botun geçmiş performansı her zaman depoda durur.
 İsteğe bağlı: *Settings → Secrets and variables → Actions → Variables* altında
 `MIN_GUVEN` = `orta` dersen mesajda yalnızca orta ve yüksek güvenli maçlar gösterilir.
 
-Not: football-data.co.uk fikstür listesini maçlardan birkaç gün önce yayınlar. Hafta içi
-maçlar listeye geç girerse o gün "maç yok" mesajı gelebilir.
+Belirli bir günün tahminini önceden görmek için: *Actions → Günlük tahmin ve karne →
+Run workflow* ve `tarih` alanına günü yaz (ör. `2026-12-19`). O günün sabahı tahmin,
+güncel oranlarla yeniden hesaplanıp gönderilir.
 
 ## Veri: nereden geliyor?
 
 | Kaynak | Ne alıyoruz | Neden |
 |---|---|---|
 | football-data.co.uk `mmz4281/<sezon>/<lig>.csv` | Son 4 sezonun sonuçları, şutlar, isabetli şutlar, 10+ bahis şirketinin oranları | Ücretsiz, API anahtarı yok, Süper Lig dahil, düzenli güncelleniyor |
-| football-data.co.uk `fixtures.csv` | Önümüzdeki günlerin maçları ve oranları | Aynı takım adları, eşleştirme sorunu çıkmıyor |
+| ESPN skor servisi (`site.api.espn.com`) | Fikstür (haftalar öncesinden) ve maç sonuçları (maç biter bitmez) | football-data fikstürü maçlara ancak 1-2 gün kala yayınlıyor, sonuçları da geç giriyor |
+| football-data.co.uk `fixtures.csv` | Yaklaşan maçların bahis oranları | Maç listede varsa oranlar modelle harmanlanır; yoksa yalnız model kullanılır |
+
+ESPN ve football-data takım adlarını farklı yazar ("Istanbul Basaksehir" / "Buyuksehyr").
+Eşleşme tablosu `skor_tahmin/isimler.json` dosyasındadır ve geçmiş maçların tarih + skor
+eşleşmesinden otomatik üretilir. Yeni sezonda yükselen takımlar için bir kez
+`python tahmin.py isim-esle` çalıştırmak yeterli. Tabloda olmayan bir takım çıkarsa bot
+benzerlikle eşleştirmeye çalışır ve çıktıda uyarı verir.
 
 İndirilen dosyalar `data/` klasöründe tutulur. Güncel sezon 12 saatte bir, fikstür 3 saatte bir yenilenir.
 

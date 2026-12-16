@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+from . import espn
 from .data import load_fixtures, load_league
 from .leagues import LEAGUES, current_season_end_year
 from .model import DixonColes, Params
@@ -74,6 +75,7 @@ def predict_rows(rows: pd.DataFrame, p: Params, ref_date: pd.Timestamp | None = 
             "xg": [round(r["xg_home"], 2), round(r["xg_away"], 2)],
             "odds": [round(float(odds[k]), 2) for k in "HDA"] if odds else None,
             "low_data": bool(r["low_data"]),
+            "espn_id": g.get("espn_id") if isinstance(g.get("espn_id"), str) else None,
             "result": None,
         })
     return out
@@ -125,9 +127,63 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") ->
     return "\n\n".join(parts)
 
 
+def _espn_day(div: str, day: dt.date, cache: dict) -> list[dict]:
+    """ESPN günü ABD saatine göre olduğu için komşu günlerle birlikte çekip kimliğe göre birleştirir."""
+    out = {}
+    for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
+        if (div, d) not in cache:
+            cache[(div, d)] = espn.events(div, d)
+        for e in cache[(div, d)]:
+            out[e["id"]] = e
+    return list(out.values())
+
+
+def fixtures_for(day: dt.date) -> pd.DataFrame:
+    """Günün maçları: ESPN'den (Türkiye saatine göre o gün), oranlar football-data'dan."""
+    try:
+        odds = load_fixtures(list(LEAGUES), refresh_hours=1)
+    except Exception as e:  # oran yoksa da tahmin yapılır
+        print(f"[uyarı] football-data fikstür/oran alınamadı: {e}")
+        odds = pd.DataFrame()
+    names, rows, cache = espn.load_names(), [], {}
+    for div in LEAGUES:
+        try:
+            evs = _espn_day(div, day, cache)
+        except Exception as e:
+            print(f"[uyarı] ESPN {div} alınamadı: {e}")
+            continue
+        teams = None
+        for e in evs:
+            if e["kickoff"].tz_convert(TR).date() != day or e["state"] != "pre":
+                continue
+            if teams is None:
+                fd = load_league(div, n_seasons=2)
+                teams = sorted(set(fd["HomeTeam"]) | set(fd["AwayTeam"]))
+            h, sh = espn.to_fd(div, e["home_espn"], teams, names)
+            a, sa = espn.to_fd(div, e["away_espn"], teams, names)
+            if not h or not a:
+                print(f"[atlandı] isim eşleşmedi: {e['home_espn']} - {e['away_espn']}")
+                continue
+            if min(sh, sa) < 1.0:
+                print(f"[uyarı] benzerlikle eşleşti: {e['home_espn']}→{h}, {e['away_espn']}→{a}")
+            uk = e["kickoff"].tz_convert(UK)
+            row = {"Div": div, "Date": pd.Timestamp(uk.date()), "Time": uk.strftime("%H:%M"),
+                   "HomeTeam": h, "AwayTeam": a, "espn_id": e["id"]}
+            if not odds.empty:
+                m = odds[(odds["Div"] == div) & (odds["HomeTeam"] == h) & (odds["AwayTeam"] == a)]
+                if not m.empty:
+                    for c in ("AvgH", "AvgD", "AvgA"):
+                        row[c] = m.iloc[0].get(c)
+            rows.append(row)
+    if rows:
+        return pd.DataFrame(rows)
+    # ESPN tamamen başarısız olursa football-data fikstürüne dön
+    return odds[odds["Div"].isin(list(LEAGUES))] if not odds.empty else odds
+
+
 def run_daily(p: Params, day: dt.date | None = None, min_tier: str = "düşük") -> str:
     day = day or today_tr()
-    fx = load_fixtures(list(LEAGUES), refresh_hours=1)
+    fx = fixtures_for(day)
     preds = predict_rows(fx, p) if not fx.empty else []
     if preds:
         save_predictions(preds)
@@ -140,16 +196,40 @@ def _outcome(hg: int, ag: int) -> str:
     return "1" if hg > ag else ("X" if hg == ag else "2")
 
 
+def _grade(x: dict, hg: int, ag: int) -> None:
+    x["result"] = [hg, ag]
+    x["hit_1x2"] = x["pick"] == _outcome(hg, ag)
+    x["hit_score"] = x["score"] == [hg, ag]
+    x["hit_ou"] = (x["over25"] > 0.5) == (hg + ag >= 3)
+    x["hit_btts"] = (x["btts"] > 0.5) == (hg > 0 and ag > 0)
+
+
 def grade_pending(today: dt.date | None = None) -> list[dict]:
     """Sonucu çıkmış, puanlanmamış tahminleri puanlar. Yeni puanlananları döndürür."""
     today = today or today_tr()
-    newly, results_cache = [], {}
+    newly, results_cache, espn_cache = [], {}, {}
     for path in sorted(STORE.glob("20*.json")):
         items = json.loads(path.read_text())
         changed = False
         for x in items:
-            if x.get("result") is not None or x["date"] >= today.isoformat():
+            if x.get("result") is not None or x.get("iptal") or x["date_tr"] >= today.isoformat():
                 continue
+            if x.get("espn_id"):
+                try:
+                    evs = _espn_day(x["div"], dt.date.fromisoformat(x["date_tr"]), espn_cache)
+                    e = next((e for e in evs if e["id"] == x["espn_id"]), None)
+                except Exception as err:
+                    print(f"[uyarı] ESPN sonucu alınamadı: {err}")
+                    e = None
+                if e and e["completed"] and e["hg"] is not None:
+                    _grade(x, e["hg"], e["ag"])
+                    newly.append(x)
+                    changed = True
+                    continue
+                if e and e["status"] in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED"):
+                    x["iptal"] = e["status"]
+                    changed = True
+                    continue
             d = pd.Timestamp(x["date"])
             ck = (x["div"], current_season_end_year(d.date()))
             if ck not in results_cache:
@@ -158,12 +238,7 @@ def grade_pending(today: dt.date | None = None) -> list[dict]:
             row = df[(df["Date"] == d) & (df["HomeTeam"] == x["home"]) & (df["AwayTeam"] == x["away"])]
             if row.empty:
                 continue
-            hg, ag = int(row.iloc[0]["FTHG"]), int(row.iloc[0]["FTAG"])
-            x["result"] = [hg, ag]
-            x["hit_1x2"] = x["pick"] == _outcome(hg, ag)
-            x["hit_score"] = x["score"] == [hg, ag]
-            x["hit_ou"] = (x["over25"] > 0.5) == (hg + ag >= 3)
-            x["hit_btts"] = (x["btts"] > 0.5) == (hg > 0 and ag > 0)
+            _grade(x, int(row.iloc[0]["FTHG"]), int(row.iloc[0]["FTAG"]))
             newly.append(x)
             changed = True
         if changed:
@@ -223,7 +298,7 @@ def weekly_due(today: dt.date | None = None) -> str | None:
     items = []
     for path in STORE.glob("20*.json"):
         for x in json.loads(path.read_text()):
-            if start.isoformat() <= x["date_tr"] <= end.isoformat():
+            if start.isoformat() <= x["date_tr"] <= end.isoformat() and not x.get("iptal"):
                 items.append(x)
     if not items:
         return None

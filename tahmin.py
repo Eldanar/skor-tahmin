@@ -166,6 +166,20 @@ def cmd_karne(a):
         telegram.send(weekly, a.gonder)
 
 
+def cmd_isim(a):
+    from skor_tahmin import espn
+    names = espn.load_names()
+    for div in ([resolve(x) for x in a.lig] if a.lig else list(LEAGUES)):
+        fd = load_league(div, n_seasons=1)
+        m = espn.learn_names(div, fd)
+        names[div] = dict(sorted({**names.get(div, {}), **m}.items()))
+        teams = set(fd["HomeTeam"]) | set(fd["AwayTeam"])
+        missing = sorted(teams - set(names[div].values()))
+        print(f"{div}: {len(m)} isim eşleşti" + (f", eşleşmeyen: {missing}" if missing else ""))
+    espn.NAMES_FILE.write_text(json.dumps(names, ensure_ascii=False, indent=1))
+    print(f"Yazıldı: {espn.NAMES_FILE}")
+
+
 def cmd_chatid(a):
     from skor_tahmin import telegram
     ids = telegram.find_chat_ids()
@@ -211,6 +225,10 @@ def main(argv=None):
     s = sub.add_parser("karne", help="sonuçlanan tahminleri puanla ve karne gönder")
     s.add_argument("--gonder", action="store_true")
     s.set_defaults(f=cmd_karne)
+
+    s = sub.add_parser("isim-esle", help="ESPN→football-data takım adı tablosunu yeniden üret (sezon başında)")
+    s.add_argument("--lig", nargs="*")
+    s.set_defaults(f=cmd_isim)
 
     s = sub.add_parser("chatid", help="Telegram chat id'ni bul (TELEGRAM_BOT_TOKEN gerekli)")
     s.set_defaults(f=cmd_chatid)
