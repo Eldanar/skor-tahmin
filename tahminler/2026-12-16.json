@@ -85,7 +85,7 @@
      3.5
     ],
     "prob": 0.781,
-    "hit": null
+    "hit": false
    }
   ]
  },
@@ -209,7 +209,41 @@
    "ust": 1.46,
    "alt": 2.56
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     2,
+     0
+    ],
+    "market": "Üst 2.5",
+    "stats": {
+     "home": {
+      "shots": 12,
+      "sot": 2,
+      "poss": 49.8,
+      "corners": 3
+     },
+     "away": {
+      "shots": 7,
+      "sot": 1,
+      "poss": 50.2,
+      "corners": 1
+     }
+    },
+    "xg_live": [
+     1.55,
+     1.1
+    ],
+    "kind": [
+     "over",
+     2.5
+    ],
+    "prob": 0.763,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "esp.copa_del_rey",
@@ -255,7 +289,41 @@
    "X": 12.2,
    "2": 1.06
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     1
+    ],
+    "market": "Üst 1.5",
+    "stats": {
+     "home": {
+      "shots": 3,
+      "sot": 0,
+      "poss": 33.6,
+      "corners": 3
+     },
+     "away": {
+      "shots": 10,
+      "sot": 4,
+      "poss": 66.4,
+      "corners": 4
+     }
+    },
+    "xg_live": [
+     0.55,
+     3.37
+    ],
+    "kind": [
+     "over",
+     1.5
+    ],
+    "prob": 0.882,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "esp.copa_del_rey",
@@ -303,7 +371,41 @@
    "ust": 1.69,
    "alt": 2.02
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Üst 0.5",
+    "stats": {
+     "home": {
+      "shots": 7,
+      "sot": 3,
+      "poss": 43.6,
+      "corners": 2
+     },
+     "away": {
+      "shots": 9,
+      "sot": 4,
+      "poss": 56.4,
+      "corners": 2
+     }
+    },
+    "xg_live": [
+     1.33,
+     1.96
+    ],
+    "kind": [
+     "over",
+     0.5
+    ],
+    "prob": 0.833,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "esp.copa_del_rey",
@@ -351,7 +453,41 @@
    "ust": 1.75,
    "alt": 1.97
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Üst 0.5",
+    "stats": {
+     "home": {
+      "shots": 2,
+      "sot": 0,
+      "poss": 35.1,
+      "corners": 2
+     },
+     "away": {
+      "shots": 10,
+      "sot": 2,
+      "poss": 64.9,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     0.69,
+     1.68
+    ],
+    "kind": [
+     "over",
+     0.5
+    ],
+    "prob": 0.725,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "esp.copa_del_rey",
@@ -399,7 +535,41 @@
    "ust": 1.8,
    "alt": 1.9
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     0
+    ],
+    "market": "Üst 1.5",
+    "stats": {
+     "home": {
+      "shots": 8,
+      "sot": 2,
+      "poss": 37.9,
+      "corners": 0
+     },
+     "away": {
+      "shots": 10,
+      "sot": 3,
+      "poss": 62.1,
+      "corners": 5
+     }
+    },
+    "xg_live": [
+     1.05,
+     1.8
+    ],
+    "kind": [
+     "over",
+     1.5
+    ],
+    "prob": 0.788,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "ita.coppa_italia",
@@ -447,7 +617,41 @@
    "ust": 1.72,
    "alt": 2.02
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     1
+    ],
+    "market": "Üst 1.5",
+    "stats": {
+     "home": {
+      "shots": 6,
+      "sot": 2,
+      "poss": 59.8,
+      "corners": 6
+     },
+     "away": {
+      "shots": 9,
+      "sot": 5,
+      "poss": 40.2,
+      "corners": 3
+     }
+    },
+    "xg_live": [
+     1.67,
+     1.59
+    ],
+    "kind": [
+     "over",
+     1.5
+    ],
+    "prob": 0.83,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "ned.cup",
@@ -493,6 +697,40 @@
    "X": 11.0,
    "2": 19.0
   },
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Üst 0.5",
+    "stats": {
+     "home": {
+      "shots": 12,
+      "sot": 2,
+      "poss": 76.0,
+      "corners": 3
+     },
+     "away": {
+      "shots": 1,
+      "sot": 0,
+      "poss": 24.0,
+      "corners": 0
+     }
+    },
+    "xg_live": [
+     3.11,
+     0.68
+    ],
+    "kind": [
+     "over",
+     0.5
+    ],
+    "prob": 0.873,
+    "hit": null
+   }
+  ]
  }
 ]
