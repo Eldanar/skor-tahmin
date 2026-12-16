@@ -56,6 +56,23 @@ Telegram token ve chat id public depoda da gizli kalır.
 Tüm tahminler `tahminler/YYYY-AA-GG.json` dosyalarına kaydedilip depoya işlenir.
 Yani botun geçmiş performansı her zaman depoda durur.
 
+### Günün kuponları
+
+Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir (her biri 2–4 maç):
+
+| Kupon | Toplam oran | Nasıl seçilir |
+|---|---|---|
+| 🔒 Banko | en az 2.00 | Bu eşiği geçen kombinasyonlar içinde modelin en olası bulduğu |
+| ⚖️ Standart | en az 4.00 | 〃 |
+| 🚀 Yüksek oranlı | en az 10.00 | 〃 |
+
+Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Modelin %30'un altında gördüğü ve
+piyasayla çok ayrıştığı seçimler alınmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
+(İddaa genelde biraz düşüktür). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
+bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftalık karnede her
+kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
+Eşikler `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
+
 ### Kurulum (bir kerelik)
 
 1. **Telegram botu oluştur:** Telegram'da `@BotFather`'a `/newbot` yaz, bir isim ver.

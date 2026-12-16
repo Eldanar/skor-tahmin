@@ -187,6 +187,7 @@ def parse_event(ev: dict) -> dict | None:
     """Bir The Odds API maçını büro ortalamalı, marjsız olasılıklara çevirir."""
     home, away = ev.get("home_team"), ev.get("away_team")
     ph, pd_, pa, pover, n1, n2 = [], [], [], [], 0, 0
+    raw: dict[str, list[float]] = {"H": [], "D": [], "A": [], "O": [], "U": []}  # gerçek (marjlı) oranlar
     for b in ev.get("bookmakers", []):
         for m in b.get("markets", []):
             outs = m.get("outcomes", [])
@@ -197,6 +198,7 @@ def parse_event(ev: dict) -> dict | None:
                     inv = [1 / h, 1 / d, 1 / a]
                     s = sum(inv)
                     ph.append(inv[0] / s), pd_.append(inv[1] / s), pa.append(inv[2] / s)
+                    raw["H"].append(h), raw["D"].append(d), raw["A"].append(a)
                     n1 += 1
             elif m.get("key") == "totals":
                 o = next((x for x in outs if x.get("name") == "Over" and x.get("point") == 2.5), None)
@@ -204,6 +206,7 @@ def parse_event(ev: dict) -> dict | None:
                 if o and u and o.get("price", 0) > 1 and u.get("price", 0) > 1:
                     io, iu = 1 / o["price"], 1 / u["price"]
                     pover.append(io / (io + iu))
+                    raw["O"].append(o["price"]), raw["U"].append(u["price"])
                     n2 += 1
     if not n1:
         return None
@@ -212,6 +215,7 @@ def parse_event(ev: dict) -> dict | None:
     if n2:
         po = sum(pover) / n2
         odds.update({"O": 1 / po, "U": 1 / (1 - po)})
+    odds["raw"] = {k: sum(v) / len(v) for k, v in raw.items() if v}
     return {"home": home, "away": away, "kickoff": pd.Timestamp(ev["commence_time"]).tz_convert("UTC"),
             "odds": odds}
 

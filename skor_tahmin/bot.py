@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import espn
+from . import espn, kupon
 from .oddsapi import OddsAPI
 from .adlar import display
 from .data import load_fixtures, load_league
@@ -82,10 +82,22 @@ def _record(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, 
         "xg": [round(r["xg_home"], 2), round(r["xg_away"], 2)],
         "odds": [round(float(odds[k]), 2) for k in "HDA"] if odds else None,
         "odds_src": odds_src if odds else None,
+        "bahis": _bahis(odds),
         "low_data": bool(r.get("low_data")),
         "espn_id": espn_id,
         "result": None,
     }
+
+
+def _bahis(odds: dict | None) -> dict | None:
+    """Mesajda gösterilecek ve kuponda kullanılacak gerçek bahis oranları.
+    The Odds API'de büroların ortalama oranı ('raw'), diğer kaynaklarda doğrudan oranlar."""
+    if not odds:
+        return None
+    raw = odds.get("raw") or odds
+    keys = {"1": "H", "X": "D", "2": "A", "ust": "O", "alt": "U"}
+    out = {k: round(float(raw[v]), 2) for k, v in keys.items() if raw.get(v) and float(raw[v]) > 1}
+    return out or None
 
 
 class Models:
@@ -209,6 +221,8 @@ def predict_event(key: str, e: dict, ctx: Context) -> dict | None:
             m = fdx[(fdx["Div"] == key) & (fdx["HomeTeam"] == h) & (fdx["AwayTeam"] == a)]
             if not m.empty and pd.notna(m.iloc[0].get("AvgH")):
                 odds = {k: float(m.iloc[0][c]) for k, c in zip("HDA", ("AvgH", "AvgD", "AvgA"))}
+                if pd.notna(m.iloc[0].get("Avg>2.5")) and pd.notna(m.iloc[0].get("Avg<2.5")):
+                    odds.update({"O": float(m.iloc[0]["Avg>2.5"]), "U": float(m.iloc[0]["Avg<2.5"])})
                 src = "football-data"
         if odds is None:
             odds, src = ctx.market_odds(key, e)
@@ -315,13 +329,42 @@ def _match_block(x: dict) -> str:
     if x.get("low_data"):
         notes.append("⚠️ az veri")
     note = ("  " + " ".join(notes)) if notes else ""
+    b = kupon.bahis(x)
+    odd = lambda k: f" ({b[k]:.2f})" if b.get(k) else ""
+    pick_odd = f" · oran <b>{b[x['pick']]:.2f}</b>" if b.get(x["pick"]) else ""
+    ou_odd = odd("ust" if x["over25"] >= 0.5 else "alt")
     return (f"<b>{x['time_tr']}</b>  {_e(h)} – {_e(a)}\n"
-            f"{ICON[x['tier']]} <b>{_e(pick_text(x))}</b> · %{pmax}{note}\n"
-            f"Skor <b>{x['score'][0]}-{x['score'][1]}</b> · {ou} · {kg}\n"
-            f"<i>1 %{p1} · X %{px} · 2 %{p2}</i>")
+            f"{ICON[x['tier']]} <b>{_e(pick_text(x))}</b> · %{pmax}{pick_odd}{note}\n"
+            f"Skor <b>{x['score'][0]}-{x['score'][1]}</b> · {ou}{ou_odd} · {kg}\n"
+            f"<i>1 %{p1}{odd('1')} · X %{px}{odd('X')} · 2 %{p2}{odd('2')}</i>")
 
 
-def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") -> str:
+def sel_text(leg: dict) -> str:
+    """Kupon seçimini cümleyle: 'Liverpool kazanır', 'Beraberlik', '2.5 Üst'."""
+    h, a = _names(leg)
+    return {"1": f"{h} kazanır", "2": f"{a} kazanır"}.get(leg["sel"]) or kupon.SEL_LABEL[leg["sel"]]
+
+
+def coupon_block(c: dict) -> str:
+    kind = {k: (icon, name) for k, icon, name, _ in kupon.KINDS}[c["tur"]]
+    lines = [f"{kind[0]} <b>{kind[1]}</b> · toplam oran <b>{c['oran']:.2f}</b> · tutma ihtimali %{round(100 * c['p'])}"]
+    for leg in c["legs"]:
+        h, a = _names(leg)
+        lines.append(f"• <b>{_e(sel_text(leg))}</b> · {leg['odd']:.2f}\n   <i>{leg['time_tr']} {_e(h)} – {_e(a)}</i>")
+    return "\n".join(lines)
+
+
+def coupons_section(coupons: list[dict]) -> list[str]:
+    if not coupons:
+        return []
+    return (["━━━━━━━━━━━━━━\n🎟 <b>GÜNÜN KUPONLARI</b>\n\n" + coupon_block(coupons[0])]
+            + [coupon_block(c) for c in coupons[1:]]
+            + ["<i>Tutma ihtimali modelin hesabıdır. Oranlar Avrupa bahis sitelerinin ortalamasıdır; "
+               "İddaa oranları genelde biraz daha düşüktür.</i>"])
+
+
+def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
+                 coupons: list[dict] | None = None) -> str:
     head = f"⚽ <b>Günün Tahminleri</b>\n📅 {tr_date(day)}"
     if not preds:
         return head + "\n\nBugün takip edilen lig ve kupalarda maç yok."
@@ -337,6 +380,11 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") ->
             lines.append(f"{ICON[x['tier']]} {x['time_tr']} <b>{_e(pick_text(x))}</b> %{round(100 * max(x['p']))}\n"
                          f"      <i>{_e(' – '.join(_names(x)))}</i>")
         parts.append("\n".join(lines))
+
+    if coupons is None:
+        saved = kupon.load(day.isoformat())
+        coupons = saved if saved is not None else kupon.build(preds)
+    parts.extend(coupons_section(coupons))
 
     for key in ORDER:
         games = sorted([x for x in shown if x["div"] == key], key=lambda x: (x["time_tr"], x["home"]))
@@ -391,7 +439,10 @@ def run_daily(p: Params, day: dt.date | None = None, min_tier: str = "düşük")
     if preds:
         save_predictions(preds)
     todays = [x for x in preds if x["date_tr"] == day.isoformat()]
-    return format_daily(todays, day, min_tier)
+    coupons = kupon.build(todays)
+    if coupons:
+        kupon.save(day.isoformat(), coupons)
+    return format_daily(todays, day, min_tier, coupons)
 
 
 # ------------------------------------------------------------------- karne
@@ -438,6 +489,13 @@ def _grade_espn(x: dict, cache: dict) -> bool:
         return True
     _grade(x, e["hg"], e["ag"])
     return True
+
+
+def all_records() -> list[dict]:
+    out = []
+    for path in sorted(STORE.glob("20*.json")):
+        out += json.loads(path.read_text())
+    return out
 
 
 def grade_pending(today: dt.date | None = None) -> list[dict]:
@@ -534,9 +592,24 @@ def _day_range(days: list[str]) -> str:
     return f"{d0.day} {AYLAR[d0.month - 1]} – {d1.day} {AYLAR[d1.month - 1]}"
 
 
-def format_report(items: list[dict]) -> str | None:
-    if not items:
+def coupon_result_block(day: str, c: dict) -> str:
+    icon, name = {k: (i, n) for k, i, n, _ in kupon.KINDS}[c["tur"]]
+    res = {"tuttu": "✅ TUTTU", "yattı": "❌ YATTI", "iade": "↩️ İADE"}[c["sonuc"]]
+    d = dt.date.fromisoformat(day)
+    lines = [f"{icon} <b>{name}</b> ({d.day} {AYLAR[d.month - 1]}) · oran {c.get('gercek_oran', c['oran']):.2f} · <b>{res}</b>"]
+    for leg in c["legs"]:
+        h, a = _names(leg)
+        mark = "↩️" if leg.get("hit") is None else ("✅" if leg["hit"] else "❌")
+        score = f" <b>{leg['result'][0]}-{leg['result'][1]}</b> " if leg.get("result") else " – "
+        lines.append(f"{mark} {_e(sel_text(leg))} · {leg['odd']:.2f}\n      <i>{_e(h)}{score}{_e(a)}</i>")
+    return "\n".join(lines)
+
+
+def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = None) -> str | None:
+    if not items and not coupons:
         return None
+    if not items:
+        return "\n\n".join(["🎟 <b>Kupon Sonuçları</b>"] + [coupon_result_block(d, c) for d, c in coupons])
     days = sorted({x["date_tr"] for x in items})
     n = len(items)
     hit = sum(bool(x["hit_1x2"]) for x in items)
@@ -544,6 +617,11 @@ def format_report(items: list[dict]) -> str | None:
     head = (f"📋 <b>Karne</b>\n📅 {_day_range(days)} maçları\n"
             f"{n} maç  ·  ✅ {hit} tuttu  ❌ {n - hit} yattı" + (f"  🎯 {exact} tam skor" if exact else ""))
     parts = [head, _summary(items)]
+    if coupons:
+        won = sum(c["sonuc"] == "tuttu" for _, c in coupons)
+        parts.append(f"━━━━━━━━━━━━━━\n🎟 <b>KUPONLAR</b>  ·  {won}/{len(coupons)} tuttu\n\n"
+                     + coupon_result_block(*coupons[0]))
+        parts.extend(coupon_result_block(d, c) for d, c in coupons[1:])
     for key in ORDER:
         games = sorted([x for x in items if x["div"] == key], key=lambda x: (x["date_tr"], x["time_tr"]))
         if not games:
@@ -594,4 +672,9 @@ def weekly_due(today: dt.date | None = None) -> str | None:
         msg += (f"\n\n<b>Lig ve kupa ayrı</b>\n"
                 f"⚽ Lig maçları: {lh}/{len(league)} · %{round(100 * lh / len(league))}\n"
                 f"🏆 Kupa / Avrupa: {ch}/{len(cups)} · %{round(100 * ch / len(cups))}")
+    rows = kupon.week_stats(start.isoformat(), end.isoformat())
+    if rows:
+        msg += "\n\n<b>Kuponlar</b>\n" + "\n".join(
+            f"{icon} {name}: {w}/{n} tuttu · her kupona 1 birim: {'+' if net >= 0 else ''}{net:.2f}"
+            for icon, name, w, n, net in rows)
     return msg

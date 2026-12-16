@@ -172,7 +172,9 @@ def cmd_gunluk(a):
 
 def cmd_karne(a):
     from skor_tahmin import bot, telegram
-    msg = bot.format_report(bot.grade_pending())
+    from skor_tahmin import kupon
+    items = bot.grade_pending()
+    msg = bot.format_report(items, kupon.grade(bot.all_records()))
     if msg:
         telegram.send(msg, a.gonder)
     else:

@@ -204,7 +204,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         x["ilk"] = {"pick": old_pick, "p": x["p"], "score": x["score"], "tier": old_tier}
                         msgs["recheck"].append(f"{x['time_tr']}  {_line(x)}\n      {note}, yeni skor tahmini "
                                                f"{new['score'][0]}-{new['score'][1]}")
-                    for k in ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "source"):
+                    for k in ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "bahis", "source"):
                         x[k] = new[k]
 
             # 2-3) canlı
