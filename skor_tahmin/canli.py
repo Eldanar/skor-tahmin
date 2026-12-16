@@ -297,7 +297,7 @@ def active(files: dict, now: dt.datetime) -> bool:
 
 # ------------------------------------------------------------------ komutlar
 HELP = ("🤖 <b>Komutlar</b>\n/bugun — günün tahminleri (güncel)\n/canli — süren maçlar ve canlı olasılıklar\n"
-        "/karne — son 7 günün karnesi\n/yardim — bu mesaj\n\n"
+        "/karne — son 7 günün karnesi\n/id — chat id'n\n/yardim — bu mesaj\n\n"
         "<i>Bot maç saatlerinde açıktır ve hemen cevap verir; diğer saatlerde cevap gecikebilir "
         "(12:00–01:00 arası en geç yarım saat).</i>")
 
@@ -334,10 +334,17 @@ def cmd_report(today: dt.date) -> str:
     return f"📊 <b>Son 7 gün</b> — {len(items)} maç\n\n" + bot._summary(items)
 
 
+def _reply(text: str, chat: str) -> None:
+    try:
+        telegram.send(text, chat=chat)
+    except Exception as err:
+        print(f"[uyarı] komut cevabı gönderilemedi: {str(err)[:120]}")
+
+
 def handle_commands(files: dict, timeout: int, state: dict) -> int:
     """Telegram komutlarını okur ve cevaplar. Okunan komut sayısını döndürür."""
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not os.environ.get("TELEGRAM_BOT_TOKEN") or not chat:
+    allowed = set(telegram.chat_ids())
+    if not os.environ.get("TELEGRAM_BOT_TOKEN") or not allowed:
         if timeout:
             time.sleep(timeout)
         return 0
@@ -351,9 +358,22 @@ def handle_commands(files: dict, timeout: int, state: dict) -> int:
     for u in updates:
         state["offset"] = u["update_id"] + 1
         msg = u.get("message") or {}
-        if str((msg.get("chat") or {}).get("id")) != chat:
+        chat = str((msg.get("chat") or {}).get("id"))
+        text = (msg.get("text") or "").strip().split("@")[0].split(" ")[0].lower()
+        if not text.startswith("/"):
             continue
-        text = (msg.get("text") or "").strip().split("@")[0].lower()
+        if text == "/id" or chat not in allowed:
+            # listede olmayanlara yalnız kendi chat id'leri söylenir (eklenebilmeleri için)
+            who = (msg.get("from") or {}).get("first_name") or ""
+            if chat not in allowed:
+                # not: Actions çıktıları public depoda herkese açık; chat id/ad yazdırılmaz
+                reply = (f"Merhaba {bot._e(who)}! Chat id'n: <code>{chat}</code>\n"
+                         "Tahminleri alabilmen için botun sahibine bu numarayı ilet.")
+            else:
+                reply = f"Chat id'n: <code>{chat}</code>"
+            _reply(reply, chat)
+            n += 1
+            continue
         now = now_tr()
         if text in ("/bugun", "/bugün"):
             day = now.date()
@@ -363,11 +383,9 @@ def handle_commands(files: dict, timeout: int, state: dict) -> int:
             reply = cmd_live(files, now)
         elif text == "/karne":
             reply = cmd_report(now.date())
-        elif text.startswith("/"):
-            reply = HELP
         else:
-            continue
-        telegram.send(reply)
+            reply = HELP
+        _reply(reply, chat)
         n += 1
     _save_state(state)
     return n

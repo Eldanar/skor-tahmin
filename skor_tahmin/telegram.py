@@ -19,20 +19,40 @@ def _chunks(text: str):
         yield buf
 
 
-def send(text: str, send_for_real: bool = True) -> None:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not send_for_real or not token or not chat:
-        if send_for_real:
-            print("[uyarı] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID tanımlı değil; mesaj sadece ekrana yazılıyor.")
-        print(text)
-        return
+def chat_ids() -> list[str]:
+    """TELEGRAM_CHAT_ID: bir ya da virgülle ayrılmış birden çok chat id (ör. "123,456,-100789")."""
+    raw = os.environ.get("TELEGRAM_CHAT_ID", "")
+    return [c for c in (x.strip() for x in raw.replace(";", ",").replace(" ", ",").split(",")) if c]
+
+
+def _post(token: str, chat: str, text: str) -> None:
     for part in _chunks(text):
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                           json={"chat_id": chat, "text": part, "parse_mode": "HTML",
                                 "disable_web_page_preview": True}, timeout=30)
         if not r.ok:
             raise RuntimeError(f"Telegram hatası {r.status_code}: {r.text[:300]}")
+
+
+def send(text: str, send_for_real: bool = True, chat: str | None = None) -> None:
+    """Mesajı gönderir: chat verilmişse yalnız ona, yoksa listedeki herkese.
+    Bir kişiye gönderilemezse (ör. botu engellemiş) diğerlerine gönderilmeye devam edilir."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    targets = [chat] if chat else chat_ids()
+    if not send_for_real or not token or not targets:
+        if send_for_real:
+            print("[uyarı] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID tanımlı değil; mesaj sadece ekrana yazılıyor.")
+        print(text)
+        return
+    errors = []
+    for c in targets:
+        try:
+            _post(token, c, text)
+        except Exception as e:
+            print(f"[uyarı] listedeki sohbetlerden birine gönderilemedi: {str(e)[:120]}")
+            errors.append(e)
+    if errors and len(errors) == len(targets):
+        raise errors[0]
 
 
 def find_chat_ids() -> list[tuple[str, str]]:

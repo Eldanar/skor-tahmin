@@ -62,11 +62,20 @@ Yani botun geçmiş performansı her zaman depoda durur.
    Sana verdiği **token**'ı kopyala. Sonra kendi botunu aç ve `/start` yaz.
 2. **Token'ı GitHub'a ekle:** Depoda *Settings → Secrets and variables → Actions →
    New repository secret*. Adı: `TELEGRAM_BOT_TOKEN`, değeri: token.
-3. **Chat id'ni bul:** *Actions* sekmesi → **Telegram chat id bul** → *Run workflow*.
-   Bitince işin çıktısında `TELEGRAM_CHAT_ID = 123456789` yazar. Bunu da
-   `TELEGRAM_CHAT_ID` adıyla secret olarak ekle. (Bir gruba göndermek istersen botu gruba
-   ekleyip grupta bir mesaj yaz, sonra bu adımı tekrarla. Grup id'leri eksiyle başlar.)
+3. **Chat id'ni bul:** Canlı takip açıkken (12:00–01:30 arası, en geç yarım saat içinde)
+   botuna `/id` yaz; bot chat id'ni söyler. Bunu `TELEGRAM_CHAT_ID` adıyla secret olarak ekle.
 4. **Dene:** *Actions* → **Günlük tahmin ve karne** → *Run workflow*. Telegram'a mesaj gelmeli.
+
+### Başka kişileri eklemek
+
+Eklemek istediğin kişi botu Telegram'da açıp **Başlat**'a bassın (ya da `/id` yazsın). Bot
+ona chat id'sini söyler (12:00–01:30 arası, en geç yarım saat içinde). `TELEGRAM_CHAT_ID`
+secret'ını virgülle ayrılmış liste olarak güncelle: `123456789,987654321`. Herkese ayrı özel
+mesaj gider; komutlara soran kişiye cevap verilir. Bir gruba göndermek için grubun id'sini
+(eksiyle başlar) aynı listeye ekleyebilirsin.
+
+Not: Depo public olduğu için Actions çıktıları da herkese açıktır; bot chat id'leri ya da
+isimleri çıktıya yazmaz.
 
 İsteğe bağlı: *Settings → Secrets and variables → Actions → Variables* altında
 `MIN_GUVEN` = `orta` dersen mesajda yalnızca orta ve yüksek güvenli maçlar gösterilir.
