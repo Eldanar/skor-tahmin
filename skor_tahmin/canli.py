@@ -68,6 +68,40 @@ def live_matrix(xg_h: float, xg_a: float, hg: int, ag: int, minute: float,
     return m / m.sum()
 
 
+GOAL_PER_SOT = 0.32   # 5 sezon / 8 lig: isabetli şut başına gol (isabetsiz şutun etkisi ~0)
+PRIOR_MIN = 120.0     # maç öncesi beklentinin ağırlığı (dakika cinsinden "kanıt")
+
+
+def adjust_xg(xg_h: float, xg_a: float, stats: dict | None, elapsed: float) -> tuple[float, float]:
+    """Maç öncesi gol beklentisini (90 dk başına) maç içi isabetli şutlarla günceller.
+    Gamma-Poisson: (önsel × PRIOR_MIN + gözlenen) / (PRIOR_MIN + geçen süre)."""
+    if not stats or elapsed <= 0:
+        return xg_h, xg_a
+    upd = lambda xg, sot: (xg * PRIOR_MIN + GOAL_PER_SOT * sot * 90.0) / (PRIOR_MIN + elapsed)
+    return upd(xg_h, stats["home"]["sot"]), upd(xg_a, stats["away"]["sot"])
+
+
+def stats_text(stats: dict) -> str:
+    h, a = stats["home"], stats["away"]
+    poss = f" · Topla oynama %{h['poss']:.0f}–{a['poss']:.0f}" if h.get("poss") is not None and a.get("poss") is not None else ""
+    return f"Şut {h['shots']}–{a['shots']} · İsabetli {h['sot']}–{a['sot']}{poss} · Korner {h['corners']}–{a['corners']}"
+
+
+def stats_comment(x: dict, xg0: tuple, xg1: tuple) -> str | None:
+    """Maçın gidişatını tek cümleyle: kim beklenenden çok/az pozisyon buldu."""
+    h, a = bot._names(x)
+    parts = []
+    for name, before, after in ((h, xg0[0], xg1[0]), (a, xg0[1], xg1[1])):
+        if before <= 0:
+            continue
+        r = after / before
+        if r >= 1.15:
+            parts.append(f"{name} beklenenden etkili")
+        elif r <= 0.85:
+            parts.append(f"{name} beklenenden az pozisyon buldu")
+    return " · ".join(parts) or None
+
+
 def _p(m: np.ndarray, cond) -> float:
     i, j = np.indices(m.shape)
     return float(m[cond(i, j)].sum())
@@ -256,10 +290,17 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         due = e["period"] >= 2 and at <= e["clock"] <= at + 10
                     if not due:
                         continue
-                    m = live_matrix(x["xg"][0], x["xg"][1], hg, ag, e["clock"],
+                    try:
+                        stats = espn.match_stats(key, e["id"])
+                    except Exception:
+                        stats = None
+                    elapsed = 45.0 if halftime else e["clock"]
+                    xg_live = adjust_xg(x["xg"][0], x["xg"][1], stats, elapsed)
+                    m = live_matrix(xg_live[0], xg_live[1], hg, ag, e["clock"],
                                     e["red_home"], e["red_away"], halftime)
                     tip = best_tip(m, hg, ag, used)
-                    rec = {"cp": label, "minute": round(e["clock"]), "score": [hg, ag], "market": None}
+                    rec = {"cp": label, "minute": round(e["clock"]), "score": [hg, ag], "market": None,
+                           "stats": stats, "xg_live": [round(v, 2) for v in xg_live]}
                     if tip:
                         rec.update({"market": tip[0], "kind": list(tip[1]), "prob": round(tip[2], 3), "hit": None})
                         used.add(tip[0])
@@ -267,8 +308,14 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         when = "Devre arası" if halftime else f"{round(e['clock'])}. dakika"
                         fair = 1 / tip[2]
                         plain, iddaa = tip_plain(tuple(tip[1]), x, hg, ag)
+                        st_line = ""
+                        if stats:
+                            st_line = f"📈 {stats_text(stats)}\n"
+                            cm = stats_comment(x, tuple(x["xg"]), xg_live)
+                            if cm:
+                                st_line += f"      <i>{bot._e(cm)}</i>\n"
                         msgs["live"].append(
-                            f"⏱ <b>{when}</b>{red}\n{_line(x, hg, ag)}\n"
+                            f"⏱ <b>{when}</b>{red}\n{_line(x, hg, ag)}\n{st_line}"
                             f"👉 <b>{bot._e(plain)}</b>\n"
                             f"      İddaa'da: <b>{iddaa}</b> (maç sonuna kadar)\n"
                             f"📊 Bot: %{round(100 * tip[2])} ihtimal · adil oran <b>{fair:.2f}</b>\n"
@@ -345,11 +392,22 @@ def cmd_live(files: dict, now: dt.datetime) -> str:
             if not e or e["state"] not in LIVE_STATES or e["live_hg"] is None:
                 continue
             hg, ag = e["live_hg"], e["live_ag"]
-            m = live_matrix(x["xg"][0], x["xg"][1], hg, ag, e["clock"], e["red_home"], e["red_away"],
-                            e["status"] == "STATUS_HALFTIME")
+            ht = e["status"] == "STATUS_HALFTIME"
+            try:
+                stats = espn.match_stats(key, e["id"])
+            except Exception:
+                stats = None
+            xg_live = adjust_xg(x["xg"][0], x["xg"][1], stats, 45.0 if ht else e["clock"])
+            m = live_matrix(xg_live[0], xg_live[1], hg, ag, e["clock"], e["red_home"], e["red_away"], ht)
             p = [_p(m, lambda i, j: i > j), _p(m, lambda i, j: i == j), _p(m, lambda i, j: i < j)]
-            lines.append(f"⏱ {e['display_clock']}  {_line(x, hg, ag)}\n      1 %{round(100*p[0])} · X %{round(100*p[1])} · 2 %{round(100*p[2])}")
-    return "🔴 <b>Süren maçlar</b>\n\n" + "\n".join(lines) if lines else "Şu an süren (takip edilen) maç yok."
+            t = hg + ag
+            over = _p(m, lambda i, j: i + j > t + 0.5)
+            block = (f"⏱ <b>{e['display_clock']}</b>  {_line(x, hg, ag)}\n"
+                     + (f"📈 {stats_text(stats)}\n" if stats else "")
+                     + f"1 %{round(100*p[0])} · X %{round(100*p[1])} · 2 %{round(100*p[2])} · "
+                       f"{_goals(t + 0.5)} Üst %{round(100*over)}")
+            lines.append(block)
+    return "🔴 <b>Süren maçlar</b>\n\n" + "\n\n".join(lines) if lines else "Şu an süren (takip edilen) maç yok."
 
 
 def cmd_report(today: dt.date) -> str:

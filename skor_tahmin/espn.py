@@ -141,6 +141,22 @@ def events(key: str, day: dt.date) -> list[dict]:
     return out
 
 
+def match_stats(key: str, event_id: str) -> dict | None:
+    """Maç içi istatistikler (canlı da çalışır): şut, isabetli şut, topla oynama, korner."""
+    r = requests.get(URL.format(slug=_slug(key)).replace("/scoreboard", "/summary"),
+                     params={"event": event_id}, headers=UA, timeout=30)
+    r.raise_for_status()
+    out = {}
+    for t in r.json().get("boxscore", {}).get("teams", []):
+        st = {x.get("name"): x.get("displayValue") for x in t.get("statistics", [])}
+        num = lambda k: float(st[k]) if st.get(k) not in (None, "") else None
+        if num("shotsOnTarget") is None:
+            continue
+        out[t.get("homeAway")] = {"shots": int(num("totalShots") or 0), "sot": int(num("shotsOnTarget")),
+                                  "poss": num("possessionPct"), "corners": int(num("wonCorners") or 0)}
+    return out if {"home", "away"} <= out.keys() else None
+
+
 def regulation_score(key: str, event_id: str, home: str, away: str) -> tuple[int, int] | None:
     """Uzatmaya/penaltıya giden maçın 90 dakika skoru (gol dakikalarından)."""
     r = requests.get(URL.format(slug=_slug(key)).replace("/scoreboard", "/summary"),
