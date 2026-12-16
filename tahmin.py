@@ -10,6 +10,7 @@ Kullanım örnekleri:
   python tahmin.py test --ayarla               # geriye dönük test + parametre ayarı
   python tahmin.py gunluk [--gonder]           # günün tahminleri (Telegram'a)
   python tahmin.py karne  [--gonder]           # sonuçlanan maçların karnesi
+  python tahmin.py canli  [--dongu]            # canlı takip (maç saatlerinde)
 """
 from __future__ import annotations
 
@@ -181,6 +182,11 @@ def cmd_karne(a):
         telegram.send(weekly, a.gonder)
 
 
+def cmd_canli(a):
+    from skor_tahmin import canli
+    canli.run(load_params(), max_minutes=a.sure, once=not a.dongu)
+
+
 def cmd_isim(a):
     from skor_tahmin import espn
     names = espn.load_names()
@@ -240,6 +246,11 @@ def main(argv=None):
     s = sub.add_parser("karne", help="sonuçlanan tahminleri puanla ve karne gönder")
     s.add_argument("--gonder", action="store_true")
     s.set_defaults(f=cmd_karne)
+
+    s = sub.add_parser("canli", help="canlı takip: 1 saat kala kontrol, canlı tahmin, maç sonu, komutlar")
+    s.add_argument("--dongu", action="store_true", help="maç kalmayana kadar ~3 dakikada bir tekrarla")
+    s.add_argument("--sure", type=float, default=330, help="en fazla kaç dakika çalışsın")
+    s.set_defaults(f=cmd_canli)
 
     s = sub.add_parser("isim-esle", help="ESPN→football-data takım adı tablosunu yeniden üret (sezon başında)")
     s.add_argument("--lig", nargs="*")

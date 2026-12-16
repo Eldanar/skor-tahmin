@@ -33,6 +33,26 @@ Bot her sabah **08:17 (TR)** saatinde GitHub Actions'ta kendiliğinden çalış�
 3. **Günün tahminleri:** Bugünün maçları, Türkiye saatiyle, güven seviyesine göre işaretli
    (🟢 yüksek ≥%70, 🟡 orta %55-70, ⚪ düşük).
 
+### Canlı takip (maç saatlerinde)
+
+*Canlı takip* işi 12:00–01:30 arası yarım saatte bir uyanır. Yaklaşan ya da süren maç
+varsa maçlar bitene kadar açık kalır ve ~3 dakikada bir şunları yapar:
+
+- **Maça 1 saat kala kontrol:** Tahmin güncel oranlarla yeniden hesaplanır. Sonuç
+  değişirse, güven belirgin düşerse ya da `MIN_GUVEN` eşiğinin altına inerse
+  ("geri çekildi") bildirir.
+- **Canlı tahmin:** Devre arasında ve 70. dakikada skor, kalan süre ve kırmızı kartlara
+  göre maç sonu olasılıkları yeniden hesaplanır. %72-93 arası en güçlü seçenek gönderilir
+  (maç sonucu, Alt/Üst, KG, çifte şans). İkinci golle tutan bir "Üst 1.5" gibi erken
+  kesinleşenler hemen bildirilir.
+- **Maç sonu:** Sonuç, tahmin ve canlı tahminlerin durumu maç biter bitmez gelir.
+- **Komutlar:** `/bugun`, `/canli`, `/karne`, `/yardim`. Bot açıkken saniyeler içinde,
+  değilse 12:00–01:30 arası en geç yarım saatte cevaplanır.
+
+Bu iş maç saatlerinde saatlerce açık kaldığı için depo **public** olmalı. Public depolarda
+GitHub Actions ücretsiz ve sınırsızdır, gizli depolarda ayda 2000 dakika ile sınırlıdır.
+Telegram token ve chat id public depoda da gizli kalır.
+
 Tüm tahminler `tahminler/YYYY-AA-GG.json` dosyalarına kaydedilip depoya işlenir.
 Yani botun geçmiş performansı her zaman depoda durur.
 
@@ -124,6 +144,5 @@ Aynı sezonlarda yalnızca model RPS 0.1986 aldı, yalnızca piyasa 0.1934. Kıs
 - Yeni yükselen takımların sezon başında verisi az. Bu durumda program uyarı veriyor.
 - Kadro, sakatlık ve kart bilgisi yok. Bir API (ör. API-Football) eklenebilir.
 - Gerçek xG verisi (Understat, FBref) ile şut düzeltmesi iyileştirilebilir.
-- Canlı maç bildirimleri için canlı skor veren bir API gerekir (ör. API-Football).
 - Tahminleri Türkçe yorumlayan bir LLM katmanı eklenebilir. Rakamları üreten bu
   istatistik modeli olmalı, LLM yalnızca anlatmalı.

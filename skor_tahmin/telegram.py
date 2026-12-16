@@ -48,3 +48,14 @@ def find_chat_ids() -> list[tuple[str, str]]:
             name = chat.get("title") or " ".join(filter(None, [chat.get("first_name"), chat.get("last_name")]))
             seen[str(chat["id"])] = f"{name} ({chat.get('type')})"
     return list(seen.items())
+
+
+def get_updates(offset: int | None, timeout: int) -> list[dict]:
+    """Bota gelen yeni mesajlar (long polling: yeni mesaj gelene ya da süre dolana kadar bekler)."""
+    token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+    params = {"timeout": int(timeout), "allowed_updates": '["message"]'}
+    if offset is not None:
+        params["offset"] = offset
+    r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", params=params, timeout=timeout + 30)
+    r.raise_for_status()
+    return r.json().get("result", [])

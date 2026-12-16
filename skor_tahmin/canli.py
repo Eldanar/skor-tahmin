@@ -1,0 +1,393 @@
+"""Canlı takip: maç saatlerinde açık kalan döngü.
+
+Her turda (yaklaşık 3 dakikada bir):
+  1. Maça 1 saat kala tahmini güncel oranlarla yeniden hesaplar; sonuç değişir ya da
+     güven eşiğin altına düşerse bildirir ("değişti" / "geri çekildi").
+  2. Devre arası ve 70. dakikada, skor + kalan süre + kırmızı kartlara göre canlı tahmin
+     üretir (maç sonucu, çifte şans, alt/üst, KG). Yalnız %72-93 arası olanlar gönderilir.
+  3. Erken kesinleşen canlı tahminleri (ör. Üst 1.5 ikinci golle) hemen bildirir.
+  4. Maç bitince sonucu, tahmini ve canlı tahminlerin durumunu bildirir.
+  5. Telegram komutlarına cevap verir (/bugun, /canli, /karne, /yardim).
+     Bekleme süresi Telegram "long polling" ile geçtiği için komutlara saniyeler içinde
+     cevap verilir.
+Hiç yaklaşan / süren maç kalmayınca döngü kapanır; GitHub Actions bir sonraki
+pencerede yeniden başlatır.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import time
+
+import numpy as np
+from scipy.stats import poisson
+
+from . import bot, espn, telegram
+from .model import Params
+
+CHECKPOINTS = [("İY", None), ("70'", 70.0)]   # (etiket, dakika; None = devre arası)
+LIVE_MIN, LIVE_MAX = 0.72, 0.93
+RECHECK_MIN = 60          # maça kaç dakika kala yeniden kontrol
+WAKE_BEFORE_MIN = 75      # bu kadar dakika içinde maç yoksa döngü kapanır
+POLL_SEC = 170
+STATE = bot.STORE / "bot_durum.json"
+LIVE_STATES = ("in",)
+
+
+def now_tr() -> dt.datetime:
+    return dt.datetime.now(bot.TR)
+
+
+def kickoff(x: dict) -> dt.datetime:
+    d = dt.date.fromisoformat(x["date_tr"])
+    try:
+        hh, mm = (int(v) for v in (x.get("time_tr") or "").split(":"))
+    except ValueError:
+        hh, mm = 0, 0
+    return dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=bot.TR)
+
+
+def finished(x: dict) -> bool:
+    return bool(x.get("bitti") or x.get("iptal") or x.get("result") is not None)
+
+
+# ---------------------------------------------------------- canlı olasılık
+def live_matrix(xg_h: float, xg_a: float, hg: int, ag: int, minute: float,
+                red_h: int = 0, red_a: int = 0, halftime: bool = False) -> np.ndarray:
+    """Kalan süredeki gollere göre maç sonu skor dağılımı. Satır/sütun = son skor."""
+    elapsed = 45.0 if halftime else min(minute, 93.0)
+    rem = max(94.0 - elapsed, 1.5) / 90.0
+    lh = xg_h * rem * (0.7 ** red_h) * (1.2 ** red_a)
+    la = xg_a * rem * (0.7 ** red_a) * (1.2 ** red_h)
+    g = np.arange(9)
+    rem_m = np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
+    n = 9 + max(hg, ag) + 1
+    m = np.zeros((n, n))
+    m[hg:hg + 9, ag:ag + 9] = rem_m
+    return m / m.sum()
+
+
+def _p(m: np.ndarray, cond) -> float:
+    i, j = np.indices(m.shape)
+    return float(m[cond(i, j)].sum())
+
+
+def market_probs(m: np.ndarray, hg: int, ag: int) -> list[tuple[str, tuple, float]]:
+    """Kesinleşmemiş pazarlar ve olasılıkları: (etiket, tür, olasılık)."""
+    t = hg + ag
+    out = [("MS 1", ("ms", "1"), _p(m, lambda i, j: i > j)),
+           ("MS X", ("ms", "X"), _p(m, lambda i, j: i == j)),
+           ("MS 2", ("ms", "2"), _p(m, lambda i, j: i < j)),
+           ("Çifte şans 1X", ("dc", "1X"), _p(m, lambda i, j: i >= j)),
+           ("Çifte şans X2", ("dc", "X2"), _p(m, lambda i, j: i <= j))]
+    for line in (t + 0.5, t + 1.5):
+        out.append((f"Üst {line}", ("over", line), _p(m, lambda i, j: i + j > line)))
+        out.append((f"Alt {line}", ("under", line), _p(m, lambda i, j: i + j < line)))
+    if not (hg > 0 and ag > 0):
+        out.append(("KG Var", ("btts", True), _p(m, lambda i, j: (i > 0) & (j > 0))))
+        out.append(("KG Yok", ("btts", False), _p(m, lambda i, j: ~((i > 0) & (j > 0)))))
+    return out
+
+
+def best_tip(m: np.ndarray, hg: int, ag: int, used: set[str]) -> tuple[str, tuple, float] | None:
+    """Önce maç sonucu, sonra alt/üst, KG, en son çifte şans; her grupta en yüksek olasılık."""
+    groups = {"ms": 0, "over": 1, "under": 1, "btts": 2, "dc": 3}
+    cands = [c for c in market_probs(m, hg, ag) if LIVE_MIN <= c[2] <= LIVE_MAX and c[0] not in used]
+    if not cands:
+        return None
+    return sorted(cands, key=lambda c: (groups[c[1][0]], -c[2]))[0]
+
+
+def tip_result(kind: tuple, hg: int, ag: int, final: bool) -> bool | None:
+    """Tahmin tuttu mu? final=False iken yalnız kesinleşenler için True/False döner."""
+    k, v = kind[0], kind[1]
+    if k == "over":
+        if hg + ag > v:
+            return True
+        return False if final else None
+    if k == "btts" and v is True:
+        if hg > 0 and ag > 0:
+            return True
+        return False if final else None
+    if k == "under" and hg + ag > v:
+        return False
+    if k == "btts" and v is False and hg > 0 and ag > 0:
+        return False
+    if not final:
+        return None
+    if k == "under":
+        return hg + ag < v
+    if k == "btts":
+        return not (hg > 0 and ag > 0)
+    res = "1" if hg > ag else ("X" if hg == ag else "2")
+    if k == "ms":
+        return res == v
+    if k == "dc":
+        return res in v
+    return None
+
+
+# ------------------------------------------------------------- yardımcılar
+def _min_tier() -> str:
+    v = os.environ.get("MIN_GUVEN", "düşük").strip() or "düşük"
+    return v if v in bot.TIER_ORDER else "düşük"
+
+
+def _line(x: dict, hg=None, ag=None) -> str:
+    h, a = bot._names(x)
+    sc = f"{hg}-{ag}" if hg is not None else "-"
+    return f"{bot._e(h)} <b>{sc}</b> {bot._e(a)}"
+
+
+def load_records(days: list[dt.date]) -> dict:
+    out = {}
+    for d in days:
+        p = bot.STORE / f"{d.isoformat()}.json"
+        if p.exists():
+            out[p] = json.loads(p.read_text())
+    return out
+
+
+def save_records(files: dict) -> None:
+    for p, items in files.items():
+        p.write_text(json.dumps(items, ensure_ascii=False, indent=1))
+
+
+def _state() -> dict:
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def _save_state(s: dict) -> None:
+    bot.STORE.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(s))
+
+
+# -------------------------------------------------------------- bir tur
+def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
+    """Bir tur: ESPN'den güncel durumu alır, kayıtları günceller, gönderilecek satırları döndürür."""
+    msgs = {"recheck": [], "live": [], "settled": [], "ft": []}
+    cache: dict = {}
+    min_tier = _min_tier()
+    for items in files.values():
+        for x in items:
+            if finished(x) or not x.get("espn_id"):
+                continue
+            ko = kickoff(x)
+            if ko - now > dt.timedelta(minutes=WAKE_BEFORE_MIN):
+                continue
+            key = x.get("slug") or espn.SLUGS.get(x["div"]) or x["div"]
+            try:
+                e = next((e for e in bot._espn_day(key, ko.date(), cache) if e["id"] == x["espn_id"]), None)
+            except Exception as err:
+                print(f"[uyarı] ESPN {key}: {err}")
+                continue
+            if e is None:
+                continue
+            comp = x["div"]
+
+            # 1) maça 1 saat kala yeniden kontrol
+            if e["state"] == "pre" and not x.get("kontrol") and ko - now <= dt.timedelta(minutes=RECHECK_MIN):
+                x["kontrol"] = True
+                new = bot.predict_event(comp, e, ctx)
+                if new:
+                    old_pick, old_tier, old_pmax = x["pick"], x["tier"], max(x["p"])
+                    note = None
+                    if new["pick"] != old_pick:
+                        note = f"🔄 Tahmin değişti: {old_pick} → <b>{new['pick']}</b> (%{round(100*max(new['p']))})"
+                    elif bot.TIER_ORDER[new["tier"]] > bot.TIER_ORDER[min_tier] >= bot.TIER_ORDER[old_tier]:
+                        note = f"⚠️ Geri çekildi: güven %{round(100*old_pmax)} → %{round(100*max(new['p']))}"
+                        x["geri_cekildi"] = True
+                    elif max(new["p"]) < old_pmax - 0.07:
+                        note = f"⚠️ Güven düştü: %{round(100*old_pmax)} → %{round(100*max(new['p']))}"
+                    if note:
+                        x["ilk"] = {"pick": old_pick, "p": x["p"], "score": x["score"], "tier": old_tier}
+                        msgs["recheck"].append(f"{x['time_tr']}  {_line(x)}\n      {note}, yeni skor tahmini "
+                                               f"{new['score'][0]}-{new['score'][1]}")
+                    for k in ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "source"):
+                        x[k] = new[k]
+
+            # 2-3) canlı
+            if e["state"] in LIVE_STATES and e["live_hg"] is not None:
+                hg, ag = e["live_hg"], e["live_ag"]
+                halftime = e["status"] == "STATUS_HALFTIME"
+                tips = x.setdefault("canli", [])
+                for t in tips:
+                    if t.get("hit") is None:
+                        r = tip_result(tuple(t["kind"]), hg, ag, final=False)
+                        if r is not None:
+                            t["hit"] = r
+                            mark = "✅ tuttu" if r else "❌ yattı"
+                            msgs["settled"].append(f"{mark}: {_line(x, hg, ag)} — {t['market']} ({e['display_clock']})")
+                done = {t["cp"] for t in tips}
+                used = {t["market"] for t in tips}
+                for label, at in CHECKPOINTS:
+                    if label in done:
+                        continue
+                    if at is None:
+                        due = halftime
+                    else:  # geç kalınmışsa (ör. 85') artık anlamlı değil: atla
+                        due = e["period"] >= 2 and at <= e["clock"] <= at + 10
+                    if not due:
+                        continue
+                    m = live_matrix(x["xg"][0], x["xg"][1], hg, ag, e["clock"],
+                                    e["red_home"], e["red_away"], halftime)
+                    tip = best_tip(m, hg, ag, used)
+                    rec = {"cp": label, "minute": round(e["clock"]), "score": [hg, ag], "market": None}
+                    if tip:
+                        rec.update({"market": tip[0], "kind": list(tip[1]), "prob": round(tip[2], 3), "hit": None})
+                        used.add(tip[0])
+                        red = f" 🟥{e['red_home']}-{e['red_away']}" if (e["red_home"] or e["red_away"]) else ""
+                        msgs["live"].append(f"⏱ {label}  {_line(x, hg, ag)}{red}\n      → <b>{tip[0]}</b> (%{round(100*tip[2])})")
+                    tips.append(rec)
+                    done.add(label)
+
+            # 4) maç sonu
+            if e["status"] in bot.CANCEL_STATUSES:
+                x["iptal"] = e["status"]
+                continue
+            if e["completed"] and e["hg"] is not None:
+                if e["status"] in bot.DONE_STATUSES:
+                    try:
+                        rs = espn.regulation_score(key, e["id"], e["home_espn"], e["away_espn"])
+                    except Exception:
+                        rs = None
+                    if rs is None:
+                        x["iptal"] = "90dk-skoru-belirsiz"
+                        continue
+                    hg, ag = rs
+                    x["final"], x["final_note"] = [e["hg"], e["ag"]], ("pen." if e["status"] == "STATUS_FINAL_PEN" else "uzt.")
+                else:
+                    hg, ag = e["hg"], e["ag"]
+                bot._grade(x, hg, ag)
+                x["bitti"] = True
+                live_txt = []
+                for t in x.get("canli", []):
+                    if t.get("market"):
+                        if t.get("hit") is None:
+                            t["hit"] = tip_result(tuple(t["kind"]), hg, ag, final=True)
+                        live_txt.append(f"{t['market']} {'✅' if t['hit'] else '❌'}")
+                mark = "✅" if x["hit_1x2"] else "❌"
+                star = " 🎯" if x["hit_score"] else ""
+                extra = f" [{x['final_note']} {x['final'][0]}-{x['final'][1]}]" if x.get("final") else ""
+                msgs["ft"].append(f"{mark} {_line(x, hg, ag)}{extra}  <i>(tahmin {x['score'][0]}-{x['score'][1]}, "
+                                  f"{x['pick']})</i>{star}" + (f"\n      canlı: {', '.join(live_txt)}" if live_txt else ""))
+    out = []
+    if msgs["recheck"]:
+        out.append("🕐 <b>Maça 1 saat kala kontrol</b>\n" + "\n".join(msgs["recheck"]))
+    if msgs["live"]:
+        out.append("🔴 <b>Canlı tahmin</b>\n" + "\n".join(msgs["live"]))
+    if msgs["settled"]:
+        out.append("⚡ <b>Canlı tahmin sonucu</b>\n" + "\n".join(msgs["settled"]))
+    if msgs["ft"]:
+        out.append("🏁 <b>Maç sonu</b>\n" + "\n".join(msgs["ft"]))
+    return out
+
+
+def active(files: dict, now: dt.datetime) -> bool:
+    """Yakında başlayacak ya da süren maç var mı?"""
+    for items in files.values():
+        for x in items:
+            if not finished(x) and x.get("espn_id"):
+                ko = kickoff(x)
+                if ko - now <= dt.timedelta(minutes=WAKE_BEFORE_MIN) and now - ko <= dt.timedelta(hours=4):
+                    return True
+    return False
+
+
+# ------------------------------------------------------------------ komutlar
+HELP = ("🤖 <b>Komutlar</b>\n/bugun — günün tahminleri (güncel)\n/canli — süren maçlar ve canlı olasılıklar\n"
+        "/karne — son 7 günün karnesi\n/yardim — bu mesaj\n\n"
+        "<i>Bot maç saatlerinde açıktır ve hemen cevap verir; diğer saatlerde cevap gecikebilir "
+        "(12:00–01:00 arası en geç yarım saat).</i>")
+
+
+def cmd_live(files: dict, now: dt.datetime) -> str:
+    cache, lines = {}, []
+    for items in files.values():
+        for x in items:
+            if finished(x) or not x.get("espn_id") or kickoff(x) > now:
+                continue
+            key = x.get("slug") or espn.SLUGS.get(x["div"]) or x["div"]
+            try:
+                e = next((e for e in bot._espn_day(key, kickoff(x).date(), cache) if e["id"] == x["espn_id"]), None)
+            except Exception:
+                e = None
+            if not e or e["state"] not in LIVE_STATES or e["live_hg"] is None:
+                continue
+            hg, ag = e["live_hg"], e["live_ag"]
+            m = live_matrix(x["xg"][0], x["xg"][1], hg, ag, e["clock"], e["red_home"], e["red_away"],
+                            e["status"] == "STATUS_HALFTIME")
+            p = [_p(m, lambda i, j: i > j), _p(m, lambda i, j: i == j), _p(m, lambda i, j: i < j)]
+            lines.append(f"⏱ {e['display_clock']}  {_line(x, hg, ag)}\n      1 %{round(100*p[0])} · X %{round(100*p[1])} · 2 %{round(100*p[2])}")
+    return "🔴 <b>Süren maçlar</b>\n\n" + "\n".join(lines) if lines else "Şu an süren (takip edilen) maç yok."
+
+
+def cmd_report(today: dt.date) -> str:
+    items = []
+    for d in range(1, 8):
+        p = bot.STORE / f"{(today - dt.timedelta(days=d)).isoformat()}.json"
+        if p.exists():
+            items += [x for x in json.loads(p.read_text()) if x.get("result") is not None]
+    if not items:
+        return "Son 7 günde puanlanmış tahmin yok."
+    return f"📊 <b>Son 7 gün</b> — {len(items)} maç\n\n" + bot._summary(items)
+
+
+def handle_commands(files: dict, timeout: int, state: dict) -> int:
+    """Telegram komutlarını okur ve cevaplar. Okunan komut sayısını döndürür."""
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not os.environ.get("TELEGRAM_BOT_TOKEN") or not chat:
+        if timeout:
+            time.sleep(timeout)
+        return 0
+    try:
+        updates = telegram.get_updates(state.get("offset"), timeout)
+    except Exception as err:
+        print(f"[uyarı] Telegram okunamadı: {err}")
+        time.sleep(min(timeout, 30))
+        return 0
+    n = 0
+    for u in updates:
+        state["offset"] = u["update_id"] + 1
+        msg = u.get("message") or {}
+        if str((msg.get("chat") or {}).get("id")) != chat:
+            continue
+        text = (msg.get("text") or "").strip().split("@")[0].lower()
+        now = now_tr()
+        if text in ("/bugun", "/bugün"):
+            day = now.date()
+            recs = [x for its in load_records([day]).values() for x in its]
+            reply = bot.format_daily(recs, day, _min_tier())
+        elif text in ("/canli", "/canlı"):
+            reply = cmd_live(files, now)
+        elif text == "/karne":
+            reply = cmd_report(now.date())
+        elif text.startswith("/"):
+            reply = HELP
+        else:
+            continue
+        telegram.send(reply)
+        n += 1
+    _save_state(state)
+    return n
+
+
+# ------------------------------------------------------------------- döngü
+def run(p: Params, max_minutes: float = 330, once: bool = False) -> None:
+    start = time.monotonic()
+    ctx = bot.Context(p)
+    state = _state()
+    while True:
+        now = now_tr()
+        files = load_records([now.date() - dt.timedelta(days=1), now.date()])
+        for text in process(files, ctx, now):
+            telegram.send(text)
+        save_records(files)
+        is_active = active(files, now)
+        elapsed = (time.monotonic() - start) / 60
+        if once or not is_active or elapsed > max_minutes:
+            handle_commands(files, 0, state)
+            print(f"Döngü bitti: {'maç yok' if not is_active else 'süre doldu'} ({elapsed:.0f} dk)")
+            return
+        handle_commands(files, POLL_SEC, state)

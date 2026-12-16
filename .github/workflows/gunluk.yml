@@ -63,5 +63,4 @@ jobs:
           git add -A tahminler
           git diff --cached --quiet && { echo "Kaydedilecek yeni tahmin yok."; exit 0; }
           git commit -m "Tahminler ve karne: $(TZ=Europe/Istanbul date +%F)"
-          git pull --rebase --quiet
-          git push
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done

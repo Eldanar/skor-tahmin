@@ -138,95 +138,105 @@ def _espn_day(key: str, day: dt.date, cache: dict) -> list[dict]:
     return list(out.values())
 
 
-def fixtures_for(day: dt.date, cache: dict | None = None) -> pd.DataFrame:
-    """Günün lig maçları: ESPN'den; oranlar football-data'dan, yoksa ESPN'den."""
-    cache = {} if cache is None else cache
-    try:
-        fdx = load_fixtures(list(LEAGUES), refresh_hours=1)
-    except Exception as e:
-        print(f"[uyarı] football-data oranları alınamadı: {e}")
-        fdx = pd.DataFrame()
-    names, rows = espn.load_names(), []
-    for div in LEAGUES:
-        try:
-            evs = _espn_day(div, day, cache)
-        except Exception as e:
-            print(f"[uyarı] ESPN {div} alınamadı: {e}")
-            continue
-        teams = None
-        for e in evs:
-            if e["kickoff"].tz_convert(TR).date() != day or e["state"] != "pre":
-                continue
-            if teams is None:
-                fd = load_league(div, n_seasons=2)
-                teams = sorted(set(fd["HomeTeam"]) | set(fd["AwayTeam"]))
-            h, sh = espn.to_fd(div, e["home_espn"], teams, names)
-            a, sa = espn.to_fd(div, e["away_espn"], teams, names)
-            if not h or not a:
-                print(f"[atlandı] isim eşleşmedi: {e['home_espn']} - {e['away_espn']}")
-                continue
-            if min(sh, sa) < 1.0:
-                print(f"[uyarı] benzerlikle eşleşti: {e['home_espn']}→{h}, {e['away_espn']}→{a}")
-            uk = e["kickoff"].tz_convert(UK)
-            row = {"Div": div, "Date": pd.Timestamp(uk.date()), "Time": uk.strftime("%H:%M"),
-                   "HomeTeam": h, "AwayTeam": a, "espn_id": e["id"],
-                   "HomeEspn": e["home_espn"], "AwayEspn": e["away_espn"]}
-            m = fdx[(fdx["Div"] == div) & (fdx["HomeTeam"] == h) & (fdx["AwayTeam"] == a)] if not fdx.empty else fdx
-            if not m.empty and pd.notna(m.iloc[0].get("AvgH")):
-                row.update({c: m.iloc[0].get(c) for c in ("AvgH", "AvgD", "AvgA")})
-            elif e.get("odds") and e["odds"].get("H"):
-                row.update({"AvgH": e["odds"]["H"], "AvgD": e["odds"]["D"], "AvgA": e["odds"]["A"]})
-            rows.append(row)
-    if rows:
-        return pd.DataFrame(rows)
-    # ESPN tamamen başarısız olursa football-data fikstürüne dön
-    return fdx[fdx["Div"].isin(list(LEAGUES))] if not fdx.empty else fdx
-
-
-# ------------------------------------------------------ kupa / Avrupa maçları
 def _team_index() -> dict[str, tuple[str, str]]:
     """ESPN adı -> (lig, football-data adı), takip edilen 8 lig için."""
     return {en: (div, fd) for div, m in espn.load_names().items() for en, fd in m.items()}
 
 
-def cup_predictions(day: dt.date, models: Models, cache: dict | None = None) -> list[dict]:
-    """Kupa ve Avrupa maçları. En az bir takımı takip edilen liglerden olanlar alınır."""
-    cache = {} if cache is None else cache
-    idx, out = _team_index(), []
-    for slug in espn.CUPS:
+class Context:
+    """Bir çalışma boyunca paylaşılan şeyler: modeller, isim tabloları, football-data oranları."""
+
+    def __init__(self, p: Params, models: Models | None = None):
+        self.p = p
+        self.models = models or Models(p)
+        self.names = espn.load_names()
+        self.idx = _team_index()
+        self.cache: dict = {}
+        self._teams: dict[str, list[str]] = {}
+        self._fdx = None
+
+    def fdx(self) -> pd.DataFrame:
+        if self._fdx is None:
+            try:
+                self._fdx = load_fixtures(list(LEAGUES), refresh_hours=1)
+            except Exception as e:
+                print(f"[uyarı] football-data oranları alınamadı: {e}")
+                self._fdx = pd.DataFrame()
+        return self._fdx
+
+    def teams(self, div: str) -> list[str]:
+        if div not in self._teams:
+            fd = load_league(div, n_seasons=2)
+            self._teams[div] = sorted(set(fd["HomeTeam"]) | set(fd["AwayTeam"]))
+        return self._teams[div]
+
+
+def _espn_odds(e: dict) -> dict | None:
+    o = e.get("odds")
+    return o if o and o.get("H") and o.get("D") and o.get("A") else None
+
+
+def predict_event(key: str, e: dict, ctx: Context) -> dict | None:
+    """Bir ESPN maçını tahmin edip kayda çevirir (lig, kupa ya da Avrupa)."""
+    uk, tr = e["kickoff"].tz_convert(UK), e["kickoff"].tz_convert(TR)
+    common = dict(slug=espn.SLUGS.get(key, key), date_uk=uk.date(), date_tr=tr.date(),
+                  time_tr=tr.strftime("%H:%M"), espn_id=e["id"])
+    if key in LEAGUES:
+        teams = ctx.teams(key)
+        h, sh = espn.to_fd(key, e["home_espn"], teams, ctx.names)
+        a, sa = espn.to_fd(key, e["away_espn"], teams, ctx.names)
+        if not h or not a:
+            print(f"[atlandı] isim eşleşmedi: {e['home_espn']} - {e['away_espn']}")
+            return None
+        if min(sh, sa) < 1.0:
+            print(f"[uyarı] benzerlikle eşleşti: {e['home_espn']}→{h}, {e['away_espn']}→{a}")
+        odds = None
+        fdx = ctx.fdx()
+        if not fdx.empty:
+            m = fdx[(fdx["Div"] == key) & (fdx["HomeTeam"] == h) & (fdx["AwayTeam"] == a)]
+            if not m.empty and pd.notna(m.iloc[0].get("AvgH")):
+                odds = {k: float(m.iloc[0][c]) for k, c in zip("HDA", ("AvgH", "AvgD", "AvgA"))}
+        odds = odds or _espn_odds(e)
         try:
-            evs = _espn_day(slug, day, cache)
-        except Exception as e:
-            print(f"[uyarı] ESPN {slug} alınamadı: {e}")
-            continue
-        for e in evs:
-            if e["kickoff"].tz_convert(TR).date() != day or e["state"] != "pre":
-                continue
-            hk, ak = idx.get(e["home_espn"]), idx.get(e["away_espn"])
-            if not hk and not ak:
-                continue  # iki takım da takip edilen liglerin dışında
-            odds = e.get("odds") if e.get("odds") and e["odds"].get("H") else None
-            r, source = None, None
-            if hk and ak and hk[0] == ak[0]:
-                try:
-                    r = predict_match(models[hk[0]], hk[1], ak[1], odds)
-                    source = "model+oran" if odds else "model"
-                except KeyError:
-                    r = None
-            if r is None and odds:
-                r, source = predict_market(odds), "oran"
-            if r is None:
-                print(f"[atlandı] oran yok ve iki takım aynı takip edilen ligden değil: {e['home_espn']} - {e['away_espn']}")
-                continue
-            uk = e["kickoff"].tz_convert(UK)
-            tr = e["kickoff"].tz_convert(TR)
-            out.append(_record(
-                comp=slug, slug=slug, date_uk=uk.date(), date_tr=tr.date(), time_tr=tr.strftime("%H:%M"),
-                home=hk[1] if hk else e["home_espn"], away=ak[1] if ak else e["away_espn"],
-                home_disp=display(hk[0] if hk else None, hk[1] if hk else None, e["home_espn"]),
-                away_disp=display(ak[0] if ak else None, ak[1] if ak else None, e["away_espn"]),
-                r=r, odds=odds, source=source, espn_id=e["id"], cup=True))
-    return out
+            r = predict_match(ctx.models[key], h, a, odds)
+        except KeyError as err:
+            print(f"[atlandı] {err}")
+            return None
+        return _record(comp=key, home=r["home"], away=r["away"],
+                       home_disp=display(key, r["home"], e["home_espn"]),
+                       away_disp=display(key, r["away"], e["away_espn"]),
+                       r=r, odds=odds, source="model+oran" if odds else "model", cup=False, **common)
+
+    hk, ak = ctx.idx.get(e["home_espn"]), ctx.idx.get(e["away_espn"])
+    if not hk and not ak:
+        return None  # iki takım da takip edilen liglerin dışında
+    odds = _espn_odds(e)
+    r, source = None, None
+    if hk and ak and hk[0] == ak[0]:
+        try:
+            r = predict_match(ctx.models[hk[0]], hk[1], ak[1], odds)
+            source = "model+oran" if odds else "model"
+        except KeyError:
+            r = None
+    if r is None and odds:
+        r, source = predict_market(odds), "oran"
+    if r is None:
+        print(f"[atlandı] oran yok ve iki takım aynı takip edilen ligden değil: {e['home_espn']} - {e['away_espn']}")
+        return None
+    return _record(comp=key, home=hk[1] if hk else e["home_espn"], away=ak[1] if ak else e["away_espn"],
+                   home_disp=display(hk[0] if hk else None, hk[1] if hk else None, e["home_espn"]),
+                   away_disp=display(ak[0] if ak else None, ak[1] if ak else None, e["away_espn"]),
+                   r=r, odds=odds, source=source, cup=True, **common)
+
+
+def fixtures_fallback() -> pd.DataFrame:
+    """ESPN tamamen çalışmazsa: football-data fikstürü (yalnız ligler)."""
+    try:
+        fdx = load_fixtures(list(LEAGUES), refresh_hours=1)
+    except Exception as e:
+        print(f"[uyarı] football-data fikstürü de alınamadı: {e}")
+        return pd.DataFrame()
+    return fdx[fdx["Div"].isin(list(LEAGUES))]
 
 
 # ------------------------------------------------------------ kayıt / mesaj
@@ -290,11 +300,25 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük") ->
     return "\n\n".join(parts)
 
 
-def predict_day(p: Params, day: dt.date) -> list[dict]:
-    cache, models = {}, Models(p)
-    fx = fixtures_for(day, cache)
-    preds = predict_rows(fx, p, models=models) if not fx.empty else []
-    preds += cup_predictions(day, models, cache)
+def predict_day(p: Params, day: dt.date, ctx: Context | None = None) -> list[dict]:
+    ctx = ctx or Context(p)
+    preds, espn_ok = [], False
+    for key in ORDER:
+        try:
+            evs = _espn_day(key, day, ctx.cache)
+            espn_ok = True
+        except Exception as e:
+            print(f"[uyarı] ESPN {key} alınamadı: {e}")
+            continue
+        for e in evs:
+            if e["kickoff"].tz_convert(TR).date() != day or e["state"] != "pre":
+                continue
+            rec = predict_event(key, e, ctx)
+            if rec:
+                preds.append(rec)
+    if not espn_ok:
+        fx = fixtures_fallback()
+        preds = predict_rows(fx, p, models=ctx.models) if not fx.empty else []
     return preds
 
 
@@ -365,8 +389,6 @@ def grade_pending(today: dt.date | None = None) -> list[dict]:
                 continue
             if x.get("espn_id") and _grade_espn(x, espn_cache):
                 changed = True
-                if x.get("result") is not None:
-                    newly.append(x)
                 continue
             if x["div"] not in LEAGUES:
                 continue
@@ -379,8 +401,13 @@ def grade_pending(today: dt.date | None = None) -> list[dict]:
             if row.empty:
                 continue
             _grade(x, int(row.iloc[0]["FTHG"]), int(row.iloc[0]["FTAG"]))
-            newly.append(x)
             changed = True
+        # karnede henüz yer almamış puanlı maçlar (canlı döngünün puanladıkları dahil)
+        for x in items:
+            if x.get("result") is not None and not x.get("raporlandi") and x["date_tr"] < today.isoformat():
+                x["raporlandi"] = True
+                newly.append(x)
+                changed = True
         if changed:
             path.write_text(json.dumps(items, ensure_ascii=False, indent=1))
     return newly
@@ -399,6 +426,10 @@ def _summary(items: list[dict]) -> str:
             by.append(f"{icon} {name}: {h}/{len(t)} (%{round(100 * h / len(t))})")
     if by:
         lines.append("Güvene göre 1X2: " + " · ".join(by))
+    tips = [t for x in items for t in x.get("canli", []) if t.get("market") and t.get("hit") is not None]
+    if tips:
+        h = sum(bool(t["hit"]) for t in tips)
+        lines.append(f"Canlı tahminler: {h}/{len(tips)} (%{round(100 * h / len(tips))})")
     return "\n".join(lines)
 
 
@@ -420,8 +451,11 @@ def format_report(items: list[dict]) -> str | None:
             mark = "✅" if x["hit_1x2"] else "❌"
             star = " 🎯" if x["hit_score"] else ""
             extra = f" [{x['final_note']} {x['final'][0]}-{x['final'][1]}]" if x.get("final") else ""
+            live = " ".join(("✅" if t["hit"] else "❌") for t in x.get("canli", [])
+                            if t.get("market") and t.get("hit") is not None)
             lines.append(f"{mark} {_e(h)} <b>{x['result'][0]}-{x['result'][1]}</b> {_e(a)}{extra}"
-                         f"  <i>(tahmin {x['score'][0]}-{x['score'][1]}, {x['pick']})</i>{star}")
+                         f"  <i>(tahmin {x['score'][0]}-{x['score'][1]}, {x['pick']})</i>{star}"
+                         + (f"  canlı {live}" if live else ""))
         parts.append("\n".join(lines))
     parts.append(_summary(items))
     parts.append("✅/❌ = 1X2 tuttu mu · 🎯 = tam skor bildi · kupada 90 dk skoru esas alınır")

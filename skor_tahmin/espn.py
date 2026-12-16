@@ -91,6 +91,18 @@ def _odds(comp: dict) -> dict | None:
     return out or None
 
 
+def _int(v) -> int | None:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _reds(comp: dict, team: dict) -> int:
+    tid = (team.get("team") or {}).get("id")
+    return sum(1 for d in comp.get("details") or [] if d.get("redCard") and (d.get("team") or {}).get("id") == tid)
+
+
 def _safe_odds(comp: dict) -> dict | None:
     try:
         return _odds(comp)
@@ -117,6 +129,12 @@ def events(key: str, day: dt.date) -> list[dict]:
             "odds": _safe_odds(c),
             "hg": int(hs) if st.get("completed") and hs not in (None, "") else None,
             "ag": int(as_) if st.get("completed") and as_ not in (None, "") else None,
+            # canlı bilgi
+            "live_hg": _int(hs), "live_ag": _int(as_),
+            "clock": float(c["status"].get("clock") or 0) / 60,  # dakika
+            "period": int(c["status"].get("period") or 0),
+            "display_clock": c["status"].get("displayClock"),
+            "red_home": _reds(c, teams["home"]), "red_away": _reds(c, teams["away"]),
         })
     return out
 
