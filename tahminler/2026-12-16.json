@@ -18,24 +18,26 @@
   "pick": "2",
   "tier": "yüksek",
   "p": [
-   0.0769,
-   0.1154,
-   0.8077
+   0.0833,
+   0.1222,
+   0.7944
   ],
-  "over25": 0.806,
-  "btts": 0.617,
+  "over25": 0.7941,
+  "btts": 0.6173,
   "xg": [
-   1.02,
-   3.31
+   1.03,
+   3.21
   ],
   "odds": [
-   12.0,
-   8.0,
-   1.14
+   11.0,
+   7.5,
+   1.15
   ],
   "low_data": false,
   "espn_id": "401932556",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "odds_src": "espn"
  },
  {
   "div": "eng.league_cup",
@@ -56,24 +58,26 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4286,
-   0.2708,
-   0.3006
+   0.4432,
+   0.2671,
+   0.2897
   ],
-  "over25": 0.4894,
-  "btts": 0.5366,
+  "over25": 0.4909,
+  "btts": 0.5356,
   "xg": [
    1.4,
    1.21
   ],
   "odds": [
-   2.15,
-   3.45,
-   3.1
+   2.23,
+   3.78,
+   3.48
   ],
   "low_data": false,
   "espn_id": "401932163",
-  "result": null
+  "result": null,
+  "kontrol": true,
+  "odds_src": "oddsapi:18"
  },
  {
   "div": "eng.league_cup",
