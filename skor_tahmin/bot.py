@@ -354,6 +354,20 @@ def coupon_block(c: dict) -> str:
     return "\n".join(lines)
 
 
+def run_coupons(p: Params, day: dt.date | None = None) -> str:
+    """Yalnız kupon mesajı: henüz başlamamış maçların güncel oranlarıyla (kayıtlara dokunmaz)."""
+    day = day or today_tr()
+    preds = [x for x in predict_day(p, day) if x["date_tr"] == day.isoformat()]
+    coupons = kupon.build(preds)
+    head = f"🎟 <b>Kuponlar</b>\n📅 {tr_date(day)} · başlamamış maçlardan"
+    if not coupons:
+        return head + "\n\nBaşlamamış maçlardan uygun kupon çıkmadı."
+    kupon.save(day.isoformat(), coupons)
+    parts = coupons_section(coupons)
+    parts[0] = parts[0].replace("━━━━━━━━━━━━━━\n🎟 <b>GÜNÜN KUPONLARI</b>\n\n", "")
+    return "\n\n".join([head] + parts + ["<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"])
+
+
 def coupons_section(coupons: list[dict]) -> list[str]:
     if not coupons:
         return []

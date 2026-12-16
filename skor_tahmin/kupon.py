@@ -73,13 +73,17 @@ def build(preds: list[dict]) -> list[dict]:
                 p *= x["p"]
                 odd *= x["odd"]
             combos.append((p, odd, c))
-    coupons, used = [], set()
+    coupons, used, chosen = [], set(), {}
     for kind, _, _, min_odd in KINDS:
-        ok = [t for t in combos if t[1] >= min_odd and frozenset((x["id"], x["sel"]) for x in t[2]) not in used]
+        # aynı maçta kuponlar arası çelişen seçim olmasın (biri Alt, öteki Üst gibi)
+        ok = [t for t in combos if t[1] >= min_odd
+              and frozenset((x["id"], x["sel"]) for x in t[2]) not in used
+              and all(chosen.get(x["id"], x["sel"]) == x["sel"] for x in t[2])]
         if not ok:
             continue
         p, odd, c = max(ok, key=lambda t: (t[0], -t[1]))
         used.add(frozenset((x["id"], x["sel"]) for x in c))
+        chosen.update({x["id"]: x["sel"] for x in c})
         legs_sorted = sorted(c, key=lambda x: (x["time_tr"], x["home"]))
         coupons.append({"tur": kind, "oran": round(odd, 2), "p": round(p, 4), "legs": list(legs_sorted)})
     return coupons

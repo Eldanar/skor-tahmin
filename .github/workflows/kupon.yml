@@ -1,0 +1,49 @@
+name: Kupon (anlık)
+
+on:
+  workflow_dispatch:          # Actions sekmesinden: başlamamış maçlardan kupon üretir ve gönderir
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Veri önbelleği
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: veri-${{ github.run_id }}
+          restore-keys: veri-
+
+      - name: Kuponlar
+        run: python tahmin.py kupon --gonder
+
+      - name: Kuponları depoya işle
+        run: |
+          git config user.name "skor-tahmin-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p tahminler
+          git add -A tahminler/kuponlar.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "Kaydedilecek kupon yok."; exit 0; }
+          git commit -m "Kuponlar: $(TZ=Europe/Istanbul date +%F)"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done

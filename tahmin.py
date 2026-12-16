@@ -170,6 +170,12 @@ def cmd_gunluk(a):
     telegram.send(msg, a.gonder)
 
 
+def cmd_kupon(a):
+    from skor_tahmin import bot, telegram
+    day = parse_date(a.tarih) if a.tarih else bot.today_tr()
+    telegram.send(bot.run_coupons(load_params(), day), a.gonder)
+
+
 def cmd_karne(a):
     from skor_tahmin import bot, telegram
     from skor_tahmin import kupon
@@ -285,6 +291,11 @@ def main(argv=None):
     s.add_argument("--min-guven", default="düşük", choices=["yüksek", "orta", "düşük"],
                    help="bu güvenin altındaki maçları mesajda gösterme")
     s.set_defaults(f=cmd_gunluk)
+
+    s = sub.add_parser("kupon", help="başlamamış maçlardan günün kuponlarını üret ve gönder")
+    s.add_argument("--gonder", action="store_true")
+    s.add_argument("--tarih")
+    s.set_defaults(f=cmd_kupon)
 
     s = sub.add_parser("karne", help="sonuçlanan tahminleri puanla ve karne gönder")
     s.add_argument("--gonder", action="store_true")
