@@ -32,4 +32,4 @@ jobs:
           git add -A tahminler
           git diff --cached --quiet && exit 0
           git commit -m "Oran servisi kota kaydı"
-          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs --quiet && git push && break; sleep 5; done

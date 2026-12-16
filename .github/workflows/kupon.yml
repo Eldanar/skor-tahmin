@@ -51,4 +51,4 @@ jobs:
           git add -A tahminler
           git diff --cached --quiet && { echo "Kaydedilecek kupon yok."; exit 0; }
           git commit -m "Kuponlar: $(TZ=Europe/Istanbul date +%F)"
-          for i in 1 2 3; do git pull --rebase --autostash --quiet && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs --quiet && git push && break; sleep 5; done
