@@ -3,6 +3,11 @@ name: Günlük tahmin ve karne
 on:
   schedule:
     - cron: "17 5 * * *"     # her gün 05:17 UTC = 08:17 Türkiye saati
+    # GitHub zamanlanmış işleri bazen geciktirir/atlar: yedekler. Mesaj o gün
+    # gönderilmişse yedek çalıştırma hiçbir şey göndermez.
+    - cron: "43 5 * * *"     # 08:43
+    - cron: "13 6 * * *"     # 09:13
+    - cron: "41 7 * * *"     # 10:41
   workflow_dispatch:          # Actions sekmesinden elle çalıştırmak için
     inputs:
       min_guven:
@@ -54,7 +59,8 @@ jobs:
         env:
           TARIH: ${{ inputs.tarih }}
           MIN_GUVEN: ${{ inputs.min_guven || vars.MIN_GUVEN || 'düşük' }}
-        run: python tahmin.py gunluk --gonder --min-guven "$MIN_GUVEN" ${TARIH:+--tarih "$TARIH"}
+          ZORLA: ${{ github.event_name == 'workflow_dispatch' && '--zorla' || '' }}
+        run: python tahmin.py gunluk --gonder $ZORLA --min-guven "$MIN_GUVEN" ${TARIH:+--tarih "$TARIH"}
 
       - name: Tahmin kayıtlarını depoya işle
         run: |

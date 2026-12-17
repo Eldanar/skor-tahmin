@@ -166,8 +166,16 @@ def parse_date(s: str) -> dt.date:
 def cmd_gunluk(a):
     from skor_tahmin import bot, telegram
     day = parse_date(a.tarih) if a.tarih else bot.today_tr()
+    log = bot.STORE / "gonderim.json"
+    sent = json.loads(log.read_text()) if log.exists() else {}
+    if a.gonder and not a.zorla and sent.get("gunluk") == day.isoformat():
+        print(f"{day} günlük mesajı zaten gönderildi (yedek zamanlama); atlanıyor.")
+        return
     msg = bot.run_daily(load_params(), day, a.min_guven)
     telegram.send(msg, a.gonder)
+    if a.gonder:
+        bot.STORE.mkdir(exist_ok=True)
+        log.write_text(json.dumps({**sent, "gunluk": day.isoformat()}))
 
 
 def cmd_kupon(a):
@@ -290,6 +298,7 @@ def main(argv=None):
     s.add_argument("--tarih", help="YYYY-AA-GG (varsayılan: bugün, Türkiye saati)")
     s.add_argument("--min-guven", default="düşük", choices=["yüksek", "orta", "düşük"],
                    help="bu güvenin altındaki maçları mesajda gösterme")
+    s.add_argument("--zorla", action="store_true", help="bugün gönderilmiş olsa da yeniden gönder")
     s.set_defaults(f=cmd_gunluk)
 
     s = sub.add_parser("kupon", help="başlamamış maçlardan günün kuponlarını üret ve gönder")
