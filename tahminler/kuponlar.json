@@ -16,7 +16,12 @@
      "away_disp": "Osasuna",
      "sel": "2",
      "p": 0.5715,
-     "odd": 1.62
+     "odd": 1.62,
+     "hit": false,
+     "result": [
+      2,
+      1
+     ]
     },
     {
      "id": "401938069",
@@ -29,9 +34,17 @@
      "away_disp": "Valencia",
      "sel": "2",
      "p": 0.5481,
-     "odd": 1.69
+     "odd": 1.69,
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.74,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -49,7 +62,12 @@
      "away_disp": "Bournemouth",
      "sel": "alt",
      "p": 0.4367,
-     "odd": 2.46
+     "odd": 2.46,
+     "hit": false,
+     "result": [
+      4,
+      2
+     ]
     },
     {
      "id": "401938069",
@@ -62,9 +80,17 @@
      "away_disp": "Valencia",
      "sel": "2",
      "p": 0.5481,
-     "odd": 1.69
+     "odd": 1.69,
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 4.16,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -82,7 +108,12 @@
      "away_disp": "Bournemouth",
      "sel": "alt",
      "p": 0.4367,
-     "odd": 2.46
+     "odd": 2.46,
+     "hit": false,
+     "result": [
+      4,
+      2
+     ]
     },
     {
      "id": "401938084",
@@ -95,7 +126,12 @@
      "away_disp": "Deportivo La Coruña",
      "sel": "alt",
      "p": 0.4634,
-     "odd": 2.03
+     "odd": 2.03,
+     "hit": false,
+     "result": [
+      1,
+      2
+     ]
     },
     {
      "id": "401912251",
@@ -108,7 +144,138 @@
      "away_disp": "Fiorentina",
      "sel": "alt",
      "p": 0.4877,
-     "odd": 2.05
+     "odd": 2.05,
+     "hit": true,
+     "result": [
+      1,
+      1
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 10.24,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-17": [
+  {
+   "tur": "banko",
+   "oran": 2.05,
+   "p": 0.4321,
+   "legs": [
+    {
+     "id": "401915731",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "uefa.europa.conf",
+     "home": "Ajax",
+     "away": "Getafe",
+     "home_disp": "Ajax",
+     "away_disp": "Getafe",
+     "sel": "ust",
+     "p": 0.6106,
+     "odd": 1.54,
+     "notlar": []
+    },
+    {
+     "id": "401915626",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "uefa.europa.conf",
+     "home": "Atalanta",
+     "away": "Mjällby AIF",
+     "home_disp": "Atalanta",
+     "away_disp": "Mjällby AIF",
+     "sel": "ust",
+     "p": 0.7077,
+     "odd": 1.33,
+     "notlar": [
+      "🔋 Atalanta 3 gün önce ligde evinde oynadı; Mjällby AIF 7 gündür dinleniyor"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 4.03,
+   "p": 0.2235,
+   "legs": [
+    {
+     "id": "401915616",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "uefa.europa.conf",
+     "home": "Panathinaikos",
+     "away": "Brighton",
+     "home_disp": "Panathinaikos",
+     "away_disp": "Brighton",
+     "sel": "ust",
+     "p": 0.5212,
+     "odd": 1.79,
+     "notlar": []
+    },
+    {
+     "id": "401915622",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "uefa.europa.conf",
+     "home": "Red Star Belgrade",
+     "away": "Trabzonspor",
+     "home_disp": "Red Star Belgrade",
+     "away_disp": "Trabzonspor",
+     "sel": "alt",
+     "p": 0.4288,
+     "odd": 2.25,
+     "notlar": []
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 10.07,
+   "p": 0.0847,
+   "legs": [
+    {
+     "id": "401932186",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "eng.league_cup",
+     "home": "Fleetwood Town",
+     "away": "Everton",
+     "home_disp": "Fleetwood Town",
+     "away_disp": "Everton",
+     "sel": "alt",
+     "p": 0.4175,
+     "odd": 2.25,
+     "notlar": []
+    },
+    {
+     "id": "401938070",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "esp.copa_del_rey",
+     "home": "Granada",
+     "away": "Ath Bilbao",
+     "home_disp": "Granada",
+     "away_disp": "Athletic Bilbao",
+     "sel": "alt",
+     "p": 0.4734,
+     "odd": 1.99,
+     "notlar": []
+    },
+    {
+     "id": "401915622",
+     "date_tr": "2026-12-17",
+     "time_tr": "23:00",
+     "div": "uefa.europa.conf",
+     "home": "Red Star Belgrade",
+     "away": "Trabzonspor",
+     "home_disp": "Red Star Belgrade",
+     "away_disp": "Trabzonspor",
+     "sel": "alt",
+     "p": 0.4288,
+     "odd": 2.25,
+     "notlar": []
     }
    ]
   }
