@@ -35,7 +35,7 @@ Bot her sabah **08:17 (TR)** saatinde GitHub Actions'ta kendiliğinden çalış�
 
 ### Canlı takip (maç saatlerinde)
 
-*Canlı takip* işi 12:00–01:30 arası yarım saatte bir uyanır. Yaklaşan ya da süren maç
+*Canlı takip* işi 08:00–01:30 arası yarım saatte bir uyanır. Yaklaşan ya da süren maç
 varsa maçlar bitene kadar açık kalır ve ~3 dakikada bir şunları yapar:
 
 - **Maça 1 saat kala kontrol:** Tahmin güncel oranlarla yeniden hesaplanır. Sonuç
@@ -47,7 +47,7 @@ varsa maçlar bitene kadar açık kalır ve ~3 dakikada bir şunları yapar:
   kesinleşenler hemen bildirilir.
 - **Maç sonu:** Sonuç, tahmin ve canlı tahminlerin durumu maç biter bitmez gelir.
 - **Komutlar:** `/bugun`, `/canli`, `/karne`, `/yardim`. Bot açıkken saniyeler içinde,
-  değilse 12:00–01:30 arası en geç yarım saatte cevaplanır.
+  değilse 08:00–01:30 arası en geç yarım saatte cevaplanır.
 
 Bu iş maç saatlerinde saatlerce açık kaldığı için depo **public** olmalı. Public depolarda
 GitHub Actions ücretsiz ve sınırsızdır, gizli depolarda ayda 2000 dakika ile sınırlıdır.
@@ -93,14 +93,14 @@ seçilmez. Tahmin olasılıkları değiştirilmez; oranlar bu bilgilerin çoğun
    Sana verdiği **token**'ı kopyala. Sonra kendi botunu aç ve `/start` yaz.
 2. **Token'ı GitHub'a ekle:** Depoda *Settings → Secrets and variables → Actions →
    New repository secret*. Adı: `TELEGRAM_BOT_TOKEN`, değeri: token.
-3. **Chat id'ni bul:** Canlı takip açıkken (12:00–01:30 arası, en geç yarım saat içinde)
+3. **Chat id'ni bul:** Canlı takip açıkken (08:00–01:30 arası, en geç yarım saat içinde)
    botuna `/id` yaz; bot chat id'ni söyler. Bunu `TELEGRAM_CHAT_ID` adıyla secret olarak ekle.
 4. **Dene:** *Actions* → **Günlük tahmin ve karne** → *Run workflow*. Telegram'a mesaj gelmeli.
 
 ### Başka kişileri eklemek
 
 Eklemek istediğin kişi botu Telegram'da açıp **Başlat**'a bassın (ya da `/id` yazsın). Bot
-ona chat id'sini söyler (12:00–01:30 arası, en geç yarım saat içinde). `TELEGRAM_CHAT_ID`
+ona chat id'sini söyler (08:00–01:30 arası, en geç yarım saat içinde). `TELEGRAM_CHAT_ID`
 secret'ını virgülle ayrılmış liste olarak güncelle: `123456789,987654321`. Herkese ayrı özel
 mesaj gider; komutlara soran kişiye cevap verilir. Bir gruba göndermek için grubun id'sini
 (eksiyle başlar) aynı listeye ekleyebilirsin.

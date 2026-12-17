@@ -5,7 +5,7 @@ name: Canlı takip
 # varsa maçlar bitene kadar (en fazla ~5,5 saat) açık kalır. Public depoda ücretsizdir.
 on:
   schedule:
-    - cron: "7,37 9-22 * * *"   # 12:07–01:37 TR arası her yarım saat
+    - cron: "7,37 5-22 * * *"   # 08:07–01:37 TR arası her yarım saat
   workflow_dispatch:
 
 permissions:

@@ -461,7 +461,7 @@ def active(files: dict, now: dt.datetime) -> bool:
 HELP = ("🤖 <b>Komutlar</b>\n/bugun — günün tahminleri (güncel)\n/canli — süren maçlar ve canlı olasılıklar\n"
         "/karne — son 7 günün karnesi\n/id — chat id'n\n/yardim — bu mesaj\n\n"
         "<i>Bot maç saatlerinde açıktır ve hemen cevap verir; diğer saatlerde cevap gecikebilir "
-        "(12:00–01:00 arası en geç yarım saat).</i>")
+        "(08:00–01:30 arası en geç yarım saat).</i>")
 
 
 def cmd_live(files: dict, now: dt.datetime) -> str:
