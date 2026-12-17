@@ -150,50 +150,6 @@
    ]
   },
   "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     0
-    ],
-    "market": "KG Yok",
-    "stats": null,
-    "xg_live": [
-     0.81,
-     2.43
-    ],
-    "kind": [
-     "btts",
-     false
-    ],
-    "prob": 0.738,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     0,
-     1
-    ],
-    "market": "Sıradaki gol: deplasman",
-    "stats": null,
-    "xg_live": [
-     0.81,
-     2.43
-    ],
-    "kind": [
-     "next",
-     "2",
-     0,
-     1
-    ],
-    "prob": 0.434,
-    "hit": true
-   }
-  ],
   "hit_1x2": true,
   "hit_score": true,
   "hit_ou": false,
@@ -259,77 +215,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     1
-    ],
-    "market": "MS 2",
-    "stats": {
-     "home": {
-      "shots": 2,
-      "sot": 1,
-      "poss": 28.3,
-      "corners": 1
-     },
-     "away": {
-      "shots": 6,
-      "sot": 3,
-      "poss": 71.7,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     0.67,
-     2.29
-    ],
-    "kind": [
-     "ms",
-     "2"
-    ],
-    "prob": 0.892,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     0,
-     3
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 3,
-      "sot": 1,
-      "poss": 28.3,
-      "corners": 1
-     },
-     "away": {
-      "shots": 12,
-      "sot": 5,
-      "poss": 71.7,
-      "corners": 4
-     }
-    },
-    "xg_live": [
-     0.58,
-     2.29
-    ],
-    "kind": [
-     "next",
-     "0",
-     0,
-     3
-    ],
-    "prob": 0.465,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
@@ -395,71 +280,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     3
-    ],
-    "market": null,
-    "stats": {
-     "home": {
-      "shots": 4,
-      "sot": 2,
-      "poss": 47.5,
-      "corners": 3
-     },
-     "away": {
-      "shots": 12,
-      "sot": 7,
-      "poss": 52.5,
-      "corners": 1
-     }
-    },
-    "xg_live": [
-     0.97,
-     2.87
-    ]
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     0,
-     5
-    ],
-    "market": "Sıradaki gol: deplasman",
-    "stats": {
-     "home": {
-      "shots": 4,
-      "sot": 2,
-      "poss": 45.1,
-      "corners": 4
-     },
-     "away": {
-      "shots": 17,
-      "sot": 10,
-      "poss": 54.9,
-      "corners": 3
-     }
-    },
-    "xg_live": [
-     0.85,
-     2.94
-    ],
-    "kind": [
-     "next",
-     "2",
-     0,
-     5
-    ],
-    "prob": 0.494,
-    "hit": true
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
@@ -523,77 +343,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     1
-    ],
-    "market": "MS 2",
-    "stats": {
-     "home": {
-      "shots": 8,
-      "sot": 2,
-      "poss": 32.2,
-      "corners": 3
-     },
-     "away": {
-      "shots": 12,
-      "sot": 2,
-      "poss": 67.8,
-      "corners": 8
-     }
-    },
-    "xg_live": [
-     0.89,
-     3.38
-    ],
-    "kind": [
-     "ms",
-     "2"
-    ],
-    "prob": 0.911,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     0,
-     2
-    ],
-    "market": "Sıradaki gol: deplasman",
-    "stats": {
-     "home": {
-      "shots": 10,
-      "sot": 3,
-      "poss": 32.1,
-      "corners": 3
-     },
-     "away": {
-      "shots": 19,
-      "sot": 6,
-      "poss": 67.9,
-      "corners": 9
-     }
-    },
-    "xg_live": [
-     0.92,
-     3.54
-    ],
-    "kind": [
-     "next",
-     "2",
-     0,
-     2
-    ],
-    "prob": 0.552,
-    "hit": true
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
@@ -659,77 +408,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     1,
-     0
-    ],
-    "market": "Çifte şans 1X",
-    "stats": {
-     "home": {
-      "shots": 9,
-      "sot": 3,
-      "poss": 57.4,
-      "corners": 1
-     },
-     "away": {
-      "shots": 11,
-      "sot": 4,
-      "poss": 42.6,
-      "corners": 1
-     }
-    },
-    "xg_live": [
-     2.19,
-     1.43
-    ],
-    "kind": [
-     "dc",
-     "1X"
-    ],
-    "prob": 0.869,
-    "hit": false
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     1,
-     0
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 11,
-      "sot": 5,
-      "poss": 53.1,
-      "corners": 2
-     },
-     "away": {
-      "shots": 20,
-      "sot": 6,
-      "poss": 46.9,
-      "corners": 5
-     }
-    },
-    "xg_live": [
-     2.2,
-     1.54
-    ],
-    "kind": [
-     "next",
-     "0",
-     1,
-     0
-    ],
-    "prob": 0.405,
-    "hit": false
-   }
-  ],
   "hit_1x2": false,
   "hit_score": false,
   "hit_ou": true,
@@ -795,77 +473,6 @@
     7
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     5,
-     0
-    ],
-    "market": "KG Yok",
-    "stats": {
-     "home": {
-      "shots": 18,
-      "sot": 9,
-      "poss": 71.3,
-      "corners": 6
-     },
-     "away": {
-      "shots": 3,
-      "sot": 0,
-      "poss": 28.7,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     4.57,
-     0.47
-    ],
-    "kind": [
-     "btts",
-     false
-    ],
-    "prob": 0.776,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     5,
-     0
-    ],
-    "market": "Sıradaki gol: ev sahibi",
-    "stats": {
-     "home": {
-      "shots": 26,
-      "sot": 12,
-      "poss": 67.3,
-      "corners": 9
-     },
-     "away": {
-      "shots": 5,
-      "sot": 1,
-      "poss": 32.7,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     4.43,
-     0.56
-    ],
-    "kind": [
-     "next",
-     "1",
-     5,
-     0
-    ],
-    "prob": 0.653,
-    "hit": true
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
@@ -935,75 +542,10 @@
     7
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     3,
-     0
-    ],
-    "market": null,
-    "stats": {
-     "home": {
-      "shots": 17,
-      "sot": 6,
-      "poss": 70.1,
-      "corners": 6
-     },
-     "away": {
-      "shots": 1,
-      "sot": 1,
-      "poss": 29.9,
-      "corners": 0
-     }
-    },
-    "xg_live": [
-     3.27,
-     0.7
-    ]
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     3,
-     0
-    ],
-    "market": "Sıradaki gol: ev sahibi",
-    "stats": {
-     "home": {
-      "shots": 22,
-      "sot": 9,
-      "poss": 67.6,
-      "corners": 7
-     },
-     "away": {
-      "shots": 4,
-      "sot": 1,
-      "poss": 32.4,
-      "corners": 1
-     }
-    },
-    "xg_live": [
-     3.3,
-     0.61
-    ],
-    "kind": [
-     "next",
-     "1",
-     3,
-     0
-    ],
-    "prob": 0.546,
-    "hit": true
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
-  "hit_btts": true,
+  "hit_btts": false,
   "bitti": true
  },
  {
@@ -1069,81 +611,10 @@
     7
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     2,
-     2
-    ],
-    "market": "Çifte şans 1X",
-    "stats": {
-     "home": {
-      "shots": 9,
-      "sot": 7,
-      "poss": 50.3,
-      "corners": 3
-     },
-     "away": {
-      "shots": 5,
-      "sot": 3,
-      "poss": 49.7,
-      "corners": 1
-     }
-    },
-    "xg_live": [
-     3.19,
-     1.09
-    ],
-    "kind": [
-     "dc",
-     "1X"
-    ],
-    "prob": 0.878,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     4,
-     2
-    ],
-    "market": "Sıradaki gol: ev sahibi",
-    "stats": {
-     "home": {
-      "shots": 16,
-      "sot": 9,
-      "poss": 52.9,
-      "corners": 4
-     },
-     "away": {
-      "shots": 8,
-      "sot": 3,
-      "poss": 47.1,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     3.08,
-     0.95
-    ],
-    "kind": [
-     "next",
-     "1",
-     4,
-     2
-    ],
-    "prob": 0.503,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
-  "hit_btts": true,
+  "hit_btts": false,
   "bitti": true
  },
  {
@@ -1205,77 +676,6 @@
     7
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     1,
-     0
-    ],
-    "market": "MS 1",
-    "stats": {
-     "home": {
-      "shots": 8,
-      "sot": 3,
-      "poss": 67.4,
-      "corners": 1
-     },
-     "away": {
-      "shots": 4,
-      "sot": 2,
-      "poss": 32.6,
-      "corners": 3
-     }
-    },
-    "xg_live": [
-     2.68,
-     0.89
-    ],
-    "kind": [
-     "ms",
-     "1"
-    ],
-    "prob": 0.878,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     1,
-     0
-    ],
-    "market": "Sıradaki gol: ev sahibi",
-    "stats": {
-     "home": {
-      "shots": 13,
-      "sot": 6,
-      "poss": 67.0,
-      "corners": 2
-     },
-     "away": {
-      "shots": 5,
-      "sot": 2,
-      "poss": 33.0,
-      "corners": 3
-     }
-    },
-    "xg_live": [
-     2.79,
-     0.78
-    ],
-    "kind": [
-     "next",
-     "1",
-     1,
-     0
-    ],
-    "prob": 0.479,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": false,
@@ -1341,77 +741,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     2
-    ],
-    "market": "KG Yok",
-    "stats": {
-     "home": {
-      "shots": 1,
-      "sot": 0,
-      "poss": 24.9,
-      "corners": 1
-     },
-     "away": {
-      "shots": 7,
-      "sot": 2,
-      "poss": 75.1,
-      "corners": 4
-     }
-    },
-    "xg_live": [
-     0.34,
-     2.15
-    ],
-    "kind": [
-     "btts",
-     false
-    ],
-    "prob": 0.83,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     0,
-     2
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 2,
-      "sot": 0,
-      "poss": 25.8,
-      "corners": 1
-     },
-     "away": {
-      "shots": 9,
-      "sot": 2,
-      "poss": 74.2,
-      "corners": 6
-     }
-    },
-    "xg_live": [
-     0.3,
-     1.87
-    ],
-    "kind": [
-     "next",
-     "0",
-     0,
-     2
-    ],
-    "prob": 0.561,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
@@ -1477,77 +806,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     1
-    ],
-    "market": "MS 2",
-    "stats": {
-     "home": {
-      "shots": 8,
-      "sot": 0,
-      "poss": 38.7,
-      "corners": 2
-     },
-     "away": {
-      "shots": 12,
-      "sot": 3,
-      "poss": 61.3,
-      "corners": 3
-     }
-    },
-    "xg_live": [
-     0.84,
-     1.88
-    ],
-    "kind": [
-     "ms",
-     "2"
-    ],
-    "prob": 0.838,
-    "hit": false
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     1,
-     1
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 16,
-      "sot": 3,
-      "poss": 48.1,
-      "corners": 5
-     },
-     "away": {
-      "shots": 15,
-      "sot": 3,
-      "poss": 51.9,
-      "corners": 4
-     }
-    },
-    "xg_live": [
-     1.18,
-     1.63
-    ],
-    "kind": [
-     "next",
-     "0",
-     1,
-     1
-    ],
-    "prob": 0.473,
-    "hit": false
-   }
-  ],
   "hit_1x2": false,
   "hit_score": false,
   "hit_ou": false,
@@ -1613,77 +871,6 @@
     4
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     1
-    ],
-    "market": "Çifte şans X2",
-    "stats": {
-     "home": {
-      "shots": 10,
-      "sot": 1,
-      "poss": 62.1,
-      "corners": 3
-     },
-     "away": {
-      "shots": 5,
-      "sot": 1,
-      "poss": 37.9,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     1.45,
-     1.11
-    ],
-    "kind": [
-     "dc",
-     "X2"
-    ],
-    "prob": 0.882,
-    "hit": false
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     1,
-     1
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 16,
-      "sot": 3,
-      "poss": 65.0,
-      "corners": 4
-     },
-     "away": {
-      "shots": 8,
-      "sot": 2,
-      "poss": 35.0,
-      "corners": 2
-     }
-    },
-    "xg_live": [
-     1.56,
-     1.12
-    ],
-    "kind": [
-     "next",
-     "0",
-     1,
-     1
-    ],
-    "prob": 0.49,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": true,
   "hit_ou": true,
@@ -1751,77 +938,6 @@
     null
    ]
   },
-  "kontrol": true,
-  "canli": [
-   {
-    "cp": "İY",
-    "minute": 45,
-    "score": [
-     0,
-     1
-    ],
-    "market": "KG Var",
-    "stats": {
-     "home": {
-      "shots": 0,
-      "sot": 0,
-      "poss": 0.0,
-      "corners": 0
-     },
-     "away": {
-      "shots": 0,
-      "sot": 0,
-      "poss": 0.0,
-      "corners": 0
-     }
-    },
-    "xg_live": [
-     2.6,
-     0.6
-    ],
-    "kind": [
-     "btts",
-     true
-    ],
-    "prob": 0.757,
-    "hit": true
-   },
-   {
-    "cp": "70'",
-    "minute": 70,
-    "score": [
-     1,
-     1
-    ],
-    "market": "Gol olmaz",
-    "stats": {
-     "home": {
-      "shots": 0,
-      "sot": 0,
-      "poss": 0.0,
-      "corners": 0
-     },
-     "away": {
-      "shots": 0,
-      "sot": 0,
-      "poss": 0.0,
-      "corners": 0
-     }
-    },
-    "xg_live": [
-     2.25,
-     0.52
-    ],
-    "kind": [
-     "next",
-     "0",
-     1,
-     1
-    ],
-    "prob": 0.477,
-    "hit": false
-   }
-  ],
   "hit_1x2": true,
   "hit_score": false,
   "hit_ou": true,
