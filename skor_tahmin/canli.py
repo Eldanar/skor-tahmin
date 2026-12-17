@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import os
 import time
+import traceback
 
 import numpy as np
 from scipy.stats import poisson
@@ -353,7 +354,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                 halftime = e["status"] == "STATUS_HALFTIME"
                 tips = x.setdefault("canli", [])
                 for t in tips:
-                    if t.get("hit") is None:
+                    if t.get("market") and t.get("kind") and t.get("hit") is None:
                         r = tip_result(tuple(t["kind"]), hg, ag, final=False)
                         if r is not None:
                             t["hit"] = r
@@ -573,8 +574,11 @@ def run(p: Params, max_minutes: float = 330, once: bool = False) -> None:
     while True:
         now = now_tr()
         files = load_records([now.date() - dt.timedelta(days=1), now.date()])
-        for text in process(files, ctx, now):
-            telegram.send(text)
+        try:
+            for text in process(files, ctx, now):
+                telegram.send(text)
+        except Exception:  # bir hata döngüyü (ve komutları) durdurmasın
+            traceback.print_exc()
         save_records(files)
         is_active = active(files, now)
         elapsed = (time.monotonic() - start) / 60
@@ -582,4 +586,8 @@ def run(p: Params, max_minutes: float = 330, once: bool = False) -> None:
             handle_commands(files, 0, state)
             print(f"Döngü bitti: {'maç yok' if not is_active else 'süre doldu'} ({elapsed:.0f} dk)")
             return
-        handle_commands(files, POLL_SEC, state)
+        try:
+            handle_commands(files, POLL_SEC, state)
+        except Exception:
+            traceback.print_exc()
+            time.sleep(30)
