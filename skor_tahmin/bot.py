@@ -391,12 +391,19 @@ def coupon_block(c: dict) -> str:
     return "\n".join(lines)
 
 
+def update_head(what: str) -> str:
+    """Aynı gün tekrar gönderilen mesajın başına konan uyarı."""
+    return f"🔄 <b>GÜNCELLEME</b>\n<i>Bugün daha önce gönderilen {what} yerine geçer.</i>\n\n"
+
+
 def run_coupons(p: Params, day: dt.date | None = None) -> str:
     """Yalnız kupon mesajı: henüz başlamamış maçların güncel oranlarıyla (kayıtlara dokunmaz)."""
     day = day or today_tr()
     preds = [x for x in predict_day(p, day) if x["date_tr"] == day.isoformat()]
     coupons = kupon.build(preds)
     head = f"🎟 <b>Kuponlar</b>\n📅 {tr_date(day)} · başlamamış maçlardan"
+    if kupon.load(day.isoformat()) is not None:
+        head = update_head("kuponların") + head
     if not coupons:
         return head + "\n\nBaşlamamış maçlardan uygun kupon çıkmadı."
     kupon.save(day.isoformat(), coupons)

@@ -172,6 +172,8 @@ def cmd_gunluk(a):
         print(f"{day} günlük mesajı zaten gönderildi (yedek zamanlama); atlanıyor.")
         return
     msg = bot.run_daily(load_params(), day, a.min_guven)
+    if sent.get("gunluk") == day.isoformat():
+        msg = bot.update_head("tahmin mesajının") + msg
     telegram.send(msg, a.gonder)
     if a.gonder:
         bot.STORE.mkdir(exist_ok=True)
