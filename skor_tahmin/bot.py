@@ -363,7 +363,7 @@ def _match_block(x: dict) -> str:
     note = ("  " + " ".join(notes)) if notes else ""
     b = kupon.bahis(x)
     odd = lambda k: f" ({b[k]:.2f})" if b.get(k) else ""
-    pick_odd = f" · oran <b>{t['odd']:.2f}</b>" if t.get("odd") else ""
+    pick_odd = f" · İddaa <b>{t['odd']:.2f}</b>" if t.get("odd") else ""
     swap = (f"\n<i>Maç sonucu oranı {b[x['pick']]:.2f} (1.30 altı), bunun yerine gol tahmini</i>"
             if t["sel"] != x["pick"] and b.get(x["pick"]) else "")
     ou_odd = odd("ust" if x["over25"] >= 0.5 else "alt")
@@ -423,8 +423,8 @@ def coupons_section(coupons: list[dict]) -> list[str]:
             + [coupon_block(c) for c in coupons[1:]] + miss
             + ["<i>Banko 2, standart 3, yüksek oranlı 4 maçtır; her seçimin oranı en az 1.30'dur. Kupona yalnız "
                "botun beklediği sonuçlar girer (oran yüksek diye az olası taraf seçilmez). Bot, yorgun (rakibinden az dinlenmiş) "
-               "ya da sezon sonunda motivasyonu düşük takımın galibiyetini kupona koymaz. Oranlar Avrupa bahis "
-               "sitelerinin ortalamasıdır; İddaa oranları genelde biraz daha düşüktür.</i>"])
+               "ya da sezon sonunda motivasyonu düşük takımın galibiyetini kupona koymaz. Oranlar tahmini İddaa "
+               "oranlarıdır (Avrupa sitelerinden hesaplanır, birkaç kuruş sapabilir).</i>"])
 
 
 def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
@@ -471,7 +471,8 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
         parts.append(f"<i>Oranı 1.30'un altında kaldığı için tahmin verilmeyen maçlar: {_e(names)}</i>")
     legend = ["━━━━━━━━━━━━━━",
               "🟢 yüksek (≥%70)  🟡 orta (%55-70)  ⚪ düşük",
-              "Yüzde: tahminin gerçekleşme olasılığı"]
+              "Yüzde: tahminin gerçekleşme olasılığı",
+              "Oranlar tahmini İddaa oranlarıdır (Avrupa sitelerinden hesaplanır, birkaç kuruş sapabilir)"]
     if any(x.get("source") == "oran" for x in shown):
         legend.append(f"{MARKET_ICON} takımlar farklı liglerden: yalnız oranlardan hesaplandı")
     if any(x.get("cup") for x in shown):

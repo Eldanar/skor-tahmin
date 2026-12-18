@@ -69,18 +69,27 @@ Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir:
 Toplam oran eşiği yoktur; tek oran kuralı **her seçimin oranının en az 1.30** olmasıdır.
 Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Kupona yalnız **botun beklediği taraf** girer:
 maç sonucunda en olası sonuç, Alt/Üst'te ihtimali %50'yi geçen taraf (oran yüksek diye botun kendisinin
-de az olası gördüğü seçim alınmaz). Yeterli sayıda uygun maç yoksa o kupon çıkmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
-(İddaa genelde biraz düşüktür). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
+de az olası gördüğü seçim alınmaz). Yeterli sayıda uygun maç yoksa o kupon çıkmaz. Oranlar **tahmini İddaa oranlarıdır** (aşağıya bakın). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
 bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftalık karnede her
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
 Maç sayıları `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
 
+### Tahmini İddaa oranları
+
+İddaa oranları otomatik okunamadığı için mesajlardaki oranlar Avrupa bahis sitelerinin ortalama
+oranlarından hesaplanır: sitelerin payı çıkarılıp İddaa'nın payı eklenir. 18 Aralık 2026'da 25 gerçek
+İddaa oranıyla ölçüldü: tek maç oynanabilen maçlarda pay ~%17, alt lig takımlı kupa maçlarında ~%21,5,
+ve pay bütün seçeneklere orantılı dağıtılıyor. Normal maçlarda sapma genelde 0.01–0.10'dur. Paylar
+`skor_tahmin/kupon.py` içindeki `IDDAA_MARJ` sabitlerindedir.
+
 ### 1.30 kuralı
 
-Oranı 1.30'un altında olan hiçbir tahmin verilmez:
+(Tahmini İddaa) oranı 1.30'un altında olan hiçbir tahmin verilmez:
 - **Sabah mesajı:** Maç sonucu tahmininin oranı 1.30'un altındaysa (ör. Inter 1.29) botun beklediği
   2.5 Alt/Üst tarafı verilir (oranı 1.30 ve üstüyse); o da yoksa maç "tahmin verilmeyen maçlar"
   satırında anılır. Karnede yalnız verilen tahminler sayılır.
+- Tahmini oran birkaç kuruş şaşabildiği için güvenlik payı vardır: tahmini İddaa oranı 1.33'ün altındaysa
+  seçim alınmaz (`kupon.ESIK`).
 - **Canlı:** Adil oranı 1.30'un altında kalan (ihtimali %77'yi geçen) canlı tahmin gönderilmez.
 
 ### Maç öncesi analiz notları

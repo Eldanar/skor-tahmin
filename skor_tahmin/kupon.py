@@ -17,7 +17,8 @@ KINDS = [  # (anahtar, simge, ad, maç sayısı)
     ("standart", "⚖️", "Standart", 3),
     ("yuksek", "🚀", "Yüksek oranlı", 4),
 ]
-MIN_ODD = 1.30      # bundan düşük oranlı seçimler kupona alınmaz (tek oran kuralı)
+MIN_ODD = 1.30      # İddaa oranı bundan düşük seçimler verilmez (tek oran kuralı)
+ESIK = MIN_ODD + 0.03  # tahmini İddaa oranı birkaç kuruş şaşabilir: İddaa'da 1.30 altı kalmasın diye pay
 TOP_LEGS = 30       # arama bu kadar en olası seçim arasında yapılır
 
 SEL_LABEL = {"1": None, "X": "Beraberlik", "2": None, "ust": "2.5 Üst", "alt": "2.5 Alt"}
@@ -28,12 +29,37 @@ def _store() -> Path:
     return STORE / "kuponlar.json"
 
 
-def bahis(x: dict) -> dict:
-    """Kaydın gerçek bahis oranları: {1, X, 2, ust, alt}. Eski kayıtlarda yalnız 1X2."""
+IDDAA_MARJ = 1.17      # İddaa'nın payı: tek maç oynanabilen (MBS 1) maçlar, ekran görüntülerinden ölçüldü
+IDDAA_MARJ_ALT = 1.215  # alt lig takımlı ulusal kupa maçları (MBS 2-3)
+EU_MARJ = 1.06          # grubun tüm oranları yoksa Avrupa sitelerinin ortalama payı varsayılır
+
+
+def avrupa(x: dict) -> dict:
+    """Kaydın Avrupa bahis sitelerindeki ortalama oranları: {1, X, 2, ust, alt}. Eski kayıtlarda yalnız 1X2."""
     if x.get("bahis"):
         return x["bahis"]
     o = x.get("odds")
     return dict(zip(("1", "X", "2"), o)) if o else {}
+
+
+def _marj(x: dict) -> float:
+    if x.get("source") == "oran" and x.get("cup") and not str(x.get("div", "")).startswith("uefa"):
+        return IDDAA_MARJ_ALT
+    return IDDAA_MARJ
+
+
+def bahis(x: dict) -> dict:
+    """Tahmini İddaa oranları: Avrupa oranlarından payları çıkarılıp İddaa'nın payı eklenerek.
+    İddaa payı bütün seçeneklere orantılı dağıtıyor (18.12.2026 ekran görüntüleriyle doğrulandı)."""
+    b, m, out = avrupa(x), _marj(x), {}
+    for grp in (("1", "X", "2"), ("alt", "ust")):
+        vals = [b.get(k) for k in grp]
+        total = sum(1 / v for v in vals) if all(vals) else None
+        for k, v in zip(grp, vals):
+            if v:
+                fair = (1 / v) / (total or EU_MARJ)
+                out[k] = round(max(1.01, 1 / (fair * m)), 2)
+    return out
 
 
 def _match_id(x: dict) -> str:
@@ -48,11 +74,11 @@ def ana_tahmin(x: dict) -> dict | None:
         return x["tip"]
     b = bahis(x) or {}
     o = b.get(x["pick"])
-    if o is None or o >= MIN_ODD:
+    if o is None or o >= ESIK:
         return {"sel": x["pick"], "p": round(max(x["p"]), 4), "odd": o}
     ou = "ust" if x["over25"] >= 0.5 else "alt"
     o2 = b.get(ou)
-    if o2 and o2 >= MIN_ODD:
+    if o2 and o2 >= ESIK:
         return {"sel": ou, "p": round(x["over25"] if ou == "ust" else 1 - x["over25"], 4), "odd": o2}
     return None
 
@@ -69,7 +95,7 @@ def candidates(preds: list[dict]) -> list[dict]:
                  "ust": x["over25"], "alt": 1 - x["over25"]}
         for sel, p in probs.items():
             o = b.get(sel)
-            if not o or o < MIN_ODD:
+            if not o or o < ESIK:
                 continue
             # yalnız botun beklediği taraf: maç sonucunda en olası sonuç, Alt/Üst'te %50'yi geçen taraf
             # (oran yüksek diye botun kendisinin de az olası gördüğü seçim kupona girmez)
