@@ -765,7 +765,10 @@
   },
   "low_data": false,
   "espn_id": "401884700",
-  "result": null,
+  "result": [
+   2,
+   0
+  ],
   "tip": null,
   "analiz": {
    "notlar": [
@@ -844,9 +847,14 @@
      0
     ],
     "prob": 0.514,
-    "hit": null
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "I1",
@@ -892,7 +900,10 @@
   },
   "low_data": false,
   "espn_id": "401874996",
-  "result": null,
+  "result": [
+   1,
+   5
+  ],
   "tip": {
    "sel": "ust",
    "p": 0.5972,
@@ -975,9 +986,14 @@
      4
     ],
     "prob": 0.381,
-    "hit": null
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "fra.coupe_de_france",
@@ -1023,7 +1039,10 @@
   },
   "low_data": false,
   "espn_id": "401937569",
-  "result": null,
+  "result": [
+   3,
+   0
+  ],
   "tip": {
    "sel": "2",
    "p": 0.5092,
@@ -1104,9 +1123,14 @@
      0
     ],
     "prob": 0.28,
-    "hit": null
+    "hit": false
    }
-  ]
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "fra.coupe_de_france",
@@ -1150,7 +1174,10 @@
   },
   "low_data": false,
   "espn_id": "401937581",
-  "result": null,
+  "result": [
+   0,
+   8
+  ],
   "tip": null,
   "analiz": {
    "notlar": [],
@@ -1197,7 +1224,7 @@
      false
     ],
     "prob": 0.649,
-    "hit": null
+    "hit": true
    },
    {
     "cp": "70'",
@@ -1233,9 +1260,14 @@
      7
     ],
     "prob": 0.671,
-    "hit": null
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "fra.coupe_de_france",
@@ -1279,7 +1311,10 @@
   },
   "low_data": false,
   "espn_id": "401937579",
-  "result": null,
+  "result": [
+   1,
+   5
+  ],
   "tip": null,
   "analiz": {
    "notlar": [],
@@ -1364,6 +1399,11 @@
     "prob": 0.472,
     "hit": false
    }
-  ]
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  }
 ]
