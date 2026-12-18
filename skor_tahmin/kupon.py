@@ -42,6 +42,23 @@ def _match_id(x: dict) -> str:
     return x.get("espn_id") or f"{x['div']}|{x['home']}|{x['away']}"
 
 
+def ana_tahmin(x: dict) -> dict | None:
+    """Maçın mesajda verilen tahmini: {"sel", "p", "odd"}.
+    Önce maç sonucu (1/X/2); oranı 1.30'un altındaysa botun beklediği 2.5 Alt/Üst tarafı;
+    o da 1.30'un altındaysa tahmin verilmez (None)."""
+    if "tip" in x:
+        return x["tip"]
+    b = bahis(x) or {}
+    o = b.get(x["pick"])
+    if o is None or o >= MIN_ODD:
+        return {"sel": x["pick"], "p": round(max(x["p"]), 4), "odd": o}
+    ou = "ust" if x["over25"] >= 0.5 else "alt"
+    o2 = b.get(ou)
+    if o2 and o2 >= MIN_ODD:
+        return {"sel": ou, "p": round(x["over25"] if ou == "ust" else 1 - x["over25"], 4), "odd": o2}
+    return None
+
+
 def candidates(preds: list[dict]) -> list[dict]:
     out = []
     for x in preds:
@@ -55,6 +72,10 @@ def candidates(preds: list[dict]) -> list[dict]:
         for sel, p in probs.items():
             o = b.get(sel)
             if not o or p < MIN_P or o < MIN_ODD or p * o < MIN_VALUE:
+                continue
+            # yalnız botun beklediği taraf: maç sonucunda en olası sonuç, Alt/Üst'te %50'yi geçen taraf
+            # (oran yüksek diye botun kendisinin de az olası gördüğü seçim kupona girmez)
+            if sel in ("ust", "alt") and p < 0.5 or sel in ("1", "X", "2") and sel != x["pick"]:
                 continue
             if dez.get(sel):  # yorgun / motivasyonu düşük takımın galibiyeti kupona girmez
                 continue

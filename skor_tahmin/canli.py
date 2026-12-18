@@ -24,11 +24,11 @@ import traceback
 import numpy as np
 from scipy.stats import poisson
 
-from . import bot, espn, telegram
+from . import bot, espn, kupon, telegram
 from .model import Params
 
 CHECKPOINTS = [("İY", None), ("70'", 70.0)]   # (etiket, dakika; None = devre arası)
-LIVE_MIN, LIVE_MAX = 0.72, 0.93
+LIVE_MIN, LIVE_MAX = 0.60, 1 / 1.30  # adil oran en az 1.30 (daha düşük oranlı tahmin verilmez)
 RECHECK_MIN = 60          # maça kaç dakika kala yeniden kontrol
 WAKE_BEFORE_MIN = 75      # bu kadar dakika içinde maç yoksa döngü kapanır
 POLL_SEC = 170
@@ -146,10 +146,12 @@ def goal_prob(m: np.ndarray, hg: int, ag: int) -> float:
     return _p(m, lambda i, j: i + j > hg + ag)
 
 
-def next_tip(ng: tuple[float, float, float], hg: int, ag: int) -> tuple[str, tuple, float]:
+def next_tip(ng: tuple[float, float, float], hg: int, ag: int) -> tuple[str, tuple, float] | None:
     """70. dakika tahmini: önce maçın kalanında gol olur mu (olur/olmaz, hangisi daha olasıysa);
     olursa sıradaki golü daha olası atacak takım. Olasılık: o takımın sıradaki golü atması."""
     p1, p0, p2 = ng
+    if p0 > LIVE_MAX:
+        return None  # oran 1.30'un altında: tahmin verilmez
     if p0 >= 0.5:
         return ("Gol olmaz", ("next", "0", hg, ag), p0)
     if p1 >= p2:
@@ -339,9 +341,12 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                 new = bot.predict_event(comp, e, ctx)
                 if new:
                     old_pick, old_tier, old_pmax = x["pick"], x["tier"], max(x["p"])
+                    old_tip, new_tip = kupon.ana_tahmin(x), new.get("tip")
                     note = None
-                    if new["pick"] != old_pick:
-                        note = f"🔄 Tahmin değişti: {old_pick} → <b>{new['pick']}</b> (%{round(100*max(new['p']))})"
+                    if (old_tip or {}).get("sel") != (new_tip or {}).get("sel"):
+                        note = (f"🔄 Tahmin değişti: {bot.pick_text(x) if old_tip else 'yok'} → <b>"
+                                + (f"{bot.pick_text(new)}</b> (%{round(100 * new_tip['p'])})" if new_tip
+                                   else "tahmin yok</b> (oran 1.30 altına düştü)"))
                     elif bot.TIER_ORDER[new["tier"]] > bot.TIER_ORDER[min_tier] >= bot.TIER_ORDER[old_tier]:
                         note = f"⚠️ Geri çekildi: güven %{round(100*old_pmax)} → %{round(100*max(new['p']))}"
                         x["geri_cekildi"] = True
@@ -351,7 +356,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         x["ilk"] = {"pick": old_pick, "p": x["p"], "score": x["score"], "tier": old_tier}
                         msgs["recheck"].append(f"{x['time_tr']}  {_line(x)}\n      {note}, yeni skor tahmini "
                                                f"{new['score'][0]}-{new['score'][1]}")
-                    for k in ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "bahis", "source"):
+                    for k in ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "bahis", "source", "tip"):
                         x[k] = new[k]
 
             # 2-3) canlı
@@ -520,8 +525,9 @@ def cmd_report(today: dt.date) -> str:
             items += [x for x in json.loads(p.read_text()) if x.get("result") is not None]
     if not items:
         return "Son 7 günde puanlanmış tahmin yok."
-    hit = sum(bool(x["hit_1x2"]) for x in items)
-    return (f"🗓 <b>Son 7 gün</b>\n{len(items)} maç  ·  ✅ {hit} tuttu  ❌ {len(items) - hit} yattı\n\n"
+    g = bot.given(items)
+    hit = sum(bool(bot.tip_hit(x)) for x in g)
+    return (f"🗓 <b>Son 7 gün</b>\n{len(g)} tahmin  ·  ✅ {hit} tuttu  ❌ {len(g) - hit} yattı\n\n"
             + bot._summary(items))
 
 

@@ -66,12 +66,22 @@ Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir (her biri 
 | ⚖️ Standart | en az 4.00 | 〃 |
 | 🚀 Yüksek oranlı | en az 10.00 | 〃 |
 
-Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Oranı 1.30'un altında olan, modelin %30'un altında gördüğü ya da
-piyasayla çok ayrıştığı seçimler alınmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
+Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Kupona yalnız **botun beklediği taraf** girer:
+maç sonucunda en olası sonuç, Alt/Üst'te ihtimali %50'yi geçen taraf (oran yüksek diye botun kendisinin
+de az olası gördüğü seçim alınmaz). Oranı 1.30'un altında olan ya da piyasayla çok ayrıştığı seçimler de
+alınmaz; o gün beklenen seçimlerle bir kuponun eşiğine ulaşılamazsa o kupon çıkmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
 (İddaa genelde biraz düşüktür). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
 bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftalık karnede her
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
 Eşikler `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
+
+### 1.30 kuralı
+
+Oranı 1.30'un altında olan hiçbir tahmin verilmez:
+- **Sabah mesajı:** Maç sonucu tahmininin oranı 1.30'un altındaysa (ör. Inter 1.29) botun beklediği
+  2.5 Alt/Üst tarafı verilir (oranı 1.30 ve üstüyse); o da yoksa maç "tahmin verilmeyen maçlar"
+  satırında anılır. Karnede yalnız verilen tahminler sayılır.
+- **Canlı:** Adil oranı 1.30'un altında kalan (ihtimali %77'yi geçen) canlı tahmin gönderilmez.
 
 ### Maç öncesi analiz notları
 

@@ -24,7 +24,7 @@ from .adlar import display
 from .data import load_fixtures, load_league
 from .leagues import LEAGUES, current_season_end_year
 from .model import DixonColes, Params
-from .predict import TIERS, predict_market, predict_match
+from .predict import TIERS, predict_market, predict_match, tier_of
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "tahminler"
@@ -68,7 +68,15 @@ def _num(v):
     return None if v is None or (isinstance(v, float) and pd.isna(v)) else v
 
 
-def _record(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, time_tr: str,
+def _record(**kw) -> dict:
+    rec = _record_base(**kw)
+    rec["tip"] = kupon.ana_tahmin(rec)
+    if rec["tip"]:
+        rec["tier"] = tier_of(rec["tip"]["p"])[0]
+    return rec
+
+
+def _record_base(*, comp: str, slug: str | None, date_uk: dt.date, date_tr: dt.date, time_tr: str,
             home: str, away: str, home_disp: str, away_disp: str, r: dict,
             odds: dict | None, source: str, espn_id: str | None, cup: bool,
             odds_src: str | None = None) -> dict:
@@ -310,15 +318,39 @@ def tr_date(d: dt.date) -> str:
 
 
 def pick_text(x: dict) -> str:
-    """Tahmini cümleyle: 'Fenerbahçe kazanır' / 'Beraberlik'."""
+    """Verilen tahmini cümleyle: 'Fenerbahçe kazanır' / 'Beraberlik' / '2.5 Üst'."""
     h, a = _names(x)
-    return {"1": f"{h} kazanır", "X": "Beraberlik", "2": f"{a} kazanır"}[x["pick"]]
+    t = kupon.ana_tahmin(x)
+    sel = t["sel"] if t else x["pick"]
+    return {"1": f"{h} kazanır", "X": "Beraberlik", "2": f"{a} kazanır",
+            "ust": "2.5 Üst (en az 3 gol)", "alt": "2.5 Alt (en fazla 2 gol)"}[sel]
+
+
+def tip_tier(x: dict) -> str | None:
+    """Verilen tahminin güven seviyesi (tahmin verilmediyse None)."""
+    t = kupon.ana_tahmin(x)
+    return tier_of(t["p"])[0] if t else None
+
+
+def tip_hit(x: dict) -> bool | None:
+    """Verilen tahmin tuttu mu (tahmin verilmediyse ya da sonuç yoksa None)."""
+    t = kupon.ana_tahmin(x)
+    if not t or x.get("result") is None:
+        return None
+    return kupon.leg_hit(t["sel"], *x["result"])
+
+
+def given(items: list[dict]) -> list[dict]:
+    """Tahmin verilen maçlar (oranı 1.30'un altında kalıp tahmin verilmeyenler hariç)."""
+    return [x for x in items if kupon.ana_tahmin(x)]
 
 
 def _match_block(x: dict) -> str:
     h, a = _names(x)
     p1, px, p2 = (round(100 * v) for v in x["p"])
-    pmax = round(100 * max(x["p"]))
+    t = kupon.ana_tahmin(x)
+    pmax = round(100 * t["p"])
+    tier = tip_tier(x)
     ou = (f"2.5 Üst %{round(100 * x['over25'])}" if x["over25"] >= 0.5
           else f"2.5 Alt %{round(100 * (1 - x['over25']))}")
     kg = (f"KG Var %{round(100 * x['btts'])}" if x["btts"] >= 0.5
@@ -331,11 +363,13 @@ def _match_block(x: dict) -> str:
     note = ("  " + " ".join(notes)) if notes else ""
     b = kupon.bahis(x)
     odd = lambda k: f" ({b[k]:.2f})" if b.get(k) else ""
-    pick_odd = f" · oran <b>{b[x['pick']]:.2f}</b>" if b.get(x["pick"]) else ""
+    pick_odd = f" · oran <b>{t['odd']:.2f}</b>" if t.get("odd") else ""
+    swap = (f"\n<i>Maç sonucu oranı {b[x['pick']]:.2f} (1.30 altı), bunun yerine gol tahmini</i>"
+            if t["sel"] != x["pick"] and b.get(x["pick"]) else "")
     ou_odd = odd("ust" if x["over25"] >= 0.5 else "alt")
     notes = "".join(f"\n{_e(n)}" for n in (x.get("analiz") or {}).get("notlar", []))
     return (f"<b>{x['time_tr']}</b>  {_e(h)} – {_e(a)}\n"
-            f"{ICON[x['tier']]} <b>{_e(pick_text(x))}</b> · %{pmax}{pick_odd}{note}\n"
+            f"{ICON[tier]} <b>{_e(pick_text(x))}</b> · %{pmax}{pick_odd}{note}{swap}\n"
             f"Skor <b>{x['score'][0]}-{x['score'][1]}</b> · {ou}{ou_odd} · {kg}\n"
             f"<i>1 %{p1}{odd('1')} · X %{px}{odd('X')} · 2 %{p2}{odd('2')}</i>{notes}")
 
@@ -374,9 +408,14 @@ def run_coupons(p: Params, day: dt.date | None = None) -> str:
 def coupons_section(coupons: list[dict]) -> list[str]:
     if not coupons:
         return []
+    have = {c["tur"] for c in coupons}
+    missing = [f"{icon} {name}" for k, icon, name, _ in kupon.KINDS if k not in have]
+    miss = ([f"<i>{', '.join(missing)}: bugün botun beklediği seçimlerle bu orana ulaşılamadı, kupon yok.</i>"]
+            if missing else [])
     return (["━━━━━━━━━━━━━━\n🎟 <b>GÜNÜN KUPONLARI</b>\n\n" + coupon_block(coupons[0])]
-            + [coupon_block(c) for c in coupons[1:]]
-            + ["<i>Her seçimde oran ve modelin tutma ihtimali yazılıdır. Bot, yorgun (rakibinden az dinlenmiş) "
+            + [coupon_block(c) for c in coupons[1:]] + miss
+            + ["<i>Her seçimde oran ve modelin tutma ihtimali yazılıdır. Kupona yalnız botun beklediği sonuçlar "
+               "girer (oran yüksek diye az olası taraf seçilmez), her seçimin oranı en az 1.30'dur. Bot, yorgun (rakibinden az dinlenmiş) "
                "ya da sezon sonunda motivasyonu düşük takımın galibiyetini kupona koymaz. Oranlar Avrupa bahis "
                "sitelerinin ortalamasıdır; İddaa oranları genelde biraz daha düşüktür.</i>"])
 
@@ -386,16 +425,19 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
     head = f"⚽ <b>Günün Tahminleri</b>\n📅 {tr_date(day)}"
     if not preds:
         return head + "\n\nBugün takip edilen lig ve kupalarda maç yok."
-    shown = [x for x in preds if TIER_ORDER[x["tier"]] <= TIER_ORDER[min_tier]]
-    counts = {name: sum(x["tier"] == name for x in shown) for _, name, _ in TIERS}
+    low_odd = [x for x in preds if not kupon.ana_tahmin(x)]
+    shown = [x for x in given(preds) if TIER_ORDER[tip_tier(x)] <= TIER_ORDER[min_tier]]
+    counts = {name: sum(tip_tier(x) == name for x in shown) for _, name, _ in TIERS}
     summary = f"{len(shown)} maç  ·  " + "  ".join(f"{ICON[n]} {c} {TIER_LABEL[n]}" for n, c in counts.items() if c)
     parts = [head + "\n" + summary]
 
-    top = sorted([x for x in shown if x["tier"] != "düşük"], key=lambda x: -max(x["p"]))[:5]
+    top = sorted([x for x in shown if tip_tier(x) != "düşük"], key=lambda x: -kupon.ana_tahmin(x)["p"])[:5]
     if len(shown) >= 4 and top:
         lines = ["⭐ <b>Öne çıkanlar</b>"]
         for x in top:
-            lines.append(f"{ICON[x['tier']]} {x['time_tr']} <b>{_e(pick_text(x))}</b> %{round(100 * max(x['p']))}\n"
+            t = kupon.ana_tahmin(x)
+            odd = f" · {t['odd']:.2f}" if t.get("odd") else ""
+            lines.append(f"{ICON[tip_tier(x)]} {x['time_tr']} <b>{_e(pick_text(x))}</b> %{round(100 * t['p'])}{odd}\n"
                          f"      <i>{_e(' – '.join(_names(x)))}</i>")
         parts.append("\n".join(lines))
 
@@ -414,9 +456,12 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
         parts.append(f"━━━━━━━━━━━━━━\n{flag} <b>{_e(tr_upper(name))}</b>\n\n" + blocks[0])
         parts.extend(blocks[1:])
 
-    hidden = len(preds) - len(shown)
+    hidden = len(preds) - len(shown) - len(low_odd)
     if hidden:
         parts.append(f"<i>{hidden} maç güven eşiğinin altında kaldığı için gösterilmedi.</i>")
+    if low_odd:
+        names = ", ".join(" – ".join(_names(x)) for x in low_odd)
+        parts.append(f"<i>Oranı 1.30'un altında kaldığı için tahmin verilmeyen maçlar: {_e(names)}</i>")
     legend = ["━━━━━━━━━━━━━━",
               "🟢 yüksek (≥%70)  🟡 orta (%55-70)  ⚪ düşük",
               "Yüzde: tahminin gerçekleşme olasılığı"]
@@ -579,8 +624,10 @@ def _stat(label: str, h: int, n: int, bold: bool = False) -> str:
 def _summary(items: list[dict]) -> str:
     n = len(items)
     cnt = lambda k: sum(bool(x[k]) for x in items)
+    g = given(items)
     lines = ["📊 <b>Özet</b>",
-             _stat("Maç sonucu (1-X-2)", cnt("hit_1x2"), n, bold=True),
+             _stat("Verilen tahminler", sum(bool(tip_hit(x)) for x in g), len(g), bold=True),
+             _stat("Maç sonucu (1-X-2, tüm maçlar)", cnt("hit_1x2"), n),
              _stat("2.5 Alt/Üst", cnt("hit_ou"), n),
              _stat("KG Var/Yok", cnt("hit_btts"), n),
              _stat("Tam skor", cnt("hit_score"), n)]
@@ -589,12 +636,12 @@ def _summary(items: list[dict]) -> str:
         lines.append(_stat("Canlı tahminler", sum(bool(t["hit"]) for t in tips), len(tips)))
     by = []
     for _, name, icon in TIERS:
-        t = [x for x in items if x["tier"] == name]
+        t = [x for x in g if tip_tier(x) == name]
         if t:
-            h = sum(bool(x["hit_1x2"]) for x in t)
+            h = sum(bool(tip_hit(x)) for x in t)
             by.append(f"{icon} {name}: {h}/{len(t)} · %{round(100 * h / len(t))}")
     if by:
-        lines.append("<b>Güvene göre maç sonucu</b>\n" + "\n".join(by))
+        lines.append("<b>Güvene göre verilen tahminler</b>\n" + "\n".join(by))
     return "\n\n".join([lines[0] + "\n" + lines[1]] + lines[2:])
 
 
@@ -602,11 +649,16 @@ def result_block(x: dict, hg: int | None = None, ag: int | None = None) -> str:
     """Bir maçın sonucu + tahmini + canlı tahminleri (karne ve maç sonu bildirimi için)."""
     h, a = _names(x)
     hg, ag = (x["result"] if hg is None else (hg, ag))
-    mark = "✅" if x["hit_1x2"] else "❌"
+    t = kupon.ana_tahmin(x)
+    hit = tip_hit(x) if hg is None else (kupon.leg_hit(t["sel"], hg, ag) if t else None)
+    mark = "➖" if t is None else ("✅" if hit else "❌")
     extra = f"  <i>({x['final_note']} {x['final'][0]}-{x['final'][1]})</i>" if x.get("final") else ""
     star = "  🎯 tam skor!" if x["hit_score"] else ""
     lines = [f"{mark} {_e(h)} <b>{hg}-{ag}</b> {_e(a)}{extra}",
-             f"      Tahmin: {_e(pick_text(x))} %{round(100 * max(x['p']))} · skor {x['score'][0]}-{x['score'][1]}{star}"]
+             (f"      Tahmin: {_e(pick_text(x))} %{round(100 * t['p'])}"
+              + (f" · {t['odd']:.2f}" if t.get("odd") else "") if t else
+              "      Tahmin verilmedi (oran 1.30 altı)")
+             + f" · skor {x['score'][0]}-{x['score'][1]}{star}"]
     tips = [t for t in x.get("canli", []) if t.get("market")]
     if tips:
         lines.append("      Canlı: " + " · ".join(
@@ -702,8 +754,9 @@ def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = No
     if not items:
         return "\n\n".join(["🎟 <b>Kupon Sonuçları</b>"] + [coupon_result_block(d, c) for d, c in coupons])
     days = sorted({x["date_tr"] for x in items})
-    n = len(items)
-    hit = sum(bool(x["hit_1x2"]) for x in items)
+    g = given(items)
+    n = len(g)
+    hit = sum(bool(tip_hit(x)) for x in g)
     exact = sum(bool(x["hit_score"]) for x in items)
     head = (f"📋 <b>Karne</b>\n📅 {_day_range(days)} maçları\n"
             f"{n} maç  ·  ✅ {hit} tuttu  ❌ {n - hit} yattı" + (f"  🎯 {exact} tam skor" if exact else ""))
@@ -722,7 +775,7 @@ def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = No
         blocks = [result_block(x) for x in games]
         parts.append(f"━━━━━━━━━━━━━━\n{flag} <b>{_e(tr_upper(name))}</b>\n\n" + blocks[0])
         parts.extend(blocks[1:])
-    legend = ["━━━━━━━━━━━━━━", "✅/❌ maç sonucu tahmini tuttu mu · 🎯 skoru da bildi"]
+    legend = ["━━━━━━━━━━━━━━", "✅/❌ verilen tahmin tuttu mu · 🎯 skoru da bildi · ➖ oran 1.30 altı, tahmin yok"]
     if any(x.get("cup") for x in items):
         legend.append("🏆 Kupada 90 dakika skoru esas alınır")
     parts.append("\n".join(legend))
@@ -753,14 +806,15 @@ def weekly_due(today: dt.date | None = None) -> str | None:
         return None
     sent.append(start.isoformat())
     log_path.write_text(json.dumps(sent))
-    league = [x for x in graded if not x.get("cup")]
-    cups = [x for x in graded if x.get("cup")]
-    hit = sum(bool(x["hit_1x2"]) for x in graded)
+    g = given(graded)
+    league = [x for x in g if not x.get("cup")]
+    cups = [x for x in g if x.get("cup")]
+    hit = sum(bool(tip_hit(x)) for x in g)
     msg = (f"🗓 <b>Haftalık Karne</b>\n📅 {_day_range([start.isoformat(), end.isoformat()])}\n"
-           f"{len(graded)} maç  ·  ✅ {hit} tuttu  ❌ {len(graded) - hit} yattı\n\n" + _summary(graded))
+           f"{len(g)} tahmin  ·  ✅ {hit} tuttu  ❌ {len(g) - hit} yattı\n\n" + _summary(graded))
     if league and cups:
-        lh = sum(bool(x["hit_1x2"]) for x in league)
-        ch = sum(bool(x["hit_1x2"]) for x in cups)
+        lh = sum(bool(tip_hit(x)) for x in league)
+        ch = sum(bool(tip_hit(x)) for x in cups)
         msg += (f"\n\n<b>Lig ve kupa ayrı</b>\n"
                 f"⚽ Lig maçları: {lh}/{len(league)} · %{round(100 * lh / len(league))}\n"
                 f"🏆 Kupa / Avrupa: {ch}/{len(cups)} · %{round(100 * ch / len(cups))}")
