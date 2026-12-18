@@ -175,7 +175,9 @@ benzerlikle eşleştirmeye çalışır ve çıktıda uyarı verir.
    hedef olarak kullanır: `y = α·gol + (1-α)·isabetli_şut·lig_dönüşüm_oranı`. Bu şans
    faktörünü biraz törpüler.
 4. **Piyasa harmanı.** Maçın oranı varsa marjı temizlenmiş piyasa olasılığı modelle
-   harmanlanır. Skor matrisi yeni 1X2 olasılıklarına göre yeniden ölçeklenir.
+   harmanlanır: %60 piyasa, %40 model (`config.json` → `market_w`). Testte en iyisi %90 piyasaydı;
+   18.12.2026'da kullanıcı isteğiyle modelin payı artırıldı (2025/26 sezonunda 1X2 isabeti
+   %53.7 → %53.2, fark küçük). Skor matrisi yeni 1X2 olasılıklarına göre yeniden ölçeklenir.
 5. **Kupa ve Avrupa maçları.** İki takım aynı ligdense lig modeli + oranlar kullanılır.
    Farklı liglerden ya da alt ligden bir takım varsa model iki takımı karşılaştıramaz:
    bu durumda skor dağılımı yalnız oranlardan çıkarılır (1X2 ve 2.5 Alt/Üst oranlarını
