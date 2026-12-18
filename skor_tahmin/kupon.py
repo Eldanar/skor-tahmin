@@ -1,8 +1,9 @@
 """Günün kuponları: banko, standart ve yüksek oranlı.
 
-Her kupon 2-4 maçtan oluşur. Seçimler maç sonucu (1/X/2) ve 2.5 Alt/Üst olabilir.
-Her kupon türü için, toplam oran eşiği aşan kombinasyonlar arasından modelin en olası
-bulduğu seçilir (maçlar birbirinden bağımsız varsayılır). Kuponlar
+Banko 2, standart 3, yüksek oranlı 4 maçtan oluşur. Seçimler maç sonucu (1/X/2) ve
+2.5 Alt/Üst olabilir; yalnız botun beklediği taraf ve oranı en az 1.30 olanlar. Toplam oran
+eşiği yoktur: her tür için o sayıda maçla modelin en olası bulduğu kombinasyon seçilir
+(maçlar birbirinden bağımsız varsayılır). Kuponlar
 tahminler/kuponlar.json'a kaydedilir ve maçlar bitince karnede puanlanır.
 """
 from __future__ import annotations
@@ -11,15 +12,12 @@ import itertools
 import json
 from pathlib import Path
 
-KINDS = [  # (anahtar, simge, ad, en düşük toplam oran)
-    ("banko", "🔒", "Banko", 2.0),
-    ("standart", "⚖️", "Standart", 4.0),
-    ("yuksek", "🚀", "Yüksek oranlı", 10.0),
+KINDS = [  # (anahtar, simge, ad, maç sayısı)
+    ("banko", "🔒", "Banko", 2),
+    ("standart", "⚖️", "Standart", 3),
+    ("yuksek", "🚀", "Yüksek oranlı", 4),
 ]
-MIN_LEGS, MAX_LEGS = 2, 4
-MIN_P = 0.30        # modelin bu olasılığın altında gördüğü seçimler kupona girmez
-MIN_ODD = 1.30      # bundan düşük oranlı seçimler kupona alınmaz
-MIN_VALUE = 0.88    # olasılık × oran; model ile piyasanın çok ayrıştığı (zararlı) seçimler elenir
+MIN_ODD = 1.30      # bundan düşük oranlı seçimler kupona alınmaz (tek oran kuralı)
 TOP_LEGS = 30       # arama bu kadar en olası seçim arasında yapılır
 
 SEL_LABEL = {"1": None, "X": "Beraberlik", "2": None, "ust": "2.5 Üst", "alt": "2.5 Alt"}
@@ -71,7 +69,7 @@ def candidates(preds: list[dict]) -> list[dict]:
                  "ust": x["over25"], "alt": 1 - x["over25"]}
         for sel, p in probs.items():
             o = b.get(sel)
-            if not o or p < MIN_P or o < MIN_ODD or p * o < MIN_VALUE:
+            if not o or o < MIN_ODD:
                 continue
             # yalnız botun beklediği taraf: maç sonucunda en olası sonuç, Alt/Üst'te %50'yi geçen taraf
             # (oran yüksek diye botun kendisinin de az olası gördüğü seçim kupona girmez)
@@ -89,26 +87,24 @@ def candidates(preds: list[dict]) -> list[dict]:
 
 def build(preds: list[dict]) -> list[dict]:
     legs = sorted(candidates(preds), key=lambda c: -c["p"])[:TOP_LEGS]
-    combos = []
-    for n in range(MIN_LEGS, MAX_LEGS + 1):
+    coupons, chosen = [], {}
+    for kind, _, _, n in KINDS:
+        best = None
         for c in itertools.combinations(legs, n):
             if len({x["id"] for x in c}) < n:
+                continue  # aynı maçtan iki seçim olmaz
+            # kuponlar arası aynı maçta çelişen seçim olmasın
+            if any(chosen.get(x["id"], x["sel"]) != x["sel"] for x in c):
                 continue
             p = odd = 1.0
             for x in c:
                 p *= x["p"]
                 odd *= x["odd"]
-            combos.append((p, odd, c))
-    coupons, used, chosen = [], set(), {}
-    for kind, _, _, min_odd in KINDS:
-        # aynı maçta kuponlar arası çelişen seçim olmasın (biri Alt, öteki Üst gibi)
-        ok = [t for t in combos if t[1] >= min_odd
-              and frozenset((x["id"], x["sel"]) for x in t[2]) not in used
-              and all(chosen.get(x["id"], x["sel"]) == x["sel"] for x in t[2])]
-        if not ok:
+            if best is None or (p, odd) > best[:2]:
+                best = (p, odd, c)
+        if best is None:
             continue
-        p, odd, c = max(ok, key=lambda t: (t[0], -t[1]))
-        used.add(frozenset((x["id"], x["sel"]) for x in c))
+        p, odd, c = best
         chosen.update({x["id"]: x["sel"] for x in c})
         legs_sorted = sorted(c, key=lambda x: (x["time_tr"], x["home"]))
         coupons.append({"tur": kind, "oran": round(odd, 2), "p": round(p, 4), "legs": list(legs_sorted)})

@@ -410,12 +410,12 @@ def coupons_section(coupons: list[dict]) -> list[str]:
         return []
     have = {c["tur"] for c in coupons}
     missing = [f"{icon} {name}" for k, icon, name, _ in kupon.KINDS if k not in have]
-    miss = ([f"<i>{', '.join(missing)}: bugün botun beklediği seçimlerle bu orana ulaşılamadı, kupon yok.</i>"]
+    miss = ([f"<i>{', '.join(missing)}: bugün yeterli sayıda uygun maç yok, kupon çıkmadı.</i>"]
             if missing else [])
     return (["━━━━━━━━━━━━━━\n🎟 <b>GÜNÜN KUPONLARI</b>\n\n" + coupon_block(coupons[0])]
             + [coupon_block(c) for c in coupons[1:]] + miss
-            + ["<i>Her seçimde oran ve modelin tutma ihtimali yazılıdır. Kupona yalnız botun beklediği sonuçlar "
-               "girer (oran yüksek diye az olası taraf seçilmez), her seçimin oranı en az 1.30'dur. Bot, yorgun (rakibinden az dinlenmiş) "
+            + ["<i>Banko 2, standart 3, yüksek oranlı 4 maçtır; her seçimin oranı en az 1.30'dur. Kupona yalnız "
+               "botun beklediği sonuçlar girer (oran yüksek diye az olası taraf seçilmez). Bot, yorgun (rakibinden az dinlenmiş) "
                "ya da sezon sonunda motivasyonu düşük takımın galibiyetini kupona koymaz. Oranlar Avrupa bahis "
                "sitelerinin ortalamasıdır; İddaa oranları genelde biraz daha düşüktür.</i>"])
 

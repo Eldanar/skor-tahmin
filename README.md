@@ -58,22 +58,22 @@ Yani botun geçmiş performansı her zaman depoda durur.
 
 ### Günün kuponları
 
-Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir (her biri 2–4 maç):
+Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir:
 
-| Kupon | Toplam oran | Nasıl seçilir |
+| Kupon | Maç sayısı | Nasıl seçilir |
 |---|---|---|
-| 🔒 Banko | en az 2.00 | Bu eşiği geçen kombinasyonlar içinde modelin en olası bulduğu |
-| ⚖️ Standart | en az 4.00 | 〃 |
-| 🚀 Yüksek oranlı | en az 10.00 | 〃 |
+| 🔒 Banko | 2 | O sayıda maçla modelin en olası bulduğu kombinasyon |
+| ⚖️ Standart | 3 | 〃 |
+| 🚀 Yüksek oranlı | 4 | 〃 |
 
+Toplam oran eşiği yoktur; tek oran kuralı **her seçimin oranının en az 1.30** olmasıdır.
 Seçimler maç sonucu (1/X/2) ya da 2.5 Alt/Üst olabilir. Kupona yalnız **botun beklediği taraf** girer:
 maç sonucunda en olası sonuç, Alt/Üst'te ihtimali %50'yi geçen taraf (oran yüksek diye botun kendisinin
-de az olası gördüğü seçim alınmaz). Oranı 1.30'un altında olan ya da piyasayla çok ayrıştığı seçimler de
-alınmaz; o gün beklenen seçimlerle bir kuponun eşiğine ulaşılamazsa o kupon çıkmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
+de az olası gördüğü seçim alınmaz). Yeterli sayıda uygun maç yoksa o kupon çıkmaz. Oranlar Avrupa bahis sitelerinin ortalamasıdır
 (İddaa genelde biraz düşüktür). Kuponlar `tahminler/kuponlar.json`'a kaydedilir; maçlar
 bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftalık karnede her
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
-Eşikler `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
+Maç sayıları `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
 
 ### 1.30 kuralı
 
