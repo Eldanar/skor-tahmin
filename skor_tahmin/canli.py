@@ -527,7 +527,7 @@ def _reply(text: str, chat: str) -> None:
         print(f"[uyarı] komut cevabı gönderilemedi: {str(err)[:120]}")
 
 
-ACILIS = Path(__file__).resolve().parent.parent / "assets" / "acilis.mp4"
+ACILIS = Path(__file__).resolve().parent.parent / "assets" / "acilis_ikili.mp4"
 
 
 def handle_commands(files: dict, timeout: int, state: dict) -> int:

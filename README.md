@@ -76,8 +76,10 @@ Maç sayıları `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştiri
 
 ### Açılış animasyonu
 
-Bota /start yazılınca `assets/acilis.mp4` (dönen top çekilir, patlar, dolarlar fışkırır) komut
-listesiyle gönderilir. Animasyon `python tools/acilis_animasyon.py` ile yeniden üretilir (ffmpeg gerekir).
+Bota /start yazılınca `assets/acilis_ikili.mp4` komut listesiyle gönderilir. Animasyonda bir Galatasaraylı
+ve bir Beşiktaşlı çizgi film taraftar topa aynı anda vurur ("İKİLİ ŞUT!"), top patlar, dolarlar fışkırır.
+`python tools/acilis_ikili.py` ile yeniden üretilir (ffmpeg gerekir). Eski tek toplu animasyon
+`assets/acilis.mp4` hâlâ duruyor (`tools/acilis_animasyon.py`).
 Botun ilk açılışta görünen tanıtım ekranına koymak için: BotFather → /mybots → bot → Edit Bot →
 Edit Description Picture → bu dosyayı yükle.
 
