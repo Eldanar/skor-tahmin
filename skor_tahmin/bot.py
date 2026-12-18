@@ -353,7 +353,8 @@ def _short_notes(x: dict) -> list[str]:
     return [n for n in an.get("notlar", []) if n.startswith(("🔋", "🔄")) or (motiv and n.startswith("📊"))]
 
 
-SEP = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"  # aynı lig içinde maçlar arası ince çizgi
+SEP = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"  # aynı kupon/lig içinde maçlar arası ince çizgi
+LINE = "━━━━━━━━━━━━━━"      # kuponlar ve ligler arası kalın çizgi
 
 
 def _match_block(x: dict) -> str:
@@ -405,7 +406,7 @@ def run_coupons(p: Params, day: dt.date | None = None) -> str:
         return head + "\n\nBaşlamamış maçlardan uygun kupon çıkmadı."
     kupon.save(day.isoformat(), coupons)
     parts = coupons_section(coupons)
-    parts[0] = parts[0].replace("━━━━━━━━━━━━━━\n🎟 <b>KUPONLAR</b>\n\n", "")
+    parts[0] = parts[0].replace("🎟 <b>KUPONLAR</b>\n", "")
     return "\n\n".join([head] + parts + ["<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"])
 
 
@@ -415,8 +416,8 @@ def coupons_section(coupons: list[dict]) -> list[str]:
     have = {c["tur"] for c in coupons}
     missing = [f"{icon} {name}" for k, icon, name, _ in kupon.KINDS if k not in have]
     miss = [f"<i>{', '.join(missing)}: yeterli uygun maç yok.</i>"] if missing else []
-    return (["━━━━━━━━━━━━━━\n🎟 <b>KUPONLAR</b>\n\n" + coupon_block(coupons[0])]
-            + [coupon_block(c) for c in coupons[1:]] + miss)
+    return ([f"🎟 <b>KUPONLAR</b>\n{LINE}\n" + coupon_block(coupons[0])]
+            + [f"{LINE}\n" + coupon_block(c) for c in coupons[1:]] + miss)
 
 
 def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
@@ -439,10 +440,10 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
         if not games:
             continue
         flag, name = comp_title(key)
-        top = "━━━━━━━━━━━━━━\n📋 <b>TÜM TAHMİNLER</b>\n\n" if first else ""
+        top = "📋 <b>TÜM TAHMİNLER</b>\n" if first else ""
         first = False
         # lig başlığı ilk maçla aynı parçada kalsın (uzun mesaj bölünürken ayrılmasın)
-        parts.append(f"{top}{flag} <b>{_e(name)}</b>\n\n" + f"\n{SEP}\n".join(_match_block(x) for x in games))
+        parts.append(f"{top}{LINE}\n{flag} <b>{_e(name)}</b>\n" + f"\n{SEP}\n".join(_match_block(x) for x in games))
 
     hidden = len(preds) - len(shown) - len(low_odd)
     foot = []
@@ -454,7 +455,7 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
     legend = "🟢 %70+ · 🟡 %55–70 · ⚪ daha düşük ihtimal"
     if any(x.get("cup") for x in shown):
         legend += " · 🏆 kupada 90 dk"
-    foot += ["━━━━━━━━━━━━━━\n" + legend + "\n<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"]
+    foot += [f"{LINE}\n" + legend + "\n<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"]
     parts.append("\n\n".join(foot))
     return "\n\n".join(parts)
 
@@ -698,7 +699,7 @@ def live_section(items: list[dict]) -> list[str]:
     if not st:
         return []
     tips = sorted(tips, key=lambda xt: (xt[0]["date_tr"], xt[0]["time_tr"], xt[1].get("minute", 0)))
-    return [f"━━━━━━━━━━━━━━\n🔴 <b>CANLI</b> · {_pct(st['hit'], st['n'])}\n\n"
+    return [f"🔴 <b>CANLI</b> · {_pct(st['hit'], st['n'])}\n{LINE}\n"
             + f"\n{SEP}\n".join(live_tip_line(x, t) for x, t in tips)]
 
 
@@ -713,22 +714,22 @@ def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = No
         head += f"\n🎟 Kuponlar: {sum(c['sonuc'] == 'tuttu' for _, c in coupons)}/{len(coupons)} tuttu"
     parts = [head]
     if coupons:
-        parts.append("━━━━━━━━━━━━━━\n🎟 <b>KUPONLAR</b>\n\n" + coupon_result_block(*coupons[0]))
-        parts.extend(coupon_result_block(d, c) for d, c in coupons[1:])
+        parts.append(f"🎟 <b>KUPONLAR</b>\n{LINE}\n" + coupon_result_block(*coupons[0]))
+        parts.extend(f"{LINE}\n" + coupon_result_block(d, c) for d, c in coupons[1:])
     first = True
     for key in ORDER:
         games = sorted([x for x in items if x["div"] == key], key=lambda x: (x["date_tr"], x["time_tr"]))
         if not games:
             continue
         flag, name = comp_title(key)
-        top = "━━━━━━━━━━━━━━\n📋 <b>MAÇLAR</b>\n\n" if first else ""
+        top = "📋 <b>MAÇLAR</b>\n" if first else ""
         first = False
-        parts.append(f"{top}{flag} <b>{_e(name)}</b>\n" + "\n".join(result_block(x, live=False) for x in games))
+        parts.append(f"{top}{LINE}\n{flag} <b>{_e(name)}</b>\n" + "\n".join(result_block(x, live=False) for x in games))
     parts.extend(live_section(items))
     legend = "✅ tuttu · ❌ yattı · ➖ tahmin verilmedi"
     if any(x.get("cup") for x in items):
         legend += " · 🏆 kupada 90 dk skoru"
-    parts.append("━━━━━━━━━━━━━━\n" + legend)
+    parts.append(f"{LINE}\n" + legend)
     return "\n\n".join(parts)
 
 
