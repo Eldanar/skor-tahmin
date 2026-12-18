@@ -327,8 +327,8 @@
  "2026-12-18": [
   {
    "tur": "banko",
-   "oran": 2.34,
-   "p": 0.4431,
+   "oran": 2.4,
+   "p": 0.4425,
    "legs": [
     {
      "id": "401888363",
@@ -340,8 +340,8 @@
      "home_disp": "Amedspor",
      "away_disp": "Göztepe",
      "sel": "ust",
-     "p": 0.6048,
-     "odd": 1.76,
+     "p": 0.604,
+     "odd": 1.78,
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ]
@@ -357,7 +357,7 @@
      "away_disp": "Lazio",
      "sel": "ust",
      "p": 0.7326,
-     "odd": 1.33,
+     "odd": 1.35,
      "notlar": [
       "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
      ]
@@ -366,43 +366,8 @@
   },
   {
    "tur": "standart",
-   "oran": 4.09,
-   "p": 0.2489,
-   "legs": [
-    {
-     "id": "401937565",
-     "date_tr": "2026-12-18",
-     "time_tr": "20:00",
-     "div": "fra.coupe_de_france",
-     "home": "Nice",
-     "away": "Toulouse",
-     "home_disp": "Nice",
-     "away_disp": "Toulouse",
-     "sel": "alt",
-     "p": 0.4918,
-     "odd": 2.25,
-     "notlar": []
-    },
-    {
-     "id": "401937569",
-     "date_tr": "2026-12-18",
-     "time_tr": "22:45",
-     "div": "fra.coupe_de_france",
-     "home": "Bayonne",
-     "away": "Angers",
-     "home_disp": "Bayonne",
-     "away_disp": "Angers",
-     "sel": "ust",
-     "p": 0.5061,
-     "odd": 1.82,
-     "notlar": []
-    }
-   ]
-  },
-  {
-   "tur": "yuksek",
-   "oran": 10.85,
-   "p": 0.118,
+   "oran": 4.18,
+   "p": 0.237,
    "legs": [
     {
      "id": "401888363",
@@ -414,11 +379,80 @@
      "home_disp": "Amedspor",
      "away_disp": "Göztepe",
      "sel": "ust",
-     "p": 0.6048,
-     "odd": 1.76,
+     "p": 0.604,
+     "odd": 1.78,
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ]
+    },
+    {
+     "id": "401875016",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:30",
+     "div": "I1",
+     "home": "Frosinone",
+     "away": "Lazio",
+     "home_disp": "Frosinone",
+     "away_disp": "Lazio",
+     "sel": "ust",
+     "p": 0.7326,
+     "odd": 1.35,
+     "notlar": [
+      "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
+     ]
+    },
+    {
+     "id": "401875503",
+     "date_tr": "2026-12-18",
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
+     "sel": "1",
+     "p": 0.5356,
+     "odd": 1.74,
+     "notlar": [
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 10.08,
+   "p": 0.0833,
+   "legs": [
+    {
+     "id": "401888363",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Amedspor",
+     "away": "Goztep",
+     "home_disp": "Amedspor",
+     "away_disp": "Göztepe",
+     "sel": "ust",
+     "p": 0.604,
+     "odd": 1.78,
+     "notlar": [
+      "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
+     ]
+    },
+    {
+     "id": "401888219",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Kasimpasa",
+     "away": "Fenerbahce",
+     "home_disp": "Kasımpaşa",
+     "away_disp": "Fenerbahçe",
+     "sel": "ust",
+     "p": 0.6151,
+     "odd": 1.48,
+     "notlar": []
     },
     {
      "id": "401937565",
@@ -429,25 +463,25 @@
      "away": "Toulouse",
      "home_disp": "Nice",
      "away_disp": "Toulouse",
-     "sel": "alt",
-     "p": 0.4918,
-     "odd": 2.25,
+     "sel": "1",
+     "p": 0.4188,
+     "odd": 2.2,
      "notlar": []
     },
     {
-     "id": "401874996",
+     "id": "401875503",
      "date_tr": "2026-12-18",
-     "time_tr": "22:45",
-     "div": "I1",
-     "home": "Lecce",
-     "away": "Inter",
-     "home_disp": "Lecce",
-     "away_disp": "Inter",
-     "sel": "alt",
-     "p": 0.3966,
-     "odd": 2.74,
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
+     "sel": "1",
+     "p": 0.5356,
+     "odd": 1.74,
      "notlar": [
-      "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
      ]
     }
    ]
