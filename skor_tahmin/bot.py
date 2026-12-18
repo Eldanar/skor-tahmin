@@ -180,7 +180,13 @@ class Context:
         self.oa = OddsAPI()
 
     def market_odds(self, key: str, e: dict) -> tuple[dict | None, str | None]:
-        """Oranlar: önce The Odds API (çok büro ortalaması), yoksa ESPN (DraftKings)."""
+        """Oranlar: önce The Odds API (çok büro ortalaması), yoksa ESPN (DraftKings).
+        prefer_stored: canlı takipteki maç öncesi kontrol kredi harcamasın, kayıttaki oranları kullansın
+        (kredi sabah mesajına ve akşam kupon tazelemesine kalır)."""
+        if getattr(self, "prefer_stored", False):
+            o = self.stored_odds(e)
+            if o:
+                return o
         if self.oa.enabled:
             o = self.oa.odds_for(key, e, today_tr())
             if o:
@@ -194,16 +200,12 @@ class Context:
 
     def stored_odds(self, e: dict) -> tuple[dict, str] | None:
         """Kayıtlardaki (aynı gün The Odds API'den alınmış) oranlar."""
-        day = e["kickoff"].tz_convert(TR).date().isoformat()
-        if not hasattr(self, "_stored"):
-            self._stored = {}
-        if day not in self._stored:
-            path = STORE / f"{day}.json"
-            try:
-                self._stored[day] = {x.get("espn_id"): x for x in json.loads(path.read_text())} if path.exists() else {}
-            except Exception:
-                self._stored[day] = {}
-        x = self._stored[day].get(e["id"])
+        path = STORE / f"{e['kickoff'].tz_convert(TR).date().isoformat()}.json"
+        try:
+            recs = json.loads(path.read_text()) if path.exists() else []
+        except Exception:
+            recs = []
+        x = next((r for r in recs if r.get("espn_id") == e["id"]), None)
         if not x or not str(x.get("odds_src") or "").startswith("oddsapi") or not x.get("bahis"):
             return None
         b = x["bahis"]

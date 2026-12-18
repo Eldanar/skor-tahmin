@@ -74,6 +74,13 @@ bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftal
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
 Maç sayıları `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
 
+### Akşam kupon tazelemesi
+
+Her gün 18:45'ten sonra canlı takip işi başlamamış maçların oranlarını yeniden alır ve kuponları
+güncel oranlarla yeniden kurar. Kuponlar değiştiyse "🔄 GÜNCELLEME · Akşam kuponları" mesajı gelir;
+değişmediyse mesaj atılmaz. İçinde başlamış maç olan sabah kuponu olduğu gibi kalır. The Odds API
+kredisi sabah mesajına ve bu tazelemeye ayrılır: maça 1 saat kala yapılan kontrol kayıttaki oranları kullanır.
+
 ### Tahmini İddaa oranları
 
 İddaa oranları otomatik okunamadığı için mesajlardaki oranlar Avrupa bahis sitelerinin ortalama

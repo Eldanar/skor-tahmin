@@ -577,13 +577,71 @@ def handle_commands(files: dict, timeout: int, state: dict) -> int:
 
 
 # ------------------------------------------------------------------- döngü
+AKSAM = dt.time(18, 45)  # bu saatten sonra kuponlar güncel oranlarla bir kez tazelenir
+PRED_KEYS = ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "bahis", "source")
+
+
+def _coupon_sig(cs: list[dict]) -> list:
+    return sorted((c["tur"], tuple((l["id"], l["sel"], round(l["odd"], 2)) for l in c["legs"])) for c in cs)
+
+
+def evening_coupons(files: dict, p: Params, now: dt.datetime) -> str | None:
+    """Akşam kupon tazelemesi: başlamamış maçların güncel oranlarıyla kuponları yeniden kurar.
+    İçinde başlamış maç olan sabah kuponu korunur; kuponlar değişmediyse mesaj atılmaz."""
+    day = now.date()
+    log = bot.STORE / "gonderim.json"
+    sent = json.loads(log.read_text()) if log.exists() else {}
+    if now.time() < AKSAM or sent.get("aksam_kupon") == day.isoformat():
+        return None
+    sent["aksam_kupon"] = day.isoformat()  # hata olsa da bir kez denensin
+    log.write_text(json.dumps(sent))
+    preds = [x for x in bot.predict_day(p, day) if x["date_tr"] == day.isoformat()]
+    if not preds:
+        return None
+    # güncel çok büro oranlarını kayıtlara da işle (maç öncesi kontrol bunları kullanır)
+    fresh = {x["espn_id"]: x for x in preds if x.get("espn_id")}
+    for items in files.values():
+        for x in items:
+            n = fresh.get(x.get("espn_id"))
+            if n and x.get("result") is None and str(n.get("odds_src") or "").startswith("oddsapi"):
+                x.update({k: n[k] for k in PRED_KEYS if k in n})
+    saved = kupon.load(day.isoformat()) or []
+    new = {c["tur"]: c for c in kupon.build(preds)}
+    started = lambda c: any(kickoff(l) <= now for l in c["legs"])
+    final = []
+    for kind, *_ in kupon.KINDS:
+        old = next((c for c in saved if c["tur"] == kind), None)
+        if old and started(old):
+            final.append(old)
+        elif kind in new:
+            final.append(new[kind])
+        elif old:
+            final.append(old)
+    if not final or _coupon_sig(final) == _coupon_sig(saved):
+        print("Akşam kupon tazelemesi: değişiklik yok, mesaj atılmadı.")
+        return None
+    kupon.save(day.isoformat(), final)
+    parts = bot.coupons_section(final)
+    parts[0] = parts[0].replace("🎟 <b>KUPONLAR</b>\n", "")
+    head = (bot.update_head("kuponların") + f"🎟 <b>Akşam kuponları</b>\n📅 {bot.tr_date(day)} · güncel oranlarla\n"
+            "<i>Oranlar tahmini İddaa oranıdır</i>")
+    return "\n\n".join([head] + parts + ["<i>İstatistiksel tahmindir, bahis tavsiyesi değildir.</i>"])
+
+
 def run(p: Params, max_minutes: float = 330, once: bool = False) -> None:
     start = time.monotonic()
     ctx = bot.Context(p)
+    ctx.prefer_stored = True
     state = _state()
     while True:
         now = now_tr()
         files = load_records([now.date() - dt.timedelta(days=1), now.date()])
+        try:
+            msg = evening_coupons(files, p, now)
+            if msg:
+                telegram.send(msg)
+        except Exception:
+            traceback.print_exc()
         try:
             for text in process(files, ctx, now):
                 telegram.send(text)
