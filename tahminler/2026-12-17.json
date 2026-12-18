@@ -90,7 +90,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "por.taca.portugal",
@@ -154,7 +155,8 @@
   "hit_score": true,
   "hit_ou": false,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "eng.league_cup",
@@ -219,7 +221,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -284,7 +287,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "esp.copa_del_rey",
@@ -347,7 +351,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -412,7 +417,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -477,7 +483,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -546,7 +553,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -615,7 +623,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -680,7 +689,8 @@
   "hit_score": false,
   "hit_ou": false,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -745,7 +755,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -810,7 +821,8 @@
   "hit_score": false,
   "hit_ou": false,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "uefa.europa.conf",
@@ -875,7 +887,8 @@
   "hit_score": true,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "por.taca.portugal",
@@ -942,6 +955,7 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  }
 ]

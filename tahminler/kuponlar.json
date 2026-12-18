@@ -175,7 +175,12 @@
      "sel": "ust",
      "p": 0.6106,
      "odd": 1.54,
-     "notlar": []
+     "notlar": [],
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
     },
     {
      "id": "401915626",
@@ -191,9 +196,17 @@
      "odd": 1.33,
      "notlar": [
       "🔋 Atalanta 3 gün önce ligde evinde oynadı; Mjällby AIF 7 gündür dinleniyor"
+     ],
+     "hit": true,
+     "result": [
+      4,
+      0
      ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 2.05,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -212,7 +225,12 @@
      "sel": "ust",
      "p": 0.5212,
      "odd": 1.79,
-     "notlar": []
+     "notlar": [],
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401915622",
@@ -226,9 +244,17 @@
      "sel": "alt",
      "p": 0.4288,
      "odd": 2.25,
-     "notlar": []
+     "notlar": [],
+     "hit": false,
+     "result": [
+      2,
+      1
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 4.03,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -247,7 +273,12 @@
      "sel": "alt",
      "p": 0.4175,
      "odd": 2.25,
-     "notlar": []
+     "notlar": [],
+     "hit": false,
+     "result": [
+      0,
+      4
+     ]
     },
     {
      "id": "401938070",
@@ -261,7 +292,12 @@
      "sel": "alt",
      "p": 0.4734,
      "odd": 1.99,
-     "notlar": []
+     "notlar": [],
+     "hit": false,
+     "result": [
+      0,
+      6
+     ]
     },
     {
      "id": "401915622",
@@ -275,7 +311,144 @@
      "sel": "alt",
      "p": 0.4288,
      "odd": 2.25,
+     "notlar": [],
+     "hit": false,
+     "result": [
+      2,
+      1
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 10.07,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-18": [
+  {
+   "tur": "banko",
+   "oran": 2.34,
+   "p": 0.4431,
+   "legs": [
+    {
+     "id": "401888363",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Amedspor",
+     "away": "Goztep",
+     "home_disp": "Amedspor",
+     "away_disp": "Göztepe",
+     "sel": "ust",
+     "p": 0.6048,
+     "odd": 1.76,
+     "notlar": [
+      "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
+     ]
+    },
+    {
+     "id": "401875016",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:30",
+     "div": "I1",
+     "home": "Frosinone",
+     "away": "Lazio",
+     "home_disp": "Frosinone",
+     "away_disp": "Lazio",
+     "sel": "ust",
+     "p": 0.7326,
+     "odd": 1.33,
+     "notlar": [
+      "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 4.09,
+   "p": 0.2489,
+   "legs": [
+    {
+     "id": "401937565",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "fra.coupe_de_france",
+     "home": "Nice",
+     "away": "Toulouse",
+     "home_disp": "Nice",
+     "away_disp": "Toulouse",
+     "sel": "alt",
+     "p": 0.4918,
+     "odd": 2.25,
      "notlar": []
+    },
+    {
+     "id": "401937569",
+     "date_tr": "2026-12-18",
+     "time_tr": "22:45",
+     "div": "fra.coupe_de_france",
+     "home": "Bayonne",
+     "away": "Angers",
+     "home_disp": "Bayonne",
+     "away_disp": "Angers",
+     "sel": "ust",
+     "p": 0.5061,
+     "odd": 1.82,
+     "notlar": []
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 10.85,
+   "p": 0.118,
+   "legs": [
+    {
+     "id": "401888363",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Amedspor",
+     "away": "Goztep",
+     "home_disp": "Amedspor",
+     "away_disp": "Göztepe",
+     "sel": "ust",
+     "p": 0.6048,
+     "odd": 1.76,
+     "notlar": [
+      "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
+     ]
+    },
+    {
+     "id": "401937565",
+     "date_tr": "2026-12-18",
+     "time_tr": "20:00",
+     "div": "fra.coupe_de_france",
+     "home": "Nice",
+     "away": "Toulouse",
+     "home_disp": "Nice",
+     "away_disp": "Toulouse",
+     "sel": "alt",
+     "p": 0.4918,
+     "odd": 2.25,
+     "notlar": []
+    },
+    {
+     "id": "401874996",
+     "date_tr": "2026-12-18",
+     "time_tr": "22:45",
+     "div": "I1",
+     "home": "Lecce",
+     "away": "Inter",
+     "home_disp": "Lecce",
+     "away_disp": "Inter",
+     "sel": "alt",
+     "p": 0.3966,
+     "odd": 2.74,
+     "notlar": [
+      "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
+     ]
     }
    ]
   }
