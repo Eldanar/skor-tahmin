@@ -578,6 +578,7 @@ def handle_commands(files: dict, timeout: int, state: dict) -> int:
 
 # ------------------------------------------------------------------- döngü
 AKSAM = dt.time(18, 45)  # bu saatten sonra kuponlar güncel oranlarla bir kez tazelenir
+AKSAM_BONUS = 16         # tazeleme için günlük kredi sınırının üstüne izin (~8 turnuva)
 PRED_KEYS = ("score", "pick", "tier", "p", "over25", "btts", "xg", "odds", "odds_src", "bahis", "source")
 
 
@@ -595,7 +596,9 @@ def evening_coupons(files: dict, p: Params, now: dt.datetime) -> str | None:
         return None
     sent["aksam_kupon"] = day.isoformat()  # hata olsa da bir kez denensin
     log.write_text(json.dumps(sent))
-    preds = [x for x in bot.predict_day(p, day) if x["date_tr"] == day.isoformat()]
+    ctx = bot.Context(p)
+    ctx.oa.bonus = AKSAM_BONUS  # sabah sınırı doldurduysa da güncel oran alınabilsin
+    preds = [x for x in bot.predict_day(p, day, ctx) if x["date_tr"] == day.isoformat()]
     if not preds:
         return None
     # güncel çok büro oranlarını kayıtlara da işle (maç öncesi kontrol bunları kullanır)

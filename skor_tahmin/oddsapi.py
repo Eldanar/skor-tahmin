@@ -82,10 +82,12 @@ def daily_cap(remaining: int | None, today: dt.date) -> int:
     return max(0, (remaining - RESERVE) // days_left)
 
 
-def can_spend(today: dt.date, credits: int = CREDITS_PER_CALL) -> bool:
+def can_spend(today: dt.date, credits: int = CREDITS_PER_CALL, bonus: int = 0) -> bool:
     q = _quota()
     used_today = q.get("used_today", 0) if q.get("day") == today.isoformat() else 0
-    return used_today + credits <= daily_cap(q.get("remaining"), today)
+    if q.get("remaining") is not None and q["remaining"] - credits < RESERVE:
+        return False
+    return used_today + credits <= daily_cap(q.get("remaining"), today) + bonus
 
 
 def _record_usage(resp: requests.Response, today: dt.date) -> None:
@@ -113,6 +115,7 @@ class OddsAPI:
         self.http = session or requests.Session()
         self._sports: dict[str, dict] | None = None
         self._cache: dict[str, tuple[float, list[dict]]] = {}
+        self.bonus = 0  # günlük sınırın üstüne izin verilen ek kredi (akşam kupon tazelemesi)
 
     @property
     def enabled(self) -> bool:
@@ -152,7 +155,7 @@ class OddsAPI:
         if not sk:
             self._cache[comp] = (time.monotonic(), [])
             return []
-        if not can_spend(today):
+        if not can_spend(today, bonus=self.bonus):
             print(f"[bilgi] The Odds API günlük kredi sınırı doldu; {comp} için ESPN oranı kullanılacak.")
             return []
         now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
