@@ -3,7 +3,7 @@
   "div": "T1",
   "slug": "tur.1",
   "cup": false,
-  "source": "model+oran",
+  "source": "model",
   "date": "2026-12-18",
   "date_tr": "2026-12-18",
   "time_tr": "20:00",
@@ -18,12 +18,12 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4309,
-   0.2659,
-   0.3032
+   0.4987,
+   0.2306,
+   0.2707
   ],
-  "over25": 0.6048,
-  "btts": 0.6332,
+  "over25": 0.6182,
+  "btts": 0.623,
   "xg": [
    1.86,
    1.33
@@ -44,6 +44,11 @@
   "low_data": false,
   "espn_id": "401888363",
   "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4987,
+   "odd": null
+  },
   "analiz": {
    "notlar": [
     "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
@@ -77,32 +82,31 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.1677,
-   0.2063,
-   0.6261
+   0.1572,
+   0.1968,
+   0.646
   ],
-  "over25": 0.6122,
-  "btts": 0.5963,
+  "over25": 0.6159,
+  "btts": 0.5935,
   "xg": [
    1.28,
    1.83
   ],
   "odds": [
-   6.38,
-   4.92,
-   1.56
+   6.5,
+   4.9,
+   1.43
   ],
-  "odds_src": "oddsapi:22",
+  "odds_src": "espn",
   "bahis": {
-   "1": 5.96,
-   "X": 4.58,
-   "2": 1.45,
-   "ust": 1.49,
-   "alt": 2.37
+   "1": 6.5,
+   "X": 4.9,
+   "2": 1.43
   },
   "low_data": false,
   "espn_id": "401888219",
   "result": null,
+  "tip": null,
   "analiz": {
    "notlar": [],
    "dez": {
@@ -134,32 +138,37 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4391,
-   0.2553,
-   0.3056
+   0.4009,
+   0.2669,
+   0.3322
   ],
-  "over25": 0.5082,
-  "btts": 0.548,
+  "over25": 0.5042,
+  "btts": 0.5511,
   "xg": [
    1.4,
    1.31
   ],
   "odds": [
-   2.25,
-   3.92,
-   3.33
+   2.3,
+   3.45,
+   2.8
   ],
-  "odds_src": "oddsapi:15",
+  "odds_src": "espn",
   "bahis": {
-   "1": 2.08,
-   "X": 3.62,
-   "2": 3.08,
-   "ust": 1.57,
-   "alt": 2.25
+   "1": 2.3,
+   "X": 3.45,
+   "2": 2.8,
+   "ust": 1.61,
+   "alt": 2.2
   },
   "low_data": false,
   "espn_id": "401937565",
   "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4009,
+   "odd": 2.13
+  },
   "analiz": {
    "notlar": [],
    "dez": {
@@ -191,32 +200,35 @@
   "pick": "2",
   "tier": "düşük",
   "p": [
-   0.3203,
-   0.2363,
-   0.4435
+   0.3204,
+   0.2395,
+   0.4401
   ],
-  "over25": 0.7326,
-  "btts": 0.7357,
+  "over25": 0.7319,
+  "btts": 0.7364,
   "xg": [
    2.12,
    1.76
   ],
   "odds": [
-   3.29,
-   4.16,
-   2.19
+   3.05,
+   3.8,
+   2.05
   ],
-  "odds_src": "oddsapi:25",
+  "odds_src": "espn",
   "bahis": {
-   "1": 3.11,
-   "X": 3.92,
-   "2": 2.07,
-   "ust": 1.33,
-   "alt": 3.33
+   "1": 3.05,
+   "X": 3.8,
+   "2": 2.05
   },
   "low_data": false,
   "espn_id": "401875016",
   "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4401,
+   "odd": 1.89
+  },
   "analiz": {
    "notlar": [
     "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
@@ -248,34 +260,39 @@
    1
   ],
   "pick": "1",
-  "tier": "düşük",
+  "tier": "orta",
   "p": [
-   0.5349,
-   0.2419,
-   0.2232
+   0.577,
+   0.2307,
+   0.1923
   ],
-  "over25": 0.5731,
-  "btts": 0.5783,
+  "over25": 0.5788,
+  "btts": 0.5738,
   "xg": [
    1.87,
    1.13
   ],
   "odds": [
-   1.87,
-   4.12,
-   4.48
+   1.62,
+   4.1,
+   5.0
   ],
-  "odds_src": "oddsapi:22",
+  "odds_src": "espn",
   "bahis": {
-   "1": 1.74,
-   "X": 3.84,
-   "2": 4.18,
-   "ust": 1.6,
-   "alt": 2.24
+   "1": 1.62,
+   "X": 4.1,
+   "2": 5.0,
+   "ust": 1.65,
+   "alt": 2.15
   },
   "low_data": false,
   "espn_id": "401875503",
   "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.577,
+   "odd": 1.47
+  },
   "analiz": {
    "notlar": [
     "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
@@ -309,32 +326,31 @@
   "pick": "1",
   "tier": "yüksek",
   "p": [
-   0.7143,
-   0.1602,
-   0.1255
+   0.7103,
+   0.1599,
+   0.1298
   ],
-  "over25": 0.7488,
-  "btts": 0.6268,
+  "over25": 0.7486,
+  "btts": 0.6272,
   "xg": [
    2.89,
    1.06
   ],
   "odds": [
-   1.41,
-   6.19,
-   7.84
+   1.31,
+   5.75,
+   7.0
   ],
-  "odds_src": "oddsapi:23",
+  "odds_src": "espn",
   "bahis": {
-   "1": 1.33,
-   "X": 5.86,
-   "2": 7.45,
-   "ust": 1.27,
-   "alt": 3.83
+   "1": 1.31,
+   "X": 5.75,
+   "2": 7.0
   },
   "low_data": false,
   "espn_id": "401884700",
   "result": null,
+  "tip": null,
   "analiz": {
    "notlar": [
     "📊 Bayern Münih zirve yarışında (4., lidere 4 puan) · Werder Bremen Avrupa kupaları sırasında (7.)"
@@ -368,32 +384,31 @@
   "pick": "2",
   "tier": "yüksek",
   "p": [
-   0.1127,
-   0.1643,
-   0.723
+   0.117,
+   0.1713,
+   0.7116
   ],
-  "over25": 0.6034,
-  "btts": 0.5341,
+  "over25": 0.6006,
+  "btts": 0.5364,
   "xg": [
    1.02,
    2.01
   ],
   "odds": [
-   9.62,
-   6.24,
-   1.36
+   8.5,
+   5.5,
+   1.28
   ],
-  "odds_src": "oddsapi:24",
+  "odds_src": "espn",
   "bahis": {
-   "1": 9.15,
-   "X": 5.92,
-   "2": 1.29,
-   "ust": 1.46,
-   "alt": 2.74
+   "1": 8.5,
+   "X": 5.5,
+   "2": 1.28
   },
   "low_data": false,
   "espn_id": "401874996",
   "result": null,
+  "tip": null,
   "analiz": {
    "notlar": [
     "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
@@ -427,32 +442,37 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.1805,
-   0.241,
-   0.5785
+   0.2006,
+   0.246,
+   0.5534
   ],
-  "over25": 0.5061,
-  "btts": 0.5025,
+  "over25": 0.4987,
+  "btts": 0.5066,
   "xg": [
-   0.91,
-   1.8
-  ],
-  "odds": [
-   5.54,
-   4.15,
+   0.95,
    1.73
   ],
-  "odds_src": "oddsapi:14",
+  "odds": [
+   4.6,
+   3.75,
+   1.67
+  ],
+  "odds_src": "espn",
   "bahis": {
-   "1": 5.1,
-   "X": 3.81,
-   "2": 1.59,
-   "ust": 1.82,
-   "alt": 1.89
+   "1": 4.6,
+   "X": 3.75,
+   "2": 1.67,
+   "ust": 1.87,
+   "alt": 1.87
   },
   "low_data": false,
   "espn_id": "401937569",
   "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.5534,
+   "odd": 1.49
+  },
   "analiz": {
    "notlar": [],
    "dez": {

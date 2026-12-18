@@ -327,8 +327,8 @@
  "2026-12-18": [
   {
    "tur": "banko",
-   "oran": 2.22,
-   "p": 0.325,
+   "oran": 1.51,
+   "p": 0.5788,
    "legs": [
     {
      "id": "401875503",
@@ -340,32 +340,19 @@
      "home_disp": "Telstar",
      "away_disp": "Willem II",
      "sel": "ust",
-     "p": 0.5759,
-     "odd": 1.52,
+     "p": 0.5788,
+     "odd": 1.51,
      "notlar": [
       "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
-     ]
-    },
-    {
-     "id": "401937569",
-     "date_tr": "2026-12-18",
-     "time_tr": "22:45",
-     "div": "fra.coupe_de_france",
-     "home": "Bayonne",
-     "away": "Angers",
-     "home_disp": "Bayonne",
-     "away_disp": "Angers",
-     "sel": "2",
-     "p": 0.5644,
-     "odd": 1.46,
-     "notlar": []
+     ],
+     "tek": true
     }
    ]
   },
   {
    "tur": "standart",
    "oran": 3.33,
-   "p": 0.1639,
+   "p": 0.1615,
    "legs": [
     {
      "id": "401937565",
@@ -378,8 +365,9 @@
      "away_disp": "Toulouse",
      "sel": "ust",
      "p": 0.5042,
-     "odd": 1.5,
-     "notlar": []
+     "odd": 1.48,
+     "notlar": [],
+     "tek": true
     },
     {
      "id": "401875503",
@@ -391,11 +379,12 @@
      "home_disp": "Telstar",
      "away_disp": "Willem II",
      "sel": "ust",
-     "p": 0.5759,
-     "odd": 1.52,
+     "p": 0.5788,
+     "odd": 1.51,
      "notlar": [
       "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
-     ]
+     ],
+     "tek": true
     },
     {
      "id": "401937569",
@@ -407,16 +396,17 @@
      "home_disp": "Bayonne",
      "away_disp": "Angers",
      "sel": "2",
-     "p": 0.5644,
-     "odd": 1.46,
-     "notlar": []
+     "p": 0.5534,
+     "odd": 1.49,
+     "notlar": [],
+     "tek": false
     }
    ]
   },
   {
    "tur": "yuksek",
    "oran": 6.29,
-   "p": 0.0722,
+   "p": 0.0711,
    "legs": [
     {
      "id": "401937565",
@@ -429,8 +419,9 @@
      "away_disp": "Toulouse",
      "sel": "ust",
      "p": 0.5042,
-     "odd": 1.5,
-     "notlar": []
+     "odd": 1.48,
+     "notlar": [],
+     "tek": true
     },
     {
      "id": "401875016",
@@ -442,11 +433,12 @@
      "home_disp": "Frosinone",
      "away_disp": "Lazio",
      "sel": "2",
-     "p": 0.4406,
+     "p": 0.4401,
      "odd": 1.89,
      "notlar": [
       "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
-     ]
+     ],
+     "tek": true
     },
     {
      "id": "401875503",
@@ -458,11 +450,12 @@
      "home_disp": "Telstar",
      "away_disp": "Willem II",
      "sel": "ust",
-     "p": 0.5759,
-     "odd": 1.52,
+     "p": 0.5788,
+     "odd": 1.51,
      "notlar": [
       "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
-     ]
+     ],
+     "tek": true
     },
     {
      "id": "401937569",
@@ -474,9 +467,10 @@
      "home_disp": "Bayonne",
      "away_disp": "Angers",
      "sel": "2",
-     "p": 0.5644,
-     "odd": 1.46,
-     "notlar": []
+     "p": 0.5534,
+     "odd": 1.49,
+     "notlar": [],
+     "tek": false
     }
    ]
   }
