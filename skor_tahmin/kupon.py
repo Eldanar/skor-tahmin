@@ -1,6 +1,6 @@
 """Günün kuponları: banko, standart ve yüksek oranlı.
 
-Banko 2, standart 3, yüksek oranlı 4 maçtan oluşur. Seçimler maç sonucu (1/X/2) ve
+Banko tek maç (yalnız İddaa'da tek oynanabilen maçlardan), standart 3, yüksek oranlı 4 maçtan oluşur. Seçimler maç sonucu (1/X/2) ve
 2.5 Alt/Üst olabilir; yalnız botun beklediği taraf ve oranı en az 1.30 olanlar. Toplam oran
 eşiği yoktur: her tür için o sayıda maçla modelin en olası bulduğu kombinasyon seçilir
 (maçlar birbirinden bağımsız varsayılır). Kuponlar
@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 KINDS = [  # (anahtar, simge, ad, maç sayısı)
-    ("banko", "🔒", "Banko", 2),
+    ("banko", "🔒", "Banko", 1),
     ("standart", "⚖️", "Standart", 3),
     ("yuksek", "🚀", "Yüksek oranlı", 4),
 ]
@@ -107,7 +107,7 @@ def candidates(preds: list[dict]) -> list[dict]:
                         "div": x["div"], "home": x["home"], "away": x["away"],
                         "home_disp": x.get("home_disp"), "away_disp": x.get("away_disp"),
                         "sel": sel, "p": round(p, 4), "odd": round(float(o), 2),
-                        "notlar": an.get("notlar", [])})
+                        "notlar": an.get("notlar", []), "tek": _marj(x) == IDDAA_MARJ})
     return out
 
 
@@ -116,7 +116,9 @@ def build(preds: list[dict]) -> list[dict]:
     coupons, chosen = [], {}
     for kind, _, _, n in KINDS:
         best = None
-        for c in itertools.combinations(legs, n):
+        # tek maçlık kupon yalnız İddaa'da tek oynanabilen (MBS 1) maçlardan
+        pool = [x for x in legs if x.get("tek", True)] if n == 1 else legs
+        for c in itertools.combinations(pool, n):
             if len({x["id"] for x in c}) < n:
                 continue  # aynı maçtan iki seçim olmaz
             # kuponlar arası aynı maçta çelişen seçim olmasın

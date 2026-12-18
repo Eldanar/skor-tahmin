@@ -62,8 +62,8 @@ Sabah mesajında her maçın oranı yazılır ve üç kupon önerilir:
 
 | Kupon | Maç sayısı | Nasıl seçilir |
 |---|---|---|
-| 🔒 Banko | 2 | O sayıda maçla modelin en olası bulduğu kombinasyon |
-| ⚖️ Standart | 3 | 〃 |
+| 🔒 Banko | 1 | Günün en olası seçimi; yalnız İddaa'da tek oynanabilen (MBS 1) maçlardan |
+| ⚖️ Standart | 3 | O sayıda maçla modelin en olası bulduğu kombinasyon |
 | 🚀 Yüksek oranlı | 4 | 〃 |
 
 Toplam oran eşiği yoktur; tek oran kuralı **her seçimin oranının en az 1.30** olmasıdır.
