@@ -185,8 +185,34 @@ class Context:
             o = self.oa.odds_for(key, e, today_tr())
             if o:
                 return o, f"oddsapi:{o.get('books', 0)}"
+            # günlük kredi dolduysa: bu maç için bugün daha önce alınmış çok büro ortalaması
+            o = self.stored_odds(e)
+            if o:
+                return o
         o = _espn_odds(e)
         return (o, "espn") if o else (None, None)
+
+    def stored_odds(self, e: dict) -> tuple[dict, str] | None:
+        """Kayıtlardaki (aynı gün The Odds API'den alınmış) oranlar."""
+        day = e["kickoff"].tz_convert(TR).date().isoformat()
+        if not hasattr(self, "_stored"):
+            self._stored = {}
+        if day not in self._stored:
+            path = STORE / f"{day}.json"
+            try:
+                self._stored[day] = {x.get("espn_id"): x for x in json.loads(path.read_text())} if path.exists() else {}
+            except Exception:
+                self._stored[day] = {}
+        x = self._stored[day].get(e["id"])
+        if not x or not str(x.get("odds_src") or "").startswith("oddsapi") or not x.get("bahis"):
+            return None
+        b = x["bahis"]
+        keys = {"1": "H", "X": "D", "2": "A", "ust": "O", "alt": "U"}
+        o = {keys[k]: v for k, v in b.items() if k in keys}
+        if not all(o.get(k) for k in "HDA"):
+            return None
+        o["raw"] = dict(o)
+        return o, x["odds_src"]
 
     def fdx(self) -> pd.DataFrame:
         if self._fdx is None:
