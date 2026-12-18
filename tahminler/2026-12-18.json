@@ -18,36 +18,39 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4531,
-   0.2544,
-   0.2925
+   0.4353,
+   0.2571,
+   0.3076
   ],
-  "over25": 0.6092,
-  "btts": 0.6299,
+  "over25": 0.6077,
+  "btts": 0.6311,
   "xg": [
    1.86,
    1.33
   ],
   "odds": [
-   2.2,
-   3.44,
-   3.03
+   2.35,
+   3.36,
+   2.78
   ],
-  "odds_src": "oddsapi:22",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 2.2,
-   "X": 3.44,
-   "2": 3.03,
-   "ust": 1.76,
-   "alt": 1.99
+   "1": 2.35,
+   "X": 3.36,
+   "2": 2.78,
+   "ust": 1.77,
+   "alt": 1.95
   },
   "low_data": false,
   "espn_id": "401888363",
-  "result": null,
+  "result": [
+   3,
+   0
+  ],
   "tip": {
    "sel": "1",
-   "p": 0.4531,
-   "odd": 2.02
+   "p": 0.4353,
+   "odd": 2.17
   },
   "analiz": {
    "notlar": [
@@ -61,7 +64,79 @@
     7,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     3,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 9,
+      "sot": 6,
+      "poss": 68.4,
+      "corners": 3
+     },
+     "away": {
+      "shots": 7,
+      "sot": 3,
+      "poss": 31.6,
+      "corners": 2
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     2.4,
+     1.49
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     3,
+     0
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 10,
+      "sot": 7,
+      "poss": 61.8,
+      "corners": 3
+     },
+     "away": {
+      "shots": 10,
+      "sot": 3,
+      "poss": 38.2,
+      "corners": 4
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     2.24,
+     1.29
+    ],
+    "kind": [
+     "next",
+     "1",
+     3,
+     0
+    ],
+    "prob": 0.386,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "T1",
@@ -82,36 +157,39 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.1997,
-   0.2153,
-   0.585
+   0.1924,
+   0.2093,
+   0.5984
   ],
-  "over25": 0.6079,
-  "btts": 0.5998,
+  "over25": 0.6103,
+  "btts": 0.598,
   "xg": [
    1.28,
    1.83
   ],
   "odds": [
-   5.96,
-   4.58,
-   1.45
+   6.41,
+   4.78,
+   1.39
   ],
-  "odds_src": "oddsapi:22",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 5.96,
-   "X": 4.58,
-   "2": 1.45,
-   "ust": 1.49,
-   "alt": 2.37
+   "1": 6.41,
+   "X": 4.78,
+   "2": 1.39,
+   "ust": 1.48,
+   "alt": 2.51
   },
   "low_data": false,
   "espn_id": "401888219",
-  "result": null,
+  "result": [
+   0,
+   0
+  ],
   "tip": {
-   "sel": "2",
-   "p": 0.585,
-   "odd": 1.33
+   "sel": "ust",
+   "p": 0.6103,
+   "odd": 1.36
   },
   "analiz": {
    "notlar": [],
@@ -123,7 +201,98 @@
     6,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "ilk": {
+   "pick": "2",
+   "p": [
+    0.1997,
+    0.2153,
+    0.585
+   ],
+   "score": [
+    1,
+    2
+   ],
+   "tier": "orta"
+  },
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 2,
+      "sot": 1,
+      "poss": 32.1,
+      "corners": 1
+     },
+     "away": {
+      "shots": 6,
+      "sot": 0,
+      "poss": 67.9,
+      "corners": 5
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     1.11,
+     1.33
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.767,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 5,
+      "sot": 2,
+      "poss": 34.5,
+      "corners": 3
+     },
+     "away": {
+      "shots": 11,
+      "sot": 0,
+      "poss": 65.5,
+      "corners": 7
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     1.11,
+     1.16
+    ],
+    "kind": [
+     "next",
+     "0",
+     0,
+     0
+    ],
+    "prob": 0.546,
+    "hit": true
+   }
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "fra.coupe_de_france",
@@ -144,9 +313,9 @@
   "pick": "1",
   "tier": "düşük",
   "p": [
-   0.4233,
-   0.2562,
-   0.3205
+   0.408,
+   0.256,
+   0.336
   ],
   "over25": 0.5078,
   "btts": 0.5483,
@@ -155,25 +324,28 @@
    1.31
   ],
   "odds": [
-   2.08,
-   3.62,
-   3.08
+   2.21,
+   3.63,
+   2.84
   ],
   "odds_src": "oddsapi:15",
   "bahis": {
-   "1": 2.08,
-   "X": 3.62,
-   "2": 3.08,
+   "1": 2.21,
+   "X": 3.63,
+   "2": 2.84,
    "ust": 1.57,
-   "alt": 2.25
+   "alt": 2.26
   },
   "low_data": false,
   "espn_id": "401937565",
-  "result": null,
+  "result": [
+   3,
+   1
+  ],
   "tip": {
    "sel": "1",
-   "p": 0.4233,
-   "odd": 1.92
+   "p": 0.408,
+   "odd": 2.04
   },
   "analiz": {
    "notlar": [],
@@ -185,7 +357,85 @@
     6,
     7
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     0
+    ],
+    "market": "MS 1",
+    "stats": {
+     "home": {
+      "shots": 8,
+      "sot": 3,
+      "poss": 54.2,
+      "corners": 4
+     },
+     "away": {
+      "shots": 3,
+      "sot": 2,
+      "poss": 45.8,
+      "corners": 3
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     1.54,
+     1.3
+    ],
+    "kind": [
+     "ms",
+     "1"
+    ],
+    "prob": 0.717,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     1
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 10,
+      "sot": 4,
+      "poss": 56.7,
+      "corners": 4
+     },
+     "away": {
+      "shots": 7,
+      "sot": 5,
+      "poss": 43.3,
+      "corners": 4
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.49,
+     1.59
+    ],
+    "kind": [
+     "next",
+     "2",
+     1,
+     1
+    ],
+    "prob": 0.288,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "I1",
@@ -206,9 +456,9 @@
   "pick": "2",
   "tier": "düşük",
   "p": [
-   0.3696,
-   0.2242,
-   0.4062
+   0.3667,
+   0.2241,
+   0.4093
   ],
   "over25": 0.7363,
   "btts": 0.7321,
@@ -217,25 +467,28 @@
    1.76
   ],
   "odds": [
-   3.11,
-   3.92,
-   2.07
+   3.15,
+   3.91,
+   2.04
   ],
-  "odds_src": "oddsapi:25",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 3.11,
-   "X": 3.92,
-   "2": 2.07,
-   "ust": 1.33,
-   "alt": 3.33
+   "1": 3.15,
+   "X": 3.91,
+   "2": 2.04,
+   "ust": 1.36,
+   "alt": 3.02
   },
   "low_data": false,
   "espn_id": "401875016",
-  "result": null,
+  "result": [
+   2,
+   6
+  ],
   "tip": {
    "sel": "2",
-   "p": 0.4062,
-   "odd": 1.87
+   "p": 0.4093,
+   "odd": 1.85
   },
   "analiz": {
    "notlar": [
@@ -249,7 +502,85 @@
     7,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     2
+    ],
+    "market": "KG Var",
+    "stats": {
+     "home": {
+      "shots": 14,
+      "sot": 5,
+      "poss": 46.2,
+      "corners": 4
+     },
+     "away": {
+      "shots": 8,
+      "sot": 4,
+      "poss": 53.8,
+      "corners": 2
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     2.41,
+     1.98
+    ],
+    "kind": [
+     "btts",
+     true
+    ],
+    "prob": 0.731,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     6
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 16,
+      "sot": 6,
+      "poss": 43.9,
+      "corners": 4
+     },
+     "away": {
+      "shots": 16,
+      "sot": 10,
+      "poss": 56.1,
+      "corners": 3
+     },
+     "goals": 6
+    },
+    "xg_live": [
+     2.25,
+     2.63
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     6
+    ],
+    "prob": 0.392,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "N1",
@@ -268,38 +599,41 @@
    1
   ],
   "pick": "1",
-  "tier": "düşük",
+  "tier": "orta",
   "p": [
-   0.5376,
-   0.2393,
-   0.2231
+   0.5598,
+   0.2354,
+   0.2048
   ],
-  "over25": 0.5741,
-  "btts": 0.5776,
+  "over25": 0.5764,
+  "btts": 0.5757,
   "xg": [
    1.87,
    1.13
   ],
   "odds": [
-   1.74,
-   3.84,
-   4.18
+   1.63,
+   3.95,
+   4.85
   ],
-  "odds_src": "oddsapi:22",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 1.74,
-   "X": 3.84,
-   "2": 4.18,
-   "ust": 1.6,
-   "alt": 2.24
+   "1": 1.63,
+   "X": 3.95,
+   "2": 4.85,
+   "ust": 1.65,
+   "alt": 2.15
   },
   "low_data": false,
   "espn_id": "401875503",
-  "result": null,
+  "result": [
+   2,
+   0
+  ],
   "tip": {
    "sel": "1",
-   "p": 0.5376,
-   "odd": 1.6
+   "p": 0.5598,
+   "odd": 1.49
   },
   "analiz": {
    "notlar": [
@@ -313,7 +647,79 @@
     5,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     2,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 2,
+      "poss": 50.9,
+      "corners": 1
+     },
+     "away": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 49.1,
+      "corners": 0
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.71,
+     1.0
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     2,
+     0
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 6,
+      "sot": 2,
+      "poss": 44.8,
+      "corners": 1
+     },
+     "away": {
+      "shots": 9,
+      "sot": 2,
+      "poss": 55.2,
+      "corners": 1
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.48,
+     1.02
+    ],
+    "kind": [
+     "next",
+     "0",
+     2,
+     0
+    ],
+    "prob": 0.513,
+    "hit": true
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "D1",
@@ -334,28 +740,28 @@
   "pick": "1",
   "tier": "yüksek",
   "p": [
-   0.725,
-   0.1562,
-   0.1189
+   0.7245,
+   0.1555,
+   0.12
   ],
-  "over25": 0.7509,
+  "over25": 0.7511,
   "btts": 0.6248,
   "xg": [
    2.89,
    1.06
   ],
   "odds": [
-   1.33,
-   5.86,
-   7.45
+   1.32,
+   5.85,
+   7.28
   ],
-  "odds_src": "oddsapi:23",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 1.33,
-   "X": 5.86,
-   "2": 7.45,
-   "ust": 1.27,
-   "alt": 3.83
+   "1": 1.32,
+   "X": 5.85,
+   "2": 7.28,
+   "ust": 1.24,
+   "alt": 3.82
   },
   "low_data": false,
   "espn_id": "401884700",
@@ -373,7 +779,74 @@
     5,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 12,
+      "sot": 6,
+      "poss": 72.7,
+      "corners": 4
+     },
+     "away": {
+      "shots": 2,
+      "sot": 1,
+      "poss": 27.3,
+      "corners": 1
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     3.15,
+     0.95
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     2,
+     0
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 18,
+      "sot": 9,
+      "poss": 68.1,
+      "corners": 8
+     },
+     "away": {
+      "shots": 5,
+      "sot": 2,
+      "poss": 31.9,
+      "corners": 1
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     3.19,
+     0.97
+    ],
+    "kind": [
+     "next",
+     "1",
+     2,
+     0
+    ],
+    "prob": 0.514,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "I1",
@@ -394,36 +867,36 @@
   "pick": "2",
   "tier": "orta",
   "p": [
-   0.1389,
-   0.1766,
-   0.6846
+   0.1378,
+   0.1756,
+   0.6866
   ],
-  "over25": 0.5968,
-  "btts": 0.539,
+  "over25": 0.5972,
+  "btts": 0.5387,
   "xg": [
    1.02,
    2.01
   ],
   "odds": [
-   9.15,
-   5.92,
-   1.29
+   9.28,
+   5.96,
+   1.28
   ],
-  "odds_src": "oddsapi:24",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 9.15,
-   "X": 5.92,
-   "2": 1.29,
-   "ust": 1.46,
-   "alt": 2.74
+   "1": 9.28,
+   "X": 5.96,
+   "2": 1.28,
+   "ust": 1.43,
+   "alt": 2.72
   },
   "low_data": false,
   "espn_id": "401874996",
   "result": null,
   "tip": {
    "sel": "ust",
-   "p": 0.5968,
-   "odd": 1.31
+   "p": 0.5972,
+   "odd": 1.3
   },
   "analiz": {
    "notlar": [
@@ -437,7 +910,74 @@
     6,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     3
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 6,
+      "sot": 2,
+      "poss": 30.8,
+      "corners": 2
+     },
+     "away": {
+      "shots": 6,
+      "sot": 5,
+      "poss": 69.2,
+      "corners": 1
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     1.09,
+     2.33
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     4
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 11,
+      "sot": 4,
+      "poss": 28.7,
+      "corners": 5
+     },
+     "away": {
+      "shots": 7,
+      "sot": 6,
+      "poss": 71.3,
+      "corners": 1
+     },
+     "goals": 5
+    },
+    "xg_live": [
+     1.25,
+     2.18
+    ],
+    "kind": [
+     "next",
+     "2",
+     1,
+     4
+    ],
+    "prob": 0.381,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "fra.coupe_de_france",
@@ -456,38 +996,38 @@
    1
   ],
   "pick": "2",
-  "tier": "orta",
+  "tier": "düşük",
   "p": [
-   0.1803,
-   0.2414,
-   0.5783
+   0.2304,
+   0.2604,
+   0.5092
   ],
-  "over25": 0.506,
-  "btts": 0.5025,
+  "over25": 0.4884,
+  "btts": 0.5161,
   "xg": [
-   0.91,
-   1.8
+   1.02,
+   1.62
   ],
   "odds": [
-   5.1,
-   3.81,
-   1.59
+   4.0,
+   3.54,
+   1.81
   ],
   "odds_src": "oddsapi:14",
   "bahis": {
-   "1": 5.1,
-   "X": 3.81,
-   "2": 1.59,
-   "ust": 1.82,
-   "alt": 1.89
+   "1": 4.0,
+   "X": 3.54,
+   "2": 1.81,
+   "ust": 1.89,
+   "alt": 1.83
   },
   "low_data": false,
   "espn_id": "401937569",
   "result": null,
   "tip": {
    "sel": "2",
-   "p": 0.5783,
-   "odd": 1.42
+   "p": 0.5092,
+   "odd": 1.62
   },
   "analiz": {
    "notlar": [],
@@ -499,7 +1039,74 @@
     null,
     6
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 48.0,
+      "corners": 4
+     },
+     "away": {
+      "shots": 7,
+      "sot": 2,
+      "poss": 52.0,
+      "corners": 0
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     0.92,
+     1.53
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     0
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 10,
+      "sot": 4,
+      "poss": 45.5,
+      "corners": 5
+     },
+     "away": {
+      "shots": 9,
+      "sot": 3,
+      "poss": 54.5,
+      "corners": 1
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     1.25,
+     1.48
+    ],
+    "kind": [
+     "next",
+     "2",
+     1,
+     0
+    ],
+    "prob": 0.28,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "fra.coupe_de_france",
@@ -520,25 +1127,25 @@
   "pick": "2",
   "tier": "yüksek",
   "p": [
-   0.0188,
-   0.0437,
-   0.9376
+   0.0213,
+   0.0449,
+   0.9338
   ],
-  "over25": 0.8993,
-  "btts": 0.52,
+  "over25": 0.9138,
+  "btts": 0.566,
   "xg": [
-   0.74,
-   4.58
+   0.85,
+   4.7
   ],
   "odds": [
-   51.0,
-   21.9,
+   44.71,
+   21.21,
    1.02
   ],
-  "odds_src": "oddsapi:4",
+  "odds_src": "oddsapi:7",
   "bahis": {
-   "1": 51.0,
-   "X": 21.9,
+   "1": 44.71,
+   "X": 21.21,
    "2": 1.02
   },
   "low_data": false,
@@ -555,7 +1162,80 @@
     null,
     6
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     4
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 26.8,
+      "corners": 1
+     },
+     "away": {
+      "shots": 17,
+      "sot": 7,
+      "poss": 73.2,
+      "corners": 5
+     },
+     "goals": 4
+    },
+    "xg_live": [
+     0.79,
+     4.64
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.649,
+    "hit": null
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     7
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 27.6,
+      "corners": 1
+     },
+     "away": {
+      "shots": 26,
+      "sot": 12,
+      "poss": 72.4,
+      "corners": 8
+     },
+     "goals": 7
+    },
+    "xg_live": [
+     0.69,
+     4.79
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     7
+    ],
+    "prob": 0.671,
+    "hit": null
+   }
+  ]
  },
  {
   "div": "fra.coupe_de_france",
@@ -576,26 +1256,26 @@
   "pick": "2",
   "tier": "yüksek",
   "p": [
-   0.0627,
-   0.1051,
-   0.8322
+   0.0648,
+   0.1091,
+   0.8261
   ],
-  "over25": 0.8011,
-  "btts": 0.5804,
+  "over25": 0.7885,
+  "btts": 0.5728,
   "xg": [
-   0.92,
-   3.37
+   0.9,
+   3.29
   ],
   "odds": [
-   14.74,
-   8.79,
-   1.11
+   14.28,
+   8.48,
+   1.12
   ],
   "odds_src": "oddsapi:14",
   "bahis": {
-   "1": 14.74,
-   "X": 8.79,
-   "2": 1.11
+   "1": 14.28,
+   "X": 8.48,
+   "2": 1.12
   },
   "low_data": false,
   "espn_id": "401937579",
@@ -611,6 +1291,79 @@
     null,
     5
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     3
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 0,
+      "poss": 27.6,
+      "corners": 2
+     },
+     "away": {
+      "shots": 6,
+      "sot": 3,
+      "poss": 72.4,
+      "corners": 5
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     0.65,
+     2.92
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.7,
+    "hit": false
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     5
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 8,
+      "sot": 3,
+      "poss": 31.2,
+      "corners": 3
+     },
+     "away": {
+      "shots": 10,
+      "sot": 5,
+      "poss": 68.8,
+      "corners": 6
+     },
+     "goals": 5
+    },
+    "xg_live": [
+     1.02,
+     2.84
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     5
+    ],
+    "prob": 0.472,
+    "hit": false
+   }
+  ]
  }
 ]

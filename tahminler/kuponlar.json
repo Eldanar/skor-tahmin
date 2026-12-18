@@ -327,32 +327,30 @@
  "2026-12-18": [
   {
    "tur": "banko",
-   "oran": 1.61,
-   "p": 0.6092,
+   "oran": 1.36,
+   "p": 0.6103,
    "legs": [
     {
-     "id": "401888363",
+     "id": "401888219",
      "date_tr": "2026-12-18",
      "time_tr": "20:00",
      "div": "T1",
-     "home": "Amedspor",
-     "away": "Goztep",
-     "home_disp": "Amedspor",
-     "away_disp": "Göztepe",
+     "home": "Kasimpasa",
+     "away": "Fenerbahce",
+     "home_disp": "Kasımpaşa",
+     "away_disp": "Fenerbahçe",
      "sel": "ust",
-     "p": 0.6092,
-     "odd": 1.61,
-     "notlar": [
-      "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
-     ],
+     "p": 0.6103,
+     "odd": 1.36,
+     "notlar": [],
      "tek": true
     }
    ]
   },
   {
    "tur": "standart",
-   "oran": 2.93,
-   "p": 0.221,
+   "oran": 2.88,
+   "p": 0.2215,
    "legs": [
     {
      "id": "401888363",
@@ -364,8 +362,8 @@
      "home_disp": "Amedspor",
      "away_disp": "Göztepe",
      "sel": "ust",
-     "p": 0.6092,
-     "odd": 1.61,
+     "p": 0.6077,
+     "odd": 1.63,
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ],
@@ -381,8 +379,8 @@
      "home_disp": "Kasımpaşa",
      "away_disp": "Fenerbahçe",
      "sel": "ust",
-     "p": 0.6079,
-     "odd": 1.39,
+     "p": 0.6103,
+     "odd": 1.36,
      "notlar": [],
      "tek": true
     },
@@ -396,8 +394,8 @@
      "home_disp": "Lecce",
      "away_disp": "Inter",
      "sel": "ust",
-     "p": 0.5968,
-     "odd": 1.31,
+     "p": 0.5972,
+     "odd": 1.3,
      "notlar": [
       "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
      ],
@@ -407,8 +405,8 @@
   },
   {
    "tur": "yuksek",
-   "oran": 4.16,
-   "p": 0.1278,
+   "oran": 4.35,
+   "p": 0.1277,
    "legs": [
     {
      "id": "401888363",
@@ -420,8 +418,8 @@
      "home_disp": "Amedspor",
      "away_disp": "Göztepe",
      "sel": "ust",
-     "p": 0.6092,
-     "odd": 1.61,
+     "p": 0.6077,
+     "odd": 1.63,
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ],
@@ -437,25 +435,27 @@
      "home_disp": "Kasımpaşa",
      "away_disp": "Fenerbahçe",
      "sel": "ust",
-     "p": 0.6079,
-     "odd": 1.39,
+     "p": 0.6103,
+     "odd": 1.36,
      "notlar": [],
      "tek": true
     },
     {
-     "id": "401937569",
+     "id": "401875503",
      "date_tr": "2026-12-18",
-     "time_tr": "22:45",
-     "div": "fra.coupe_de_france",
-     "home": "Bayonne",
-     "away": "Angers",
-     "home_disp": "Bayonne",
-     "away_disp": "Angers",
-     "sel": "2",
-     "p": 0.5783,
-     "odd": 1.42,
-     "notlar": [],
-     "tek": false
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
+     "sel": "ust",
+     "p": 0.5764,
+     "odd": 1.51,
+     "notlar": [
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
+     ],
+     "tek": true
     },
     {
      "id": "401874996",
@@ -467,8 +467,8 @@
      "home_disp": "Lecce",
      "away_disp": "Inter",
      "sel": "ust",
-     "p": 0.5968,
-     "odd": 1.31,
+     "p": 0.5972,
+     "odd": 1.3,
      "notlar": [
       "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
      ],
