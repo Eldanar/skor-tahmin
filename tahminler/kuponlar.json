@@ -327,129 +327,109 @@
  "2026-12-18": [
   {
    "tur": "banko",
-   "oran": 1.8,
-   "p": 0.5238,
+   "oran": 2.22,
+   "p": 0.325,
    "legs": [
     {
-     "id": "401875016",
+     "id": "401875503",
      "date_tr": "2026-12-18",
-     "time_tr": "20:30",
-     "div": "I1",
-     "home": "Frosinone",
-     "away": "Lazio",
-     "home_disp": "Frosinone",
-     "away_disp": "Lazio",
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
      "sel": "ust",
-     "p": 0.7326,
-     "odd": 1.35,
+     "p": 0.5759,
+     "odd": 1.52,
      "notlar": [
-      "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
      ]
     },
     {
-     "id": "401884700",
+     "id": "401937569",
      "date_tr": "2026-12-18",
-     "time_tr": "22:30",
-     "div": "D1",
-     "home": "Bayern Munich",
-     "away": "Werder Bremen",
-     "home_disp": "Bayern Münih",
-     "away_disp": "Werder Bremen",
-     "sel": "1",
-     "p": 0.715,
-     "odd": 1.33,
-     "notlar": [
-      "📊 Bayern Münih zirve yarışında (4., lidere 4 puan) · Werder Bremen Avrupa kupaları sırasında (7.)"
-     ]
+     "time_tr": "22:45",
+     "div": "fra.coupe_de_france",
+     "home": "Bayonne",
+     "away": "Angers",
+     "home_disp": "Bayonne",
+     "away_disp": "Angers",
+     "sel": "2",
+     "p": 0.5644,
+     "odd": 1.46,
+     "notlar": []
     }
    ]
   },
   {
    "tur": "standart",
-   "oran": 2.53,
-   "p": 0.3375,
+   "oran": 3.33,
+   "p": 0.1639,
    "legs": [
     {
-     "id": "401888219",
+     "id": "401937565",
      "date_tr": "2026-12-18",
      "time_tr": "20:00",
-     "div": "T1",
-     "home": "Kasimpasa",
-     "away": "Fenerbahce",
-     "home_disp": "Kasımpaşa",
-     "away_disp": "Fenerbahçe",
-     "sel": "2",
-     "p": 0.6443,
-     "odd": 1.41,
+     "div": "fra.coupe_de_france",
+     "home": "Nice",
+     "away": "Toulouse",
+     "home_disp": "Nice",
+     "away_disp": "Toulouse",
+     "sel": "ust",
+     "p": 0.5042,
+     "odd": 1.5,
      "notlar": []
     },
     {
-     "id": "401875016",
+     "id": "401875503",
      "date_tr": "2026-12-18",
-     "time_tr": "20:30",
-     "div": "I1",
-     "home": "Frosinone",
-     "away": "Lazio",
-     "home_disp": "Frosinone",
-     "away_disp": "Lazio",
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
      "sel": "ust",
-     "p": 0.7326,
-     "odd": 1.35,
+     "p": 0.5759,
+     "odd": 1.52,
      "notlar": [
-      "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
      ]
     },
     {
-     "id": "401884700",
+     "id": "401937569",
      "date_tr": "2026-12-18",
-     "time_tr": "22:30",
-     "div": "D1",
-     "home": "Bayern Munich",
-     "away": "Werder Bremen",
-     "home_disp": "Bayern Münih",
-     "away_disp": "Werder Bremen",
-     "sel": "1",
-     "p": 0.715,
-     "odd": 1.33,
-     "notlar": [
-      "📊 Bayern Münih zirve yarışında (4., lidere 4 puan) · Werder Bremen Avrupa kupaları sırasında (7.)"
-     ]
+     "time_tr": "22:45",
+     "div": "fra.coupe_de_france",
+     "home": "Bayonne",
+     "away": "Angers",
+     "home_disp": "Bayonne",
+     "away_disp": "Angers",
+     "sel": "2",
+     "p": 0.5644,
+     "odd": 1.46,
+     "notlar": []
     }
    ]
   },
   {
    "tur": "yuksek",
-   "oran": 4.51,
-   "p": 0.2038,
+   "oran": 6.29,
+   "p": 0.0722,
    "legs": [
     {
-     "id": "401888363",
+     "id": "401937565",
      "date_tr": "2026-12-18",
      "time_tr": "20:00",
-     "div": "T1",
-     "home": "Amedspor",
-     "away": "Goztep",
-     "home_disp": "Amedspor",
-     "away_disp": "Göztepe",
+     "div": "fra.coupe_de_france",
+     "home": "Nice",
+     "away": "Toulouse",
+     "home_disp": "Nice",
+     "away_disp": "Toulouse",
      "sel": "ust",
-     "p": 0.604,
-     "odd": 1.78,
-     "notlar": [
-      "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
-     ]
-    },
-    {
-     "id": "401888219",
-     "date_tr": "2026-12-18",
-     "time_tr": "20:00",
-     "div": "T1",
-     "home": "Kasimpasa",
-     "away": "Fenerbahce",
-     "home_disp": "Kasımpaşa",
-     "away_disp": "Fenerbahçe",
-     "sel": "2",
-     "p": 0.6443,
-     "odd": 1.41,
+     "p": 0.5042,
+     "odd": 1.5,
      "notlar": []
     },
     {
@@ -461,28 +441,42 @@
      "away": "Lazio",
      "home_disp": "Frosinone",
      "away_disp": "Lazio",
-     "sel": "ust",
-     "p": 0.7326,
-     "odd": 1.35,
+     "sel": "2",
+     "p": 0.4406,
+     "odd": 1.89,
      "notlar": [
       "📊 Frosinone Avrupa kupaları sırasında (6.) · Lazio lider"
      ]
     },
     {
-     "id": "401884700",
+     "id": "401875503",
      "date_tr": "2026-12-18",
-     "time_tr": "22:30",
-     "div": "D1",
-     "home": "Bayern Munich",
-     "away": "Werder Bremen",
-     "home_disp": "Bayern Münih",
-     "away_disp": "Werder Bremen",
-     "sel": "1",
-     "p": 0.715,
-     "odd": 1.33,
+     "time_tr": "22:00",
+     "div": "N1",
+     "home": "Telstar",
+     "away": "Willem II",
+     "home_disp": "Telstar",
+     "away_disp": "Willem II",
+     "sel": "ust",
+     "p": 0.5759,
+     "odd": 1.52,
      "notlar": [
-      "📊 Bayern Münih zirve yarışında (4., lidere 4 puan) · Werder Bremen Avrupa kupaları sırasında (7.)"
+      "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
      ]
+    },
+    {
+     "id": "401937569",
+     "date_tr": "2026-12-18",
+     "time_tr": "22:45",
+     "div": "fra.coupe_de_france",
+     "home": "Bayonne",
+     "away": "Angers",
+     "home_disp": "Bayonne",
+     "away_disp": "Angers",
+     "sel": "2",
+     "p": 0.5644,
+     "odd": 1.46,
+     "notlar": []
     }
    ]
   }
