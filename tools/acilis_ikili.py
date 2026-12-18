@@ -1,9 +1,8 @@
-"""İkili şut açılış animasyonu: iki oyuncu (yüz fotoğraflı) iki yandan topa koşar, aynı anda
-havalanıp vurur; top ekrana uçar, patlar, dolarlar fışkırır, oyuncular sevinir.
+"""İkili şut açılış animasyonu: bir Galatasaraylı (parçalı sarı-kırmızı forma, pala bıyık) ve bir
+Beşiktaşlı (siyah-beyaz çubuklu forma, bere + sakal) çizgi film karakteri iki yandan topa koşar,
+aynı anda havalanıp vurur; top ekrana uçar, patlar, dolarlar fışkırır, ikisi birlikte sevinir.
 
-Yüz fotoğrafları depoya KONMAZ (depo herkese açık); dosya yolları komut satırından verilir:
-  python tools/acilis_ikili.py YUZ1.png x0,y0,x1,y1 YUZ2.png x0,y0,x1,y1 CIKTI.mp4
-(x0,y0,x1,y1: fotoğrafta kafayı içine alan elips kutusu)
+  python tools/acilis_ikili.py [CIKTI.mp4]     (varsayılan: assets/acilis_ikili.mp4; yanına .gif)
 """
 from __future__ import annotations
 
@@ -14,10 +13,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import acilis_animasyon as A  # noqa: E402
+
+A_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 W, H, S = A.W, A.H, A.S
 FPS, SEC = 30, 5.8
@@ -29,25 +30,102 @@ A.BOOM_X, A.BOOM_Y = 320, 150
 random.seed(11)
 
 
-def face(path: str, box: str, r: int) -> Image.Image:
-    x0, y0, x1, y1 = (int(v) for v in box.split(","))
-    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB").crop((x0, y0, x1, y1))
-    w, h = int(2 * r * S), int(2 * r * S * (y1 - y0) / (x1 - x0))
-    im = im.resize((w, h), Image.LANCZOS)
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).ellipse([2 * S, 2 * S, w - 2 * S, h - 2 * S], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(2 * S))
-    out = Image.new("RGBA", (w + 6 * S, h + 6 * S), (0, 0, 0, 0))
-    ring = Image.new("L", out.size, 0)
-    ImageDraw.Draw(ring).ellipse([0, 0, out.width - 1, out.height - 1], fill=255)
-    out.paste((20, 20, 20, 255), (0, 0), ring)  # ince koyu kenar çizgisi (çizgi film havası)
-    out.paste(im, (3 * S, 3 * S), mask)
-    return out
+YELLOW, RED = (253, 190, 20), (190, 20, 40)
+BLACK, WHITE = (25, 25, 28), (245, 245, 245)
+SKIN = (232, 186, 150)
+INK = (30, 22, 18)
+# Taraftar formaları: GS parçalı sarı-kırmızı, BJK siyah-beyaz çubuklu (sadece renkler, arma yok)
+GS = dict(pattern="parcali", sleeves=(YELLOW, RED), shorts=RED, socks=YELLOW, num="10", head="gs")
+BJK = dict(pattern="cubuklu", sleeves=(BLACK, BLACK), shorts=BLACK, socks=WHITE, num="7", head="bjk")
+
+
+def cartoon_head(style: str, look: int, r: int = 25) -> Image.Image:
+    """Çizgi film kafa: koca gözler, kocaman sırıtış. gs: kıvırcık saç + pala bıyık,
+    bjk: siyah-beyaz bere + gür sakal. look: gözbebeklerinin baktığı yön (+1 sağ, -1 sol)."""
+    w, h = int(2.6 * r * S), int(2.9 * r * S)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx, cy = w / 2, h * 0.56
+    R = r * S
+    ow = max(2, int(1.6 * S))
+
+    def E(x, y, rx, ry, **kw):
+        d.ellipse([cx + (x - rx) * R, cy + (y - ry) * R, cx + (x + rx) * R, cy + (y + ry) * R], **kw)
+
+    E(-1.0, 0.1, 0.2, 0.26, fill=SKIN, outline=INK, width=ow)  # kulaklar
+    E(1.0, 0.1, 0.2, 0.26, fill=SKIN, outline=INK, width=ow)
+    if style == "gs":
+        for k in range(9):  # kıvırcık saç (yüzün arkasında kabarık)
+            a = math.pi * (1.05 + k * 0.9 / 8)
+            E(math.cos(a) * 0.82, -0.12 + math.sin(a) * 0.9, 0.3, 0.3, fill=(30, 22, 18))
+    E(0, 0, 1.0, 1.08, fill=SKIN, outline=INK, width=ow)  # yüz
+    if style == "gs":
+        d.chord([cx - 0.98 * R, cy - 1.1 * R, cx + 0.98 * R, cy + 0.2 * R], 190, 350, fill=(30, 22, 18))
+        for k in range(6):
+            E(-0.62 + k * 0.25, -0.72, 0.17, 0.15, fill=(30, 22, 18))
+    else:
+        # gür sakal: çeneyi saran koyu yarım ay
+        d.chord([cx - 1.0 * R, cy - 0.35 * R, cx + 1.0 * R, cy + 1.12 * R], 0, 180, fill=(55, 40, 32))
+        E(0, 0.62, 0.62, 0.44, fill=(55, 40, 32))
+        # bere: siyah-beyaz bant + ponpon
+        d.chord([cx - 1.05 * R, cy - 1.25 * R, cx + 1.05 * R, cy + 0.35 * R], 180, 360, fill=BLACK,
+                outline=INK, width=ow)
+        d.rectangle([cx - 1.07 * R, cy - 0.5 * R, cx + 1.07 * R, cy - 0.3 * R], fill=WHITE, outline=INK, width=ow)
+        for k in range(-3, 4):
+            d.rectangle([cx + (k * 0.3 - 0.07) * R, cy - 0.5 * R, cx + (k * 0.3 + 0.07) * R, cy - 0.3 * R],
+                        fill=BLACK)
+        E(0, -1.08, 0.2, 0.2, fill=WHITE, outline=INK, width=ow)
+    # kaşlar (kalın, havaya kalkmış)
+    for sx in (-1, 1):
+        d.line([cx + sx * 0.66 * R, cy - 0.3 * R, cx + sx * 0.4 * R, cy - 0.38 * R, cx + sx * 0.16 * R, cy - 0.27 * R], fill=INK,
+               width=int(0.13 * R))
+    # koca gözler
+    for sx in (-1, 1):
+        E(sx * 0.38, 0.12, 0.27, 0.31, fill=WHITE, outline=INK, width=ow)
+        E(sx * 0.38 + look * 0.1, 0.16, 0.13, 0.16, fill=INK)
+        E(sx * 0.38 + look * 0.1 - 0.05, 0.1, 0.045, 0.045, fill=WHITE)
+    E(look * 0.06, 0.48, 0.2, 0.15, fill=(210, 140, 115), outline=INK, width=ow)  # burun
+    # kocaman açık sırıtış
+    d.chord([cx - 0.55 * R, cy + 0.35 * R, cx + 0.55 * R, cy + 1.0 * R], 0, 180, fill=(120, 20, 30),
+            outline=INK, width=ow)
+    d.rectangle([cx - 0.42 * R, cy + 0.68 * R, cx + 0.42 * R, cy + 0.76 * R], fill=WHITE)
+    E(0.05, 0.9, 0.2, 0.07, fill=(230, 90, 100))
+    if style == "gs":  # pala bıyık
+        for sx in (-1, 1):
+            d.chord([cx + (sx * 0.5 - 0.42) * R, cy + 0.48 * R, cx + (sx * 0.5 + 0.42) * R, cy + 0.82 * R],
+                    180, 360, fill=(30, 22, 18))
+    return im
 
 
 class Player:
-    def __init__(self, head: Image.Image, shirt, shorts, side: int):
-        self.head, self.shirt, self.shorts, self.side = head, shirt, shorts, side  # side: -1 sol, +1 sağ
+    def __init__(self, kit: dict, side: int):
+        self.kit, self.side = kit, side  # side: -1 sol, +1 sağ
+        self.shorts = kit["shorts"]
+        self.head = cartoon_head(kit["head"], -side)
+
+    def torso(self, img: Image.Image, pts: list) -> None:
+        """Forma gövdesi: parçalı (yarı sarı yarı kırmızı) ya da çubuklu (siyah-beyaz)."""
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).polygon(pts, fill=255)
+        box = m.getbbox()
+        if box is None:  # ekran dışında
+            return
+        x0, y0, x1, y1 = box
+        pat = Image.new("RGB", (x1 - x0, y1 - y0), YELLOW)
+        pd = ImageDraw.Draw(pat)
+        mid = (x1 - x0) / 2
+        if self.kit["pattern"] == "parcali":
+            pd.rectangle([mid, 0, x1 - x0, y1 - y0], fill=RED)
+        else:
+            pat.paste(WHITE, (0, 0, pat.width, pat.height))
+            sw = 5 * S
+            k = -int(mid // sw) - 1
+            while mid + k * sw < pat.width:
+                if k % 2 == 0:
+                    pd.rectangle([mid + k * sw, 0, mid + (k + 1) * sw, pat.height], fill=BLACK)
+                k += 1
+        img.paste(pat, (x0, y0), m.crop((x0, y0, x1, y1)))
+        ImageDraw.Draw(img).line(pts + [pts[0]], fill=INK, width=int(1.5 * S), joint="curve")
 
     def draw(self, img: Image.Image, x: float, gy: float, pose: str, ph: float, k: float = 0.0):
         """pose: run | kick (k: 0→1 havalanıp vurma) | cheer"""
@@ -89,29 +167,29 @@ class Player:
                 d.ellipse([(p[0] - w / 2) * S, (p[1] - w / 2) * S, (p[0] + w / 2) * S, (p[1] + w / 2) * S], fill=c)
             return foot
 
-        skin, sock = (225, 180, 145), (245, 245, 245)
+        skin, sock = SKIN, self.kit["socks"]
         # arka bacak ve kol önce
         for i, (ang, bend) in enumerate(legs):
             foot = limb(hip, ang, 24, bend, 24, self.shorts if i == 0 else self.shorts, sock, 13, 10)
             d.ellipse([(foot[0] - 8) * S, (foot[1] - 5) * S, (foot[0] + 8) * S, (foot[1] + 4) * S], fill=(25, 25, 25))
         # gövde (forma)
-        d.polygon([P((hip[0] - 15, hip[1] + 4)), P((hip[0] + 15, hip[1] + 4)),
-                   P((sh[0] + 18, sh[1])), P((sh[0] - 18, sh[1]))], fill=self.shirt)
-        d.line([P((sh[0] - 18, sh[1])), P((sh[0] + 18, sh[1]))], fill=self.shirt, width=8 * S)
-        d.text(P((x + lean / 2, gy - 70 - lift)), "10" if self.side < 0 else "7",
-               font=A.font(13), fill=(255, 255, 255), anchor="mm")
+        self.torso(img, [P((hip[0] - 15, hip[1] + 4)), P((hip[0] + 15, hip[1] + 4)),
+                         P((sh[0] + 20, sh[1] + 2)), P((sh[0] + 14, sh[1] - 4)),
+                         P((sh[0] - 14, sh[1] - 4)), P((sh[0] - 20, sh[1] + 2))])
+        d.text(P((x + lean / 2, gy - 70 - lift)), self.kit["num"],
+               font=A.font(13), fill=(255, 255, 255), anchor="mm", stroke_width=2 * S, stroke_fill=INK)
         def draw_arms():
-            for ang, bend in arms:
+            for (ang, bend), sleeve in zip(arms, self.kit["sleeves"]):
                 a = math.radians(ang)
                 l1, l2 = (22, 21) if pose == "cheer" else (18, 16)
                 el = (sh[0] + f * math.sin(a) * l1, sh[1] + math.cos(a) * l1)
                 hd = (el[0] + f * math.sin(a - math.radians(bend * 0.5)) * l2,
                       el[1] + math.cos(a - math.radians(bend * 0.5)) * l2)
-                d.line([P(sh), P(el)], fill=self.shirt, width=9 * S)
+                d.line([P(sh), P(el)], fill=sleeve, width=9 * S)
                 d.line([P(el), P(hd)], fill=skin, width=7 * S)
                 d.ellipse([(hd[0] - 5) * S, (hd[1] - 5) * S, (hd[0] + 5) * S, (hd[1] + 5) * S], fill=skin)
         draw_arms()
-        # kafa (fotoğraf)
+        # kafa (çizgi film)
         hw, hh = self.head.size
         img.alpha_composite(self.head, (int(sh[0] * S - hw / 2), int((sh[1] - 4) * S - hh + 6 * S)))
         return hip, sh
@@ -216,9 +294,9 @@ def frame(i: int, bg: Image.Image, p1: Player, p2: Player) -> Image.Image:
 
 
 def main() -> None:
-    f1, b1, f2, b2, out = sys.argv[1:6]
-    p1 = Player(face(f1, b1, 27), (200, 30, 40), (240, 240, 240), -1)
-    p2 = Player(face(f2, b2, 27), (30, 70, 190), (240, 240, 240), +1)
+    out = sys.argv[1] if len(sys.argv) > 1 else str(A_DIR / "acilis_ikili.mp4")
+    p1 = Player(GS, -1)   # solda Galatasaraylı
+    p2 = Player(BJK, +1)  # sağda Beşiktaşlı
     bg = A.pitch()
     tmp = Path(tempfile.mkdtemp())
     for i in range(N):
