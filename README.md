@@ -74,6 +74,13 @@ bitince karnede ✅/❌ olarak puanlanır, ertelenen maç iade sayılır. Haftal
 kupon türüne 1 birim yatırılsaydı ne kazanılıp kaybedileceği gösterilir.
 Maç sayıları `skor_tahmin/kupon.py` içindeki `KINDS` listesinden değiştirilebilir.
 
+### Açılış animasyonu
+
+Bota /start yazılınca `assets/acilis.mp4` (dönen top çekilir, patlar, dolarlar fışkırır) komut
+listesiyle gönderilir. Animasyon `python tools/acilis_animasyon.py` ile yeniden üretilir (ffmpeg gerekir).
+Botun ilk açılışta görünen tanıtım ekranına koymak için: BotFather → /mybots → bot → Edit Bot →
+Edit Description Picture → bu dosyayı yükle.
+
 ### Akşam kupon tazelemesi
 
 Her gün 18:45'ten sonra canlı takip işi başlamamış maçların oranlarını yeniden alır ve kuponları

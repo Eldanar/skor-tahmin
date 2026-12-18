@@ -55,6 +55,20 @@ def send(text: str, send_for_real: bool = True, chat: str | None = None) -> None
         raise errors[0]
 
 
+def send_animation(path, caption: str, chat: str) -> None:
+    """Sessiz MP4/GIF animasyonu açıklamasıyla gönderir (ör. /start karşılama)."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        print(caption)
+        return
+    with open(path, "rb") as f:
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendAnimation",
+                          data={"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"},
+                          files={"animation": ("acilis.mp4", f, "video/mp4")}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Telegram hatası {r.status_code}: {r.text[:300]}")
+
+
 def find_chat_ids() -> list[tuple[str, str]]:
     """Bota son 24 saatte mesaj atan sohbetleri listeler (chat id bulmak için)."""
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()

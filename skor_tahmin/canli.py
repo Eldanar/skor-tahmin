@@ -20,6 +20,7 @@ import json
 import os
 import time
 import traceback
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import poisson
@@ -526,6 +527,9 @@ def _reply(text: str, chat: str) -> None:
         print(f"[uyarı] komut cevabı gönderilemedi: {str(err)[:120]}")
 
 
+ACILIS = Path(__file__).resolve().parent.parent / "assets" / "acilis.mp4"
+
+
 def handle_commands(files: dict, timeout: int, state: dict) -> int:
     """Telegram komutlarını okur ve cevaplar. Okunan komut sayısını döndürür."""
     allowed = set(telegram.chat_ids())
@@ -546,6 +550,17 @@ def handle_commands(files: dict, timeout: int, state: dict) -> int:
         chat = str((msg.get("chat") or {}).get("id"))
         text = (msg.get("text") or "").strip().split("@")[0].split(" ")[0].lower()
         if not text.startswith("/"):
+            continue
+        if text == "/start":  # karşılama: açılış animasyonu + komutlar (listede değilse chat id)
+            who = (msg.get("from") or {}).get("first_name") or ""
+            cap = HELP if chat in allowed else (f"Merhaba {bot._e(who)}! Chat id'n: <code>{chat}</code>\n"
+                                                "Tahminleri alabilmen için botun sahibine bu numarayı ilet.")
+            try:
+                telegram.send_animation(ACILIS, cap, chat)
+            except Exception as err:
+                print(f"[uyarı] açılış animasyonu gönderilemedi: {str(err)[:120]}")
+                _reply(cap, chat)
+            n += 1
             continue
         if text == "/id" or chat not in allowed:
             # listede olmayanlara yalnız kendi chat id'leri söylenir (eklenebilmeleri için)
