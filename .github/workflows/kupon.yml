@@ -25,6 +25,8 @@ jobs:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # gecikmeli başlayan işler de en son kayıtlarla çalışsın
 
       - uses: actions/setup-python@v5
         with:
@@ -45,10 +47,4 @@ jobs:
 
       - name: Kuponları depoya işle
         run: |
-          git config user.name "skor-tahmin-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p tahminler
-          git add -A tahminler
-          git diff --cached --quiet && { echo "Kaydedilecek kupon yok."; exit 0; }
-          git commit -m "Kuponlar: $(TZ=Europe/Istanbul date +%F)"
-          for i in 1 2 3; do git pull --rebase --autostash -X theirs --quiet && git push && break; sleep 5; done
+          bash tools/kaydet.sh "Kuponlar: $(TZ=Europe/Istanbul date +%F)"

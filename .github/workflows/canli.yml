@@ -26,6 +26,8 @@ jobs:
       MIN_GUVEN: ${{ vars.MIN_GUVEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # gecikmeli başlayan işler de en son kayıtlarla çalışsın
 
       - uses: actions/setup-python@v5
         with:
@@ -47,10 +49,4 @@ jobs:
       - name: Kayıtları depoya işle
         if: always()
         run: |
-          git config user.name "skor-tahmin-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p tahminler
-          git add -A tahminler
-          git diff --cached --quiet && { echo "Değişiklik yok."; exit 0; }
-          git commit -m "Canlı takip: $(TZ=Europe/Istanbul date '+%F %H:%M')"
-          for i in 1 2 3; do git pull --rebase --autostash -X theirs --quiet && git push && break; sleep 5; done
+          bash tools/kaydet.sh "Canlı takip: $(TZ=Europe/Istanbul date '+%F %H:%M')"

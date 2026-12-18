@@ -93,6 +93,8 @@ def adjust_xg(xg_h: float, xg_a: float, stats: dict | None, elapsed: float) -> t
     Gamma-Poisson: (önsel × PRIOR_MIN + gözlenen) / (PRIOR_MIN + geçen süre)."""
     if not stats or elapsed <= 0:
         return xg_h, xg_a
+    if stats.get("goals") is not None and stats["home"]["sot"] + stats["away"]["sot"] < stats["goals"]:
+        return xg_h, xg_a  # istatistik eksik/hatalı (atılan golden az isabetli şut): kullanma
     upd = lambda xg, sot: (xg * PRIOR_MIN + GOAL_PER_SOT * sot * 90.0) / (PRIOR_MIN + elapsed)
     return upd(xg_h, stats["home"]["sot"]), upd(xg_a, stats["away"]["sot"])
 
@@ -145,10 +147,14 @@ def goal_prob(m: np.ndarray, hg: int, ag: int) -> float:
 
 
 def next_tip(ng: tuple[float, float, float], hg: int, ag: int) -> tuple[str, tuple, float]:
-    """70. dakika tahmini: sıradaki golü kim atar (1 / olmaz / 2), en olası olan."""
-    labels = {"1": "Sıradaki gol: ev sahibi", "0": "Gol olmaz", "2": "Sıradaki gol: deplasman"}
-    k = max(zip(("1", "0", "2"), ng), key=lambda t: t[1])
-    return (labels[k[0]], ("next", k[0], hg, ag), k[1])
+    """70. dakika tahmini: önce maçın kalanında gol olur mu (olur/olmaz, hangisi daha olasıysa);
+    olursa sıradaki golü daha olası atacak takım. Olasılık: o takımın sıradaki golü atması."""
+    p1, p0, p2 = ng
+    if p0 >= 0.5:
+        return ("Gol olmaz", ("next", "0", hg, ag), p0)
+    if p1 >= p2:
+        return ("Sıradaki gol: ev sahibi", ("next", "1", hg, ag), p1)
+    return ("Sıradaki gol: deplasman", ("next", "2", hg, ag), p2)
 
 
 def market_probs(m: np.ndarray, hg: int, ag: int) -> list[tuple[str, tuple, float]]:
@@ -356,6 +362,13 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                 for t in tips:
                     if t.get("market") and t.get("kind") and t.get("hit") is None:
                         r = tip_result(tuple(t["kind"]), hg, ag, final=False)
+                        if r is None:
+                            t.pop("bekle", None)
+                            continue
+                        if t.get("bekle") != [hg, ag]:  # gol VAR ile iptal edilebilir: bir tur bekle
+                            t["bekle"] = [hg, ag]
+                            continue
+                        t.pop("bekle", None)
                         if r is not None:
                             t["hit"] = r
                             mark = "✅ tuttu" if r else "❌ yattı"
@@ -375,6 +388,8 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         stats = espn.match_stats(key, e["id"])
                     except Exception:
                         stats = None
+                    if stats:
+                        stats["goals"] = hg + ag
                     elapsed = 45.0 if halftime else e["clock"]
                     xg_live = adjust_xg(x["xg"][0], x["xg"][1], stats, elapsed)
                     m = live_matrix(xg_live[0], xg_live[1], hg, ag, e["clock"],
@@ -431,6 +446,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                 x["bitti"] = True
                 for t in x.get("canli", []):
                     if t.get("market") and t.get("hit") is None:
+                        t.pop("bekle", None)
                         t["hit"] = tip_result(tuple(t["kind"]), hg, ag, final=True)
                 msgs["ft"].append(bot.result_block(x, hg, ag))
     out = []
