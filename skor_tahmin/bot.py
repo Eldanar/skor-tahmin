@@ -378,12 +378,13 @@ def sel_text(leg: dict) -> str:
 
 def coupon_block(c: dict) -> str:
     icon, name = {k: (i, n) for k, i, n, _ in kupon.KINDS}[c["tur"]]
-    lines = [f"{icon} <b>{name}</b> · oran <b>{c['oran']:.2f}</b> · tutma ihtimali %{round(100 * c['p'])}"]
+    legs = []
     for leg in c["legs"]:
         h, a = _names(leg)
-        lines.append(f"• {leg['time_tr']} {_e(h)} – {_e(a)}\n"
-                     f"   <b>{_e(sel_text(leg))}</b> · {leg['odd']:.2f}")
-    return "\n".join(lines)
+        legs.append(f"🕗 {leg['time_tr']}  {_e(h)} – {_e(a)}\n"
+                    f"👉 <b>{_e(sel_text(leg))}</b> · {leg['odd']:.2f}")
+    return (f"{icon} <b>{name}</b> · oran <b>{c['oran']:.2f}</b> · tutma ihtimali %{round(100 * c['p'])}\n"
+            + f"\n{SEP}\n".join(legs))
 
 
 def update_head(what: str) -> str:

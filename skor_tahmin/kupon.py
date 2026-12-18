@@ -70,9 +70,7 @@ def ana_tahmin(x: dict) -> dict | None:
     """Maçın mesajda verilen tahmini: {"sel", "p", "odd"}.
     Önce maç sonucu (1/X/2); oranı 1.30'un altındaysa botun beklediği 2.5 Alt/Üst tarafı;
     o da 1.30'un altındaysa tahmin verilmez (None)."""
-    if "tip" in x:
-        return x["tip"]
-    b = bahis(x) or {}
+    b = bahis(x) or {}  # her seferinde kayıttaki oranlardan hesaplanır (kayıt birleşince oranlar güncellenebilir)
     o = b.get(x["pick"])
     if o is None or o >= ESIK:
         return {"sel": x["pick"], "p": round(max(x["p"]), 4), "odd": o}
