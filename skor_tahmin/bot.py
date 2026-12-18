@@ -353,6 +353,9 @@ def _short_notes(x: dict) -> list[str]:
     return [n for n in an.get("notlar", []) if n.startswith(("🔋", "🔄")) or (motiv and n.startswith("📊"))]
 
 
+SEP = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"  # aynı lig içinde maçlar arası ince çizgi
+
+
 def _match_block(x: dict) -> str:
     """Maç başına iki satır: saat ve takımlar; tahmin · İddaa oranı · ihtimal."""
     h, a = _names(x)
@@ -360,8 +363,11 @@ def _match_block(x: dict) -> str:
     odd = f" · <b>{t['odd']:.2f}</b>" if t.get("odd") else ""
     warn = " ⚠️" if x.get("low_data") else ""
     notes = "".join(f"\n<i>{_e(n)}</i>" for n in _short_notes(x))
-    return (f"{x['time_tr']}  {_e(h)} – {_e(a)}\n"
-            f"{ICON[tip_tier(x)]} <b>{_e(pick_text(x))}</b>{odd} · %{round(100 * t['p'])}{warn}{notes}")
+    kg = (f"KG Var %{round(100 * x['btts'])}" if x["btts"] >= 0.5
+          else f"KG Yok %{round(100 * (1 - x['btts']))}")
+    return (f"🕗 <b>{x['time_tr']}</b>  {_e(h)} – {_e(a)}\n"
+            f"{ICON[tip_tier(x)]} <b>{_e(pick_text(x))}</b>{odd} · %{round(100 * t['p'])}{warn}\n"
+            f"⚽ {kg}{notes}")
 
 
 def sel_text(leg: dict) -> str:
@@ -435,8 +441,7 @@ def format_daily(preds: list[dict], day: dt.date, min_tier: str = "düşük",
         top = "━━━━━━━━━━━━━━\n📋 <b>TÜM TAHMİNLER</b>\n\n" if first else ""
         first = False
         # lig başlığı ilk maçla aynı parçada kalsın (uzun mesaj bölünürken ayrılmasın)
-        parts.append(f"{top}{flag} <b>{_e(name)}</b>\n" + _match_block(games[0]))
-        parts.extend(_match_block(x) for x in games[1:])
+        parts.append(f"{top}{flag} <b>{_e(name)}</b>\n\n" + f"\n{SEP}\n".join(_match_block(x) for x in games))
 
     hidden = len(preds) - len(shown) - len(low_odd)
     foot = []
@@ -693,7 +698,7 @@ def live_section(items: list[dict]) -> list[str]:
         return []
     tips = sorted(tips, key=lambda xt: (xt[0]["date_tr"], xt[0]["time_tr"], xt[1].get("minute", 0)))
     return [f"━━━━━━━━━━━━━━\n🔴 <b>CANLI</b> · {_pct(st['hit'], st['n'])}\n\n"
-            + "\n".join(live_tip_line(x, t) for x, t in tips)]
+            + f"\n{SEP}\n".join(live_tip_line(x, t) for x, t in tips)]
 
 
 def format_report(items: list[dict], coupons: list[tuple[str, dict]] | None = None) -> str | None:
