@@ -18,7 +18,7 @@ KINDS = [  # (anahtar, simge, ad, maç sayısı)
     ("yuksek", "🚀", "Yüksek oranlı", 4),
 ]
 MIN_ODD = 1.30      # İddaa oranı bundan düşük seçimler verilmez (tek oran kuralı)
-ESIK = MIN_ODD + 0.03  # tahmini İddaa oranı birkaç kuruş şaşabilir: İddaa'da 1.30 altı kalmasın diye pay
+ESIK = MIN_ODD  # tahmini İddaa oranı bunun altındaysa seçim alınmaz
 TOP_LEGS = 30       # arama bu kadar en olası seçim arasında yapılır
 
 SEL_LABEL = {"1": None, "X": "Beraberlik", "2": None, "ust": "2.5 Üst", "alt": "2.5 Alt"}

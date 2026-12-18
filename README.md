@@ -88,8 +88,6 @@ ve pay bütün seçeneklere orantılı dağıtılıyor. Normal maçlarda sapma g
 - **Sabah mesajı:** Maç sonucu tahmininin oranı 1.30'un altındaysa (ör. Inter 1.29) botun beklediği
   2.5 Alt/Üst tarafı verilir (oranı 1.30 ve üstüyse); o da yoksa maç "tahmin verilmeyen maçlar"
   satırında anılır. Karnede yalnız verilen tahminler sayılır.
-- Tahmini oran birkaç kuruş şaşabildiği için güvenlik payı vardır: tahmini İddaa oranı 1.33'ün altındaysa
-  seçim alınmaz (`kupon.ESIK`).
 - **Canlı:** Adil oranı 1.30'un altında kalan (ihtimali %77'yi geçen) canlı tahmin gönderilmez.
 
 ### Maç öncesi analiz notları

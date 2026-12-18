@@ -407,26 +407,19 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
                         rec.update({"market": tip[0], "kind": list(tip[1]), "prob": round(tip[2], 3), "hit": None})
                         used.add(tip[0])
                         red = f" 🟥{e['red_home']}-{e['red_away']}" if (e["red_home"] or e["red_away"]) else ""
-                        when = "Devre arası" if halftime else f"{round(e['clock'])}. dakika"
+                        when = "Devre arası" if halftime else f"{round(e['clock'])}'"
                         fair = 1 / tip[2]
                         plain, iddaa = tip_plain(tuple(tip[1]), x, hg, ag)
                         st_line = ""
                         if stats:
-                            st_line = f"📈 {stats_text(stats)}\n"
-                            cm = stats_comment(x, tuple(x["xg"]), xg_live)
-                            if cm:
-                                st_line += f"      <i>{bot._e(cm)}</i>\n"
-                        goal_line = ""
-                        if at is not None:
-                            goal_line = (f"⚽ Maçın kalanında gol: olur %{round(100 * (1 - ng[1]))} · "
-                                         f"olmaz %{round(100 * ng[1])}\n")
+                            h_, a_ = stats["home"], stats["away"]
+                            st_line = (f"\n📈 <i>Şut {h_['shots']}–{a_['shots']} · "
+                                       f"isabetli {h_['sot']}–{a_['sot']}</i>")
                         msgs["live"].append(
-                            f"⏱ <b>{when}</b>{red}\n{_line(x, hg, ag)}\n{st_line}{goal_line}"
-                            f"👉 <b>{bot._e(plain)}</b>\n"
-                            f"      İddaa'da: <b>{iddaa}</b>\n"
-                            f"📊 Bot: %{round(100 * tip[2])} ihtimal · adil oran <b>{fair:.2f}</b>\n"
-                            f"💡 İddaa canlı oranı <b>{fair:.2f}</b>'den yüksekse değerli; değilse oynama.\n"
-                            f"{fair_table(m, hg, ag, ng if at is not None else None, x)}")
+                            f"⏱ <b>{when}</b>{red} · {_line(x, hg, ag)}\n"
+                            f"👉 <b>{bot._e(plain)}</b> · %{round(100 * tip[2])}\n"
+                            f"      İddaa: {iddaa} · oran <b>{fair:.2f}</b> ve üstüyse değerli"
+                            f"{st_line}")
                     tips.append(rec)
                     done.add(label)
 
@@ -458,9 +451,7 @@ def process(files: dict, ctx: bot.Context, now: dt.datetime) -> list[str]:
     if msgs["recheck"]:
         out.append("🕐 <b>Maça 1 saat kala kontrol</b>\n" + "\n".join(msgs["recheck"]))
     if msgs["live"]:
-        out.append("🔴 <b>Canlı tahmin</b>\n\n" + "\n\n".join(msgs["live"])
-                   + "\n\n<i>Adil oran: botun hesabına göre hakkaniyetli oran (1 ÷ ihtimal). İddaa daha "
-                   "yüksek oran veriyorsa bahis uzun vadede kârlı olabilir; daha düşükse zarar ettirir.</i>")
+        out.append("🔴 <b>Canlı tahmin</b>\n\n" + "\n\n".join(msgs["live"]))
     if msgs["settled"]:
         out.append("⚡ <b>Canlı tahmin sonucu</b>\n" + "\n".join(msgs["settled"]))
     if msgs["ft"]:
@@ -525,10 +516,7 @@ def cmd_report(today: dt.date) -> str:
             items += [x for x in json.loads(p.read_text()) if x.get("result") is not None]
     if not items:
         return "Son 7 günde puanlanmış tahmin yok."
-    g = bot.given(items)
-    hit = sum(bool(bot.tip_hit(x)) for x in g)
-    return (f"🗓 <b>Son 7 gün</b>\n{len(g)} tahmin  ·  ✅ {hit} tuttu  ❌ {len(g) - hit} yattı\n\n"
-            + bot._summary(items))
+    return "🗓 <b>Son 7 gün</b>\n\n" + bot._summary(items)
 
 
 def _reply(text: str, chat: str) -> None:
