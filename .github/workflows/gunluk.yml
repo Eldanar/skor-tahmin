@@ -19,6 +19,10 @@ on:
         description: "Tahmin günü (ör. 19.12.2026). Boş = bugün"
         required: false
         default: ""
+      zorla:
+        description: "Bugün gönderilmiş olsa da yeniden gönder"
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -61,7 +65,7 @@ jobs:
         env:
           TARIH: ${{ inputs.tarih }}
           MIN_GUVEN: ${{ inputs.min_guven || vars.MIN_GUVEN || 'düşük' }}
-          ZORLA: ${{ github.event_name == 'workflow_dispatch' && '--zorla' || '' }}
+          ZORLA: ${{ github.event_name == 'workflow_dispatch' && inputs.zorla && '--zorla' || '' }}
         run: python tahmin.py gunluk --gonder $ZORLA --min-guven "$MIN_GUVEN" ${TARIH:+--tarih "$TARIH"}
 
       - name: Tahmin kayıtlarını depoya işle

@@ -33,6 +33,14 @@ Bot her sabah **08:17 (TR)** saatinde GitHub Actions'ta kendiliğinden çalış�
 3. **Günün tahminleri:** Bugünün maçları, Türkiye saatiyle, güven seviyesine göre işaretli
    (🟢 yüksek ≥%70, 🟡 orta %55-70, ⚪ düşük).
 
+### Nöbetçi (zamanlama güvencesi)
+
+GitHub'ın zamanlanmış işleri (cron) bazen saatlerce gecikiyor ya da hiç çalışmıyor. "Nöbetçi" işi
+(`.github/workflows/nobetci.yml`, `tools/nobetci.py`) sürekli açık kalır ve 5 dakikada bir kontrol eder:
+08:15'ten sonra günün mesajı gitmemişse "Günlük tahmin ve karne"yi, 08:00–01:40 arası canlı takip
+kapalıysa onu başlatır. ~5,5 saatte bir kendini yeniler; zincir koparsa 3 saatte bir cron yeniden kurar.
+Elle başlatmak için: Actions → Nöbetçi → Run workflow.
+
 ### Canlı takip (maç saatlerinde)
 
 *Canlı takip* işi 08:00–01:30 arası yarım saatte bir uyanır. Yaklaşan ya da süren maç

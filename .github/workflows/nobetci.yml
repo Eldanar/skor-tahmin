@@ -1,0 +1,32 @@
+name: Nöbetçi
+
+# GitHub'ın zamanlanmış işleri (cron) bazen saatlerce gecikiyor ya da hiç çalışmıyor; sabah mesajı
+# ve canlı takip bu yüzden kaçıyordu. Nöbetçi sürekli açık kalır, 5 dakikada bir kontrol eder ve
+# gerekirse diğer işleri kendisi başlatır (bkz. tools/nobetci.py). ~5,5 saatte bir kendini yeniler.
+# Aşağıdaki cron yalnızca zincir koparsa nöbetçiyi yeniden kurmak için. Public depoda ücretsizdir.
+on:
+  schedule:
+    - cron: "11 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: nobetci
+  cancel-in-progress: false
+
+jobs:
+  nobet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Nöbet
+        run: python3 tools/nobetci.py
