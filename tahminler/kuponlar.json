@@ -343,9 +343,17 @@
      "p": 0.6103,
      "odd": 1.36,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 1.36,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -367,7 +375,12 @@
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      0
+     ]
     },
     {
      "id": "401888219",
@@ -382,7 +395,12 @@
      "p": 0.6103,
      "odd": 1.36,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401874996",
@@ -399,9 +417,17 @@
      "notlar": [
       "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      5
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.88,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -423,7 +449,12 @@
      "notlar": [
       "📊 Amedspor Avrupa kupaları sırasında (4.) · Göztepe orta sırada, baskısız (10.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      0
+     ]
     },
     {
      "id": "401888219",
@@ -438,7 +469,12 @@
      "p": 0.6103,
      "odd": 1.36,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401875503",
@@ -455,7 +491,12 @@
      "notlar": [
       "📊 Telstar düşme hattında (16.) · Willem II düşme hattında (18.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      2,
+      0
+     ]
     },
     {
      "id": "401874996",
@@ -471,6 +512,173 @@
      "odd": 1.3,
      "notlar": [
       "📊 Lecce düşme hattının 2 puan üstünde (15.) · Inter zirve yarışında (2., lidere 5 puan)"
+     ],
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      5
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 4.35,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-19": [
+  {
+   "tur": "banko",
+   "oran": 1.32,
+   "p": 0.6697,
+   "legs": [
+    {
+     "id": "401875510",
+     "date_tr": "2026-12-19",
+     "time_tr": "23:00",
+     "div": "N1",
+     "home": "Utrecht",
+     "away": "Heerenveen",
+     "home_disp": "FC Utrecht",
+     "away_disp": "Heerenveen",
+     "sel": "ust",
+     "p": 0.6697,
+     "odd": 1.32,
+     "notlar": [
+      "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 2.37,
+   "p": 0.2929,
+   "legs": [
+    {
+     "id": "401882758",
+     "date_tr": "2026-12-19",
+     "time_tr": "16:00",
+     "div": "SP1",
+     "home": "Sevilla",
+     "away": "Santander",
+     "home_disp": "Sevilla",
+     "away_disp": "Racing Santander",
+     "sel": "ust",
+     "p": 0.6652,
+     "odd": 1.31,
+     "notlar": [
+      "📊 Sevilla Avrupa kupaları sırasında (5.) · Racing Santander Avrupa kupaları sırasında (10.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401884692",
+     "date_tr": "2026-12-19",
+     "time_tr": "17:30",
+     "div": "D1",
+     "home": "Elversberg",
+     "away": "Hamburg",
+     "home_disp": "SV Elversberg",
+     "away_disp": "Hamburg SV",
+     "sel": "ust",
+     "p": 0.6575,
+     "odd": 1.37,
+     "notlar": [
+      "📊 SV Elversberg Avrupa yarışında (8.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401875510",
+     "date_tr": "2026-12-19",
+     "time_tr": "23:00",
+     "div": "N1",
+     "home": "Utrecht",
+     "away": "Heerenveen",
+     "home_disp": "FC Utrecht",
+     "away_disp": "Heerenveen",
+     "sel": "ust",
+     "p": 0.6697,
+     "odd": 1.32,
+     "notlar": [
+      "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 3.29,
+   "p": 0.1859,
+   "legs": [
+    {
+     "id": "401882758",
+     "date_tr": "2026-12-19",
+     "time_tr": "16:00",
+     "div": "SP1",
+     "home": "Sevilla",
+     "away": "Santander",
+     "home_disp": "Sevilla",
+     "away_disp": "Racing Santander",
+     "sel": "ust",
+     "p": 0.6652,
+     "odd": 1.31,
+     "notlar": [
+      "📊 Sevilla Avrupa kupaları sırasında (5.) · Racing Santander Avrupa kupaları sırasında (10.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401884692",
+     "date_tr": "2026-12-19",
+     "time_tr": "17:30",
+     "div": "D1",
+     "home": "Elversberg",
+     "away": "Hamburg",
+     "home_disp": "SV Elversberg",
+     "away_disp": "Hamburg SV",
+     "sel": "ust",
+     "p": 0.6575,
+     "odd": 1.37,
+     "notlar": [
+      "📊 SV Elversberg Avrupa yarışında (8.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878740",
+     "date_tr": "2026-12-19",
+     "time_tr": "18:00",
+     "div": "E0",
+     "home": "Bournemouth",
+     "away": "Coventry",
+     "home_disp": "Bournemouth",
+     "away_disp": "Coventry City",
+     "sel": "ust",
+     "p": 0.6347,
+     "odd": 1.39,
+     "notlar": [
+      "🔋 Bournemouth 3 gün önce kupada deplasmanda oynadı; Coventry City 6 gündür dinleniyor"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401875510",
+     "date_tr": "2026-12-19",
+     "time_tr": "23:00",
+     "div": "N1",
+     "home": "Utrecht",
+     "away": "Heerenveen",
+     "home_disp": "FC Utrecht",
+     "away_disp": "Heerenveen",
+     "sel": "ust",
+     "p": 0.6697,
+     "odd": 1.32,
+     "notlar": [
+      "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
      ],
      "tek": true
     }
