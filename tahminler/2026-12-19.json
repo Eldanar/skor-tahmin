@@ -3599,7 +3599,10 @@
   },
   "low_data": false,
   "espn_id": "401874813",
-  "result": null,
+  "result": [
+   0,
+   3
+  ],
   "tip": {
    "sel": "1",
    "p": 0.4592,
@@ -3647,8 +3650,49 @@
      1.21,
      1.8
     ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     2
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 8,
+      "sot": 3,
+      "poss": 59.8,
+      "corners": 6
+     },
+     "away": {
+      "shots": 11,
+      "sot": 5,
+      "poss": 40.2,
+      "corners": 1
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.36,
+     1.56
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     2
+    ],
+    "prob": 0.289,
+    "hit": true
    }
-  ]
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "N1",
@@ -3694,7 +3738,10 @@
   },
   "low_data": false,
   "espn_id": "401875510",
-  "result": null,
+  "result": [
+   0,
+   0
+  ],
   "tip": {
    "sel": "2",
    "p": 0.443,
@@ -3714,7 +3761,83 @@
    ]
   },
   "kontrol": true,
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 2,
+      "sot": 0,
+      "poss": 46.0,
+      "corners": 0
+     },
+     "away": {
+      "shots": 9,
+      "sot": 4,
+      "poss": 54.0,
+      "corners": 4
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     1.13,
+     2.09
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.687,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 48.6,
+      "corners": 1
+     },
+     "away": {
+      "shots": 15,
+      "sot": 5,
+      "poss": 51.4,
+      "corners": 6
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     1.14,
+     1.96
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     0
+    ],
+    "prob": 0.356,
+    "hit": false
+   }
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "SP1",
@@ -3760,7 +3883,10 @@
   },
   "low_data": false,
   "espn_id": "401882762",
-  "result": null,
+  "result": [
+   3,
+   0
+  ],
   "tip": null,
   "analiz": {
    "notlar": [
@@ -3776,7 +3902,77 @@
    ]
   },
   "kontrol": true,
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     2,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 15,
+      "sot": 6,
+      "poss": 64.6,
+      "corners": 5
+     },
+     "away": {
+      "shots": 6,
+      "sot": 1,
+      "poss": 35.4,
+      "corners": 3
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     3.43,
+     0.93
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     3,
+     0
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 17,
+      "sot": 7,
+      "poss": 61.5,
+      "corners": 5
+     },
+     "away": {
+      "shots": 7,
+      "sot": 2,
+      "poss": 38.5,
+      "corners": 3
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     3.13,
+     0.96
+    ],
+    "kind": [
+     "next",
+     "1",
+     3,
+     0
+    ],
+    "prob": 0.386,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "fra.coupe_de_france",
@@ -3820,7 +4016,10 @@
   },
   "low_data": false,
   "espn_id": "401937577",
-  "result": null,
+  "result": [
+   0,
+   6
+  ],
   "tip": null,
   "analiz": {
    "notlar": [],
@@ -3834,7 +4033,83 @@
    ]
   },
   "kontrol": true,
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     2
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 1,
+      "sot": 0,
+      "poss": 25.1,
+      "corners": 1
+     },
+     "away": {
+      "shots": 13,
+      "sot": 4,
+      "poss": 74.9,
+      "corners": 4
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     0.71,
+     4.65
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.681,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     3
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 0,
+      "poss": 27.8,
+      "corners": 1
+     },
+     "away": {
+      "shots": 20,
+      "sot": 7,
+      "poss": 72.2,
+      "corners": 5
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     0.61,
+     4.5
+    ],
+    "kind": [
+     "next",
+     "2",
+     0,
+     3
+    ],
+    "prob": 0.655,
+    "hit": true
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  },
  {
   "div": "P1",
@@ -3880,7 +4155,10 @@
   },
   "low_data": false,
   "espn_id": "401885364",
-  "result": null,
+  "result": [
+   1,
+   1
+  ],
   "tip": {
    "sel": "1",
    "p": 0.5109,
@@ -3900,6 +4178,76 @@
    ]
   },
   "kontrol": true,
-  "canli": []
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     1
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 12,
+      "sot": 3,
+      "poss": 69.4,
+      "corners": 6
+     },
+     "away": {
+      "shots": 4,
+      "sot": 2,
+      "poss": 30.6,
+      "corners": 0
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.62,
+     1.0
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     1
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 18,
+      "sot": 4,
+      "poss": 70.8,
+      "corners": 7
+     },
+     "away": {
+      "shots": 9,
+      "sot": 4,
+      "poss": 29.2,
+      "corners": 3
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.56,
+     1.17
+    ],
+    "kind": [
+     "next",
+     "1",
+     1,
+     1
+    ],
+    "prob": 0.295,
+    "hit": false
+   }
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": false,
+  "bitti": true
  }
 ]
