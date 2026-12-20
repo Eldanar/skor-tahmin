@@ -8,13 +8,27 @@ import requests
 LIMIT = 3900  # Telegram sınırı 4096 karakter
 
 
+def _pieces(text: str):
+    """Metni sınırı aşmayan parçalara böler: önce boş satırdan, sığmazsa satır satır, en son zorla."""
+    for block in text.split("\n\n"):
+        if len(block) <= LIMIT:
+            yield block, "\n\n"
+            continue
+        for i, line in enumerate(block.split("\n")):
+            sep = "\n\n" if i == 0 else "\n"
+            while len(line) > LIMIT:
+                yield line[:LIMIT], sep
+                line, sep = line[LIMIT:], ""
+            yield line, sep
+
+
 def _chunks(text: str):
     buf = ""
-    for block in text.split("\n\n"):
-        if len(buf) + len(block) + 2 > LIMIT and buf:
+    for piece, sep in _pieces(text):
+        if buf and len(buf) + len(sep) + len(piece) > LIMIT:
             yield buf
             buf = ""
-        buf = f"{buf}\n\n{block}" if buf else block
+        buf = f"{buf}{sep}{piece}" if buf else piece
     if buf:
         yield buf
 

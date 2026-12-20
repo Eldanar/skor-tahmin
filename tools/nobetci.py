@@ -18,7 +18,7 @@ ARALIK_SN = 300
 GUNLUK_SAAT = dt.time(8, 15)
 CANLI_ARALIK_DK = 28
 GUNLUK_TEKRAR_DK = 25
-GUNLUK_EN_FAZLA = 4  # aynı gün en fazla bu kadar deneme
+GUNLUK_EN_FAZLA = 3  # aynı gün en fazla bu kadar başarısız denemeden sonra durur (mesaj yağmuru olmasın)
 
 
 def gh(*args: str) -> str:
@@ -41,6 +41,17 @@ def yas_dk(run: dict | None, now: dt.datetime) -> float:
     return (now - t).total_seconds() / 60
 
 
+def bugun_hata(wf: str, bugun: str) -> int:
+    """Bugün (TR) başarısız biten çalıştırma sayısı; nöbetçi yeniden başlasa da sayım kaybolmaz."""
+    out = json.loads(gh("run", "list", "--workflow", wf, "-L", "40", "--json", "conclusion,createdAt"))
+    n = 0
+    for r in out:
+        t = dt.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")).astimezone(TR)
+        if t.date().isoformat() == bugun and r["conclusion"] == "failure":
+            n += 1
+    return n
+
+
 def gonderim() -> dict:
     try:
         return json.loads(gh("api", "-H", "Accept: application/vnd.github.raw",
@@ -61,11 +72,15 @@ def tur(state: dict) -> None:
     # 1) Sabah mesajı (karne + günün tahminleri)
     if GUNLUK_SAAT <= tr.time() <= dt.time(23, 0) and gonderim().get("gunluk") != bugun:
         run = son_calisma("gunluk.yml")
-        deneme = state.setdefault(bugun, 0)
-        if not aktif(run) and yas_dk(run, now) >= GUNLUK_TEKRAR_DK and deneme < GUNLUK_EN_FAZLA:
-            gh("workflow", "run", "gunluk.yml", "--ref", "main", "-f", "zorla=false")
-            state[bugun] = deneme + 1
-            print(f"{tr:%H:%M} sabah mesajı gitmemiş: Günlük tahmin ve karne başlatıldı ({deneme + 1}. deneme)")
+        if not aktif(run) and yas_dk(run, now) >= GUNLUK_TEKRAR_DK:
+            hata = bugun_hata("gunluk.yml", bugun)
+            if hata >= GUNLUK_EN_FAZLA:
+                if not state.get(bugun):
+                    print(f"{tr:%H:%M} sabah işi bugün {hata} kez hata verdi; elle bakılana kadar denenmiyor")
+                    state[bugun] = True
+            else:
+                gh("workflow", "run", "gunluk.yml", "--ref", "main", "-f", "zorla=false")
+                print(f"{tr:%H:%M} sabah mesajı gitmemiş: Günlük tahmin ve karne başlatıldı")
     # 2) Canlı takip (komut cevapları + canlı maçlar)
     if canli_saati(tr.time()):
         run = son_calisma("canli.yml")

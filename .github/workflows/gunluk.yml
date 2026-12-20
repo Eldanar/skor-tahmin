@@ -59,6 +59,7 @@ jobs:
           restore-keys: veri-
 
       - name: Karne (sonuçlanan maçlar + haftalık özet)
+        continue-on-error: true   # karne takılsa bile günün tahminleri yine gönderilsin
         run: python tahmin.py karne --gonder
 
       - name: Günün tahminleri
@@ -69,5 +70,6 @@ jobs:
         run: python tahmin.py gunluk --gonder $ZORLA --min-guven "$MIN_GUVEN" ${TARIH:+--tarih "$TARIH"}
 
       - name: Tahmin kayıtlarını depoya işle
+        if: always()
         run: |
           bash tools/kaydet.sh "Tahminler ve karne: $(TZ=Europe/Istanbul date +%F)"
