@@ -547,9 +547,17 @@
      "notlar": [
       "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 1.32,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -571,7 +579,12 @@
      "notlar": [
       "📊 Sevilla Avrupa kupaları sırasında (5.) · Racing Santander Avrupa kupaları sırasında (10.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      4,
+      0
+     ]
     },
     {
      "id": "401884692",
@@ -588,7 +601,12 @@
      "notlar": [
       "📊 SV Elversberg Avrupa yarışında (8.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401875510",
@@ -605,9 +623,17 @@
      "notlar": [
       "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.37,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -629,7 +655,12 @@
      "notlar": [
       "📊 Sevilla Avrupa kupaları sırasında (5.) · Racing Santander Avrupa kupaları sırasında (10.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      4,
+      0
+     ]
     },
     {
      "id": "401884692",
@@ -646,7 +677,12 @@
      "notlar": [
       "📊 SV Elversberg Avrupa yarışında (8.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401878740",
@@ -663,7 +699,12 @@
      "notlar": [
       "🔋 Bournemouth 3 gün önce kupada deplasmanda oynadı; Coventry City 6 gündür dinleniyor"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401875510",
@@ -680,9 +721,17 @@
      "notlar": [
       "📊 Heerenveen zirve yarışında (3., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 3.29,
+   "raporlandi": true
   }
  ],
  "2026-12-20": [
@@ -771,26 +820,9 @@
   },
   {
    "tur": "yuksek",
-   "oran": 4.3,
-   "p": 0.1462,
+   "oran": 4.36,
+   "p": 0.1365,
    "legs": [
-    {
-     "id": "401879204",
-     "date_tr": "2026-12-20",
-     "time_tr": "19:30",
-     "div": "E0",
-     "home": "Arsenal",
-     "away": "Man United",
-     "home_disp": "Arsenal",
-     "away_disp": "Manchester United",
-     "sel": "ust",
-     "p": 0.5963,
-     "odd": 1.3,
-     "notlar": [
-      "📊 Arsenal lider · Manchester United düşme hattında (19.)"
-     ],
-     "tek": true
-    },
     {
      "id": "401882761",
      "date_tr": "2026-12-20",
@@ -823,6 +855,24 @@
      "odd": 1.44,
      "notlar": [
       "📊 Schalke 04 düşme hattında (16.) · Borussia Mönchengladbach düşme hattında (18.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401874777",
+     "date_tr": "2026-12-20",
+     "time_tr": "22:45",
+     "div": "I1",
+     "home": "Atalanta",
+     "away": "Napoli",
+     "home_disp": "Atalanta",
+     "away_disp": "Napoli",
+     "sel": "ust",
+     "p": 0.5566,
+     "odd": 1.32,
+     "notlar": [
+      "🔋 Atalanta 3 gün önce Avrupa'da evinde oynadı; Napoli 4 gündür dinleniyor",
+      "📊 Napoli orta sırada, baskısız (10.)"
      ],
      "tek": true
     },
