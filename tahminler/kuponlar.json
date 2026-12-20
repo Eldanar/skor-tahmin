@@ -684,5 +684,166 @@
     }
    ]
   }
+ ],
+ "2026-12-20": [
+  {
+   "tur": "banko",
+   "oran": 1.53,
+   "p": 0.662,
+   "legs": [
+    {
+     "id": "401885359",
+     "date_tr": "2026-12-20",
+     "time_tr": "23:30",
+     "div": "P1",
+     "home": "Santa Clara",
+     "away": "Guimaraes",
+     "home_disp": "Santa Clara",
+     "away_disp": "Vitória Guimarães",
+     "sel": "alt",
+     "p": 0.662,
+     "odd": 1.53,
+     "notlar": [
+      "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 3.3,
+   "p": 0.2452,
+   "legs": [
+    {
+     "id": "401882761",
+     "date_tr": "2026-12-20",
+     "time_tr": "20:30",
+     "div": "SP1",
+     "home": "Getafe",
+     "away": "Levante",
+     "home_disp": "Getafe",
+     "away_disp": "Levante",
+     "sel": "alt",
+     "p": 0.6149,
+     "odd": 1.5,
+     "notlar": [
+      "🔋 Getafe 3 gün önce Avrupa'da deplasmanda oynadı; Levante 8 gündür dinleniyor",
+      "📊 Getafe düşme hattında (18.) · Levante düşme hattıyla puanı eşit (17.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401884693",
+     "date_tr": "2026-12-20",
+     "time_tr": "21:30",
+     "div": "D1",
+     "home": "Schalke 04",
+     "away": "M'gladbach",
+     "home_disp": "Schalke 04",
+     "away_disp": "Borussia Mönchengladbach",
+     "sel": "ust",
+     "p": 0.6023,
+     "odd": 1.44,
+     "notlar": [
+      "📊 Schalke 04 düşme hattında (16.) · Borussia Mönchengladbach düşme hattında (18.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401885359",
+     "date_tr": "2026-12-20",
+     "time_tr": "23:30",
+     "div": "P1",
+     "home": "Santa Clara",
+     "away": "Guimaraes",
+     "home_disp": "Santa Clara",
+     "away_disp": "Vitória Guimarães",
+     "sel": "alt",
+     "p": 0.662,
+     "odd": 1.53,
+     "notlar": [
+      "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 4.3,
+   "p": 0.1462,
+   "legs": [
+    {
+     "id": "401879204",
+     "date_tr": "2026-12-20",
+     "time_tr": "19:30",
+     "div": "E0",
+     "home": "Arsenal",
+     "away": "Man United",
+     "home_disp": "Arsenal",
+     "away_disp": "Manchester United",
+     "sel": "ust",
+     "p": 0.5963,
+     "odd": 1.3,
+     "notlar": [
+      "📊 Arsenal lider · Manchester United düşme hattında (19.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401882761",
+     "date_tr": "2026-12-20",
+     "time_tr": "20:30",
+     "div": "SP1",
+     "home": "Getafe",
+     "away": "Levante",
+     "home_disp": "Getafe",
+     "away_disp": "Levante",
+     "sel": "alt",
+     "p": 0.6149,
+     "odd": 1.5,
+     "notlar": [
+      "🔋 Getafe 3 gün önce Avrupa'da deplasmanda oynadı; Levante 8 gündür dinleniyor",
+      "📊 Getafe düşme hattında (18.) · Levante düşme hattıyla puanı eşit (17.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401884693",
+     "date_tr": "2026-12-20",
+     "time_tr": "21:30",
+     "div": "D1",
+     "home": "Schalke 04",
+     "away": "M'gladbach",
+     "home_disp": "Schalke 04",
+     "away_disp": "Borussia Mönchengladbach",
+     "sel": "ust",
+     "p": 0.6023,
+     "odd": 1.44,
+     "notlar": [
+      "📊 Schalke 04 düşme hattında (16.) · Borussia Mönchengladbach düşme hattında (18.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401885359",
+     "date_tr": "2026-12-20",
+     "time_tr": "23:30",
+     "div": "P1",
+     "home": "Santa Clara",
+     "away": "Guimaraes",
+     "home_disp": "Santa Clara",
+     "away_disp": "Vitória Guimarães",
+     "sel": "alt",
+     "p": 0.662,
+     "odd": 1.53,
+     "notlar": [
+      "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    }
+   ]
+  }
  ]
 }
