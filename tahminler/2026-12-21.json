@@ -1,0 +1,316 @@
+[
+ {
+  "div": "T1",
+  "slug": "tur.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-21",
+  "date_tr": "2026-12-21",
+  "time_tr": "20:00",
+  "home": "Trabzonspor",
+  "away": "Kocaelispor",
+  "home_disp": "Trabzonspor",
+  "away_disp": "Kocaelispor",
+  "score": [
+   1,
+   0
+  ],
+  "pick": "1",
+  "tier": "orta",
+  "p": [
+   0.5873,
+   0.2266,
+   0.1861
+  ],
+  "over25": 0.4788,
+  "btts": 0.4829,
+  "xg": [
+   1.57,
+   0.97
+  ],
+  "odds": [
+   1.44,
+   4.49,
+   5.89
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.44,
+   "X": 4.49,
+   "2": 5.89,
+   "ust": 1.56,
+   "alt": 2.29
+  },
+  "low_data": false,
+  "espn_id": "401888220",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.5873,
+   "odd": 1.34
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Trabzonspor zirve yarışında (3., lidere 5 puan)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    4,
+    8
+   ]
+  }
+ },
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-21",
+  "date_tr": "2026-12-21",
+  "time_tr": "21:45",
+  "home": "Rio Ave",
+  "away": "Benfica",
+  "home_disp": "Rio Ave",
+  "away_disp": "Benfica",
+  "score": [
+   0,
+   2
+  ],
+  "pick": "2",
+  "tier": "yüksek",
+  "p": [
+   0.0901,
+   0.1285,
+   0.7814
+  ],
+  "over25": 0.6701,
+  "btts": 0.5389,
+  "xg": [
+   0.95,
+   2.4
+  ],
+  "odds": [
+   15.88,
+   8.74,
+   1.11
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 15.88,
+   "X": 8.74,
+   "2": 1.11,
+   "ust": 1.25,
+   "alt": 3.62
+  },
+  "low_data": false,
+  "espn_id": "401885360",
+  "result": null,
+  "tip": null,
+  "analiz": {
+   "notlar": [
+    "📊 Rio Ave düşme hattının 1 puan üstünde (15.) · Benfica zirve yarışında (2., lidere 3 puan)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    null,
+    4
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-21",
+  "date_tr": "2026-12-21",
+  "time_tr": "23:00",
+  "home": "Chelsea",
+  "away": "Aston Villa",
+  "home_disp": "Chelsea",
+  "away_disp": "Aston Villa",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4698,
+   0.245,
+   0.2851
+  ],
+  "over25": 0.6621,
+  "btts": 0.6736,
+  "xg": [
+   1.9,
+   1.51
+  ],
+  "odds": [
+   1.97,
+   3.78,
+   3.4
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.97,
+   "X": 3.78,
+   "2": 3.4,
+   "ust": 1.53,
+   "alt": 2.38
+  },
+  "low_data": false,
+  "espn_id": "401879202",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4698,
+   "odd": 1.8
+  },
+  "analiz": {
+   "notlar": [],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    null,
+    8
+   ]
+  }
+ },
+ {
+  "div": "SP1",
+  "slug": "esp.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-21",
+  "date_tr": "2026-12-21",
+  "time_tr": "23:00",
+  "home": "Ath Bilbao",
+  "away": "Betis",
+  "home_disp": "Athletic Bilbao",
+  "away_disp": "Real Betis",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4763,
+   0.2536,
+   0.27
+  ],
+  "over25": 0.5755,
+  "btts": 0.601,
+  "xg": [
+   1.68,
+   1.31
+  ],
+  "odds": [
+   1.91,
+   3.72,
+   3.65
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.91,
+   "X": 3.72,
+   "2": 3.65,
+   "ust": 1.67,
+   "alt": 2.12
+  },
+  "low_data": false,
+  "espn_id": "401882765",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4763,
+   "odd": 1.74
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Athletic Bilbao Avrupa yarışında (8.) · Real Betis Avrupa kupaları sırasında (4.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    4,
+    6
+   ]
+  }
+ },
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-21",
+  "date_tr": "2026-12-21",
+  "time_tr": "23:45",
+  "home": "Famalicao",
+  "away": "Porto",
+  "home_disp": "FC Famalicao",
+  "away_disp": "FC Porto",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "orta",
+  "p": [
+   0.1813,
+   0.2226,
+   0.596
+  ],
+  "over25": 0.4628,
+  "btts": 0.467,
+  "xg": [
+   0.95,
+   1.54
+  ],
+  "odds": [
+   6.6,
+   4.37,
+   1.43
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 6.6,
+   "X": 4.37,
+   "2": 1.43,
+   "ust": 1.77,
+   "alt": 1.96
+  },
+  "low_data": false,
+  "espn_id": "401885362",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.596,
+   "odd": 1.32
+  },
+  "analiz": {
+   "notlar": [
+    "📊 FC Porto lider"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    8,
+    4
+   ]
+  }
+ }
+]

@@ -135,7 +135,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "SP1",
@@ -282,7 +283,8 @@
   "hit_score": true,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "P1",
@@ -427,7 +429,8 @@
   "hit_score": false,
   "hit_ou": false,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "D1",
@@ -572,7 +575,8 @@
   "hit_score": true,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "N1",
@@ -713,7 +717,8 @@
   "hit_score": false,
   "hit_ou": false,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "I1",
@@ -859,7 +864,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": true,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "SP1",
@@ -1000,7 +1006,8 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  },
  {
   "div": "P1",
@@ -1145,6 +1152,7 @@
   "hit_score": false,
   "hit_ou": true,
   "hit_btts": false,
-  "bitti": true
+  "bitti": true,
+  "raporlandi": true
  }
 ]

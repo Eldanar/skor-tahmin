@@ -755,9 +755,17 @@
      "notlar": [
       "📊 Santa Clara Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      1
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.53,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -780,7 +788,12 @@
       "🔋 Getafe 3 gün önce Avrupa'da deplasmanda oynadı; Levante 8 gündür dinleniyor",
       "📊 Getafe düşme hattında (18.) · Levante düşme hattıyla puanı eşit (17.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      0
+     ]
     },
     {
      "id": "401884693",
@@ -797,7 +810,12 @@
      "notlar": [
       "📊 Schalke 04 düşme hattında (16.) · Borussia Mönchengladbach düşme hattında (18.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      1
+     ]
     },
     {
      "id": "401885359",
@@ -814,9 +832,17 @@
      "notlar": [
       "📊 Santa Clara Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      1
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 3.3,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -839,7 +865,12 @@
       "🔋 Getafe 3 gün önce Avrupa'da deplasmanda oynadı; Levante 8 gündür dinleniyor",
       "📊 Getafe düşme hattında (18.) · Levante düşme hattıyla puanı eşit (17.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      0
+     ]
     },
     {
      "id": "401884693",
@@ -856,7 +887,12 @@
      "notlar": [
       "📊 Schalke 04 düşme hattında (16.) · Borussia Mönchengladbach düşme hattında (18.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      1
+     ]
     },
     {
      "id": "401874777",
@@ -874,7 +910,12 @@
       "🔋 Atalanta 3 gün önce Avrupa'da evinde oynadı; Napoli 4 gündür dinleniyor",
       "📊 Napoli orta sırada, baskısız (10.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      2
+     ]
     },
     {
      "id": "401885359",
@@ -890,6 +931,167 @@
      "odd": 1.53,
      "notlar": [
       "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      1
+     ]
+    }
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 4.36,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-21": [
+  {
+   "tur": "banko",
+   "oran": 1.4,
+   "p": 0.6621,
+   "legs": [
+    {
+     "id": "401879202",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Chelsea",
+     "away": "Aston Villa",
+     "home_disp": "Chelsea",
+     "away_disp": "Aston Villa",
+     "sel": "ust",
+     "p": 0.6621,
+     "odd": 1.4,
+     "notlar": [],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 2.48,
+   "p": 0.2318,
+   "legs": [
+    {
+     "id": "401888220",
+     "date_tr": "2026-12-21",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Trabzonspor",
+     "away": "Kocaelispor",
+     "home_disp": "Trabzonspor",
+     "away_disp": "Kocaelispor",
+     "sel": "1",
+     "p": 0.5873,
+     "odd": 1.34,
+     "notlar": [
+      "📊 Trabzonspor zirve yarışında (3., lidere 5 puan)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879202",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Chelsea",
+     "away": "Aston Villa",
+     "home_disp": "Chelsea",
+     "away_disp": "Aston Villa",
+     "sel": "ust",
+     "p": 0.6621,
+     "odd": 1.4,
+     "notlar": [],
+     "tek": true
+    },
+    {
+     "id": "401885362",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:45",
+     "div": "P1",
+     "home": "Famalicao",
+     "away": "Porto",
+     "home_disp": "FC Famalicao",
+     "away_disp": "FC Porto",
+     "sel": "2",
+     "p": 0.596,
+     "odd": 1.32,
+     "notlar": [
+      "📊 FC Porto lider"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 3.79,
+   "p": 0.1334,
+   "legs": [
+    {
+     "id": "401888220",
+     "date_tr": "2026-12-21",
+     "time_tr": "20:00",
+     "div": "T1",
+     "home": "Trabzonspor",
+     "away": "Kocaelispor",
+     "home_disp": "Trabzonspor",
+     "away_disp": "Kocaelispor",
+     "sel": "1",
+     "p": 0.5873,
+     "odd": 1.34,
+     "notlar": [
+      "📊 Trabzonspor zirve yarışında (3., lidere 5 puan)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401882765",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:00",
+     "div": "SP1",
+     "home": "Ath Bilbao",
+     "away": "Betis",
+     "home_disp": "Athletic Bilbao",
+     "away_disp": "Real Betis",
+     "sel": "ust",
+     "p": 0.5755,
+     "odd": 1.53,
+     "notlar": [
+      "📊 Athletic Bilbao Avrupa yarışında (8.) · Real Betis Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879202",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Chelsea",
+     "away": "Aston Villa",
+     "home_disp": "Chelsea",
+     "away_disp": "Aston Villa",
+     "sel": "ust",
+     "p": 0.6621,
+     "odd": 1.4,
+     "notlar": [],
+     "tek": true
+    },
+    {
+     "id": "401885362",
+     "date_tr": "2026-12-21",
+     "time_tr": "23:45",
+     "div": "P1",
+     "home": "Famalicao",
+     "away": "Porto",
+     "home_disp": "FC Famalicao",
+     "away_disp": "FC Porto",
+     "sel": "2",
+     "p": 0.596,
+     "odd": 1.32,
+     "notlar": [
+      "📊 FC Porto lider"
      ],
      "tek": true
     }
