@@ -1150,8 +1150,8 @@
  "2026-12-22": [
   {
    "tur": "banko",
-   "oran": 1.51,
-   "p": 0.5468,
+   "oran": 1.32,
+   "p": 0.6113,
    "legs": [
     {
      "id": "401885363",
@@ -1162,9 +1162,9 @@
      "away": "Academico Viseu",
      "home_disp": "Braga",
      "away_disp": "Académico de Viseu",
-     "sel": "ust",
-     "p": 0.5468,
-     "odd": 1.51,
+     "sel": "1",
+     "p": 0.6113,
+     "odd": 1.32,
      "notlar": [],
      "tek": true
     }
