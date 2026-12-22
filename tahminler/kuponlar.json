@@ -964,9 +964,17 @@
      "p": 0.6621,
      "odd": 1.4,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      2
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 1.4,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -988,7 +996,12 @@
      "notlar": [
       "📊 Trabzonspor zirve yarışında (3., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      1
+     ]
     },
     {
      "id": "401879202",
@@ -1003,7 +1016,12 @@
      "p": 0.6621,
      "odd": 1.4,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      2
+     ]
     },
     {
      "id": "401885362",
@@ -1020,9 +1038,17 @@
      "notlar": [
       "📊 FC Porto lider"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      4
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.48,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -1044,7 +1070,12 @@
      "notlar": [
       "📊 Trabzonspor zirve yarışında (3., lidere 5 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      1
+     ]
     },
     {
      "id": "401882765",
@@ -1061,7 +1092,12 @@
      "notlar": [
       "📊 Athletic Bilbao Avrupa yarışında (8.) · Real Betis Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      1
+     ]
     },
     {
      "id": "401879202",
@@ -1076,7 +1112,12 @@
      "p": 0.6621,
      "odd": 1.4,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      2
+     ]
     },
     {
      "id": "401885362",
@@ -1093,6 +1134,38 @@
      "notlar": [
       "📊 FC Porto lider"
      ],
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      4
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 3.79,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-22": [
+  {
+   "tur": "banko",
+   "oran": 1.51,
+   "p": 0.5468,
+   "legs": [
+    {
+     "id": "401885363",
+     "date_tr": "2026-12-22",
+     "time_tr": "21:45",
+     "div": "P1",
+     "home": "Sp Braga",
+     "away": "Academico Viseu",
+     "home_disp": "Braga",
+     "away_disp": "Académico de Viseu",
+     "sel": "ust",
+     "p": 0.5468,
+     "odd": 1.51,
+     "notlar": [],
      "tek": true
     }
    ]

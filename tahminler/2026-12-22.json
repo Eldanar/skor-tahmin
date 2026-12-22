@@ -1,0 +1,124 @@
+[
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-22",
+  "date_tr": "2026-12-22",
+  "time_tr": "21:45",
+  "home": "Sp Braga",
+  "away": "Academico Viseu",
+  "home_disp": "Braga",
+  "away_disp": "Académico de Viseu",
+  "score": [
+   1,
+   0
+  ],
+  "pick": "1",
+  "tier": "orta",
+  "p": [
+   0.6248,
+   0.2098,
+   0.1654
+  ],
+  "over25": 0.5468,
+  "btts": 0.5284,
+  "xg": [
+   1.8,
+   1.04
+  ],
+  "odds": [
+   1.49,
+   4.96,
+   7.82
+  ],
+  "odds_src": "oddsapi:20",
+  "bahis": {
+   "1": 1.38,
+   "X": 4.6,
+   "2": 7.27,
+   "ust": 1.64,
+   "alt": 2.13
+  },
+  "low_data": false,
+  "espn_id": "401885363",
+  "result": null,
+  "tip": {
+   "sel": "ust",
+   "p": 0.5468,
+   "odd": 1.51
+  },
+  "analiz": {
+   "notlar": [],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    5,
+    null
+   ]
+  }
+ },
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-22",
+  "date_tr": "2026-12-22",
+  "time_tr": "23:45",
+  "home": "Sp Lisbon",
+  "away": "Estoril",
+  "home_disp": "Sporting CP",
+  "away_disp": "Estoril",
+  "score": [
+   2,
+   0
+  ],
+  "pick": "1",
+  "tier": "yüksek",
+  "p": [
+   0.7688,
+   0.1382,
+   0.093
+  ],
+  "over25": 0.6765,
+  "btts": 0.5426,
+  "xg": [
+   2.5,
+   0.93
+  ],
+  "odds": [
+   1.25,
+   8.01,
+   13.63
+  ],
+  "odds_src": "oddsapi:19",
+  "bahis": {
+   "1": 1.16,
+   "X": 7.51,
+   "2": 12.9,
+   "ust": 1.35,
+   "alt": 3.05
+  },
+  "low_data": false,
+  "espn_id": "401885358",
+  "result": null,
+  "tip": null,
+  "analiz": {
+   "notlar": [
+    "📊 Sporting CP Avrupa kupaları sırasında (3.) · Estoril düşme hattında (18.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    6,
+    null
+   ]
+  }
+ }
+]
