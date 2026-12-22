@@ -18,36 +18,39 @@
   "pick": "1",
   "tier": "orta",
   "p": [
-   0.6248,
-   0.2098,
-   0.1654
+   0.6113,
+   0.2133,
+   0.1754
   ],
-  "over25": 0.5468,
-  "btts": 0.5284,
+  "over25": 0.5449,
+  "btts": 0.5298,
   "xg": [
    1.8,
    1.04
   ],
   "odds": [
-   1.49,
-   4.96,
-   7.82
+   1.44,
+   4.5,
+   6.46
   ],
-  "odds_src": "oddsapi:20",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 1.38,
-   "X": 4.6,
-   "2": 7.27,
-   "ust": 1.64,
-   "alt": 2.13
+   "1": 1.44,
+   "X": 4.5,
+   "2": 6.46,
+   "ust": 1.61,
+   "alt": 2.22
   },
   "low_data": false,
   "espn_id": "401885363",
-  "result": null,
+  "result": [
+   3,
+   2
+  ],
   "tip": {
-   "sel": "ust",
-   "p": 0.5468,
-   "odd": 1.51
+   "sel": "1",
+   "p": 0.6113,
+   "odd": 1.32
   },
   "analiz": {
    "notlar": [],
@@ -59,7 +62,98 @@
     5,
     null
    ]
-  }
+  },
+  "kontrol": true,
+  "ilk": {
+   "pick": "1",
+   "p": [
+    0.6248,
+    0.2098,
+    0.1654
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "tier": "orta"
+  },
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     0
+    ],
+    "market": "KG Yok",
+    "stats": {
+     "home": {
+      "shots": 10,
+      "sot": 4,
+      "poss": 62.7,
+      "corners": 7
+     },
+     "away": {
+      "shots": 2,
+      "sot": 0,
+      "poss": 37.3,
+      "corners": 0
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     2.01,
+     0.76
+    ],
+    "kind": [
+     "btts",
+     false
+    ],
+    "prob": 0.662,
+    "hit": false
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     0
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 16,
+      "sot": 6,
+      "poss": 59.4,
+      "corners": 10
+     },
+     "away": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 40.6,
+      "corners": 1
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     2.05,
+     0.81
+    ],
+    "kind": [
+     "next",
+     "1",
+     1,
+     0
+    ],
+    "prob": 0.382,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "P1",
@@ -80,32 +174,35 @@
   "pick": "1",
   "tier": "yüksek",
   "p": [
-   0.7688,
-   0.1382,
-   0.093
+   0.7657,
+   0.1403,
+   0.094
   ],
-  "over25": 0.6765,
-  "btts": 0.5426,
+  "over25": 0.6756,
+  "btts": 0.5433,
   "xg": [
    2.5,
    0.93
   ],
   "odds": [
-   1.25,
-   8.01,
-   13.63
+   1.17,
+   7.26,
+   12.41
   ],
-  "odds_src": "oddsapi:19",
+  "odds_src": "football-data",
   "bahis": {
-   "1": 1.16,
-   "X": 7.51,
-   "2": 12.9,
-   "ust": 1.35,
-   "alt": 3.05
+   "1": 1.17,
+   "X": 7.26,
+   "2": 12.41,
+   "ust": 1.34,
+   "alt": 3.09
   },
   "low_data": false,
   "espn_id": "401885358",
-  "result": null,
+  "result": [
+   3,
+   1
+  ],
   "tip": null,
   "analiz": {
    "notlar": [
@@ -119,6 +216,84 @@
     6,
     null
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     1
+    ],
+    "market": "KG Var",
+    "stats": {
+     "home": {
+      "shots": 5,
+      "sot": 1,
+      "poss": 77.7,
+      "corners": 4
+     },
+     "away": {
+      "shots": 5,
+      "sot": 3,
+      "poss": 22.3,
+      "corners": 2
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     1.99,
+     1.2
+    ],
+    "kind": [
+     "btts",
+     true
+    ],
+    "prob": 0.662,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     2,
+     1
+    ],
+    "market": "Sıradaki gol: ev sahibi",
+    "stats": {
+     "home": {
+      "shots": 11,
+      "sot": 6,
+      "poss": 71.9,
+      "corners": 6
+     },
+     "away": {
+      "shots": 6,
+      "sot": 3,
+      "poss": 28.1,
+      "corners": 4
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     2.49,
+     1.04
+    ],
+    "kind": [
+     "next",
+     "1",
+     2,
+     1
+    ],
+    "prob": 0.43,
+    "hit": true
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": false,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  }
 ]
