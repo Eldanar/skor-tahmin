@@ -1166,9 +1166,17 @@
      "p": 0.6113,
      "odd": 1.32,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      2
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.32,
+   "raporlandi": true
   }
  ]
 }
