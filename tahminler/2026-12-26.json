@@ -1,0 +1,450 @@
+[
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "15:30",
+  "home": "Aston Villa",
+  "away": "Leeds",
+  "home_disp": "Aston Villa",
+  "away_disp": "Leeds",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.431,
+   0.2758,
+   0.2932
+  ],
+  "over25": 0.5029,
+  "btts": 0.5502,
+  "xg": [
+   1.48,
+   1.19
+  ],
+  "odds": [
+   2.16,
+   3.45,
+   3.2
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 2.16,
+   "X": 3.45,
+   "2": 3.2,
+   "ust": 1.82,
+   "alt": 1.91
+  },
+  "low_data": false,
+  "espn_id": "401878737",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.431,
+   "odd": 1.97
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Aston Villa Avrupa sırasına 2 puan uzakta (7.) · Leeds Avrupa kupaları sırasında (5.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    5,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "18:00",
+  "home": "Everton",
+  "away": "Sunderland",
+  "home_disp": "Everton",
+  "away_disp": "Sunderland",
+  "score": [
+   1,
+   0
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4901,
+   0.2811,
+   0.2288
+  ],
+  "over25": 0.4411,
+  "btts": 0.4874,
+  "xg": [
+   1.44,
+   0.98
+  ],
+  "odds": [
+   1.85,
+   3.43,
+   4.3
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.85,
+   "X": 3.43,
+   "2": 4.3,
+   "ust": 2.08,
+   "alt": 1.69
+  },
+  "low_data": false,
+  "espn_id": "401879197",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4901,
+   "odd": 1.68
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Sunderland düşme hattının 2 puan üstünde (16.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    6,
+    6
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "18:00",
+  "home": "Fulham",
+  "away": "Brighton",
+  "home_disp": "Fulham",
+  "away_disp": "Brighton",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2614,
+   0.2723,
+   0.4663
+  ],
+  "over25": 0.469,
+  "btts": 0.5158,
+  "xg": [
+   1.13,
+   1.39
+  ],
+  "odds": [
+   3.88,
+   3.62,
+   1.88
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 3.88,
+   "X": 3.62,
+   "2": 1.88,
+   "ust": 1.76,
+   "alt": 1.99
+  },
+  "low_data": false,
+  "espn_id": "401878734",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4663,
+   "odd": 1.71
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Fulham düşme hattının 1 puan üstünde (17.) · Brighton Avrupa kupaları sırasında (3.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    6
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "18:00",
+  "home": "Ipswich",
+  "away": "Brentford",
+  "home_disp": "Ipswich Town",
+  "away_disp": "Brentford",
+  "score": [
+   1,
+   2
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2417,
+   0.2423,
+   0.516
+  ],
+  "over25": 0.5891,
+  "btts": 0.6053,
+  "xg": [
+   1.32,
+   1.7
+  ],
+  "odds": [
+   4.47,
+   4.08,
+   1.68
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 4.47,
+   "X": 4.08,
+   "2": 1.68,
+   "ust": 1.58,
+   "alt": 2.27
+  },
+  "low_data": false,
+  "espn_id": "401879196",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.516,
+   "odd": 1.53
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "18:00",
+  "home": "Tottenham",
+  "away": "Bournemouth",
+  "home_disp": "Tottenham",
+  "away_disp": "Bournemouth",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4028,
+   0.2749,
+   0.3223
+  ],
+  "over25": 0.5007,
+  "btts": 0.551,
+  "xg": [
+   1.37,
+   1.29
+  ],
+  "odds": [
+   2.22,
+   3.5,
+   3.02
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 2.22,
+   "X": 3.5,
+   "2": 3.02,
+   "ust": 1.71,
+   "alt": 2.06
+  },
+  "low_data": false,
+  "espn_id": "401878731",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4028,
+   "odd": 2.03
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Tottenham orta sırada, baskısız (12.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "20:30",
+  "home": "Hull",
+  "away": "Liverpool",
+  "home_disp": "Hull City",
+  "away_disp": "Liverpool",
+  "score": [
+   1,
+   2
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2247,
+   0.2342,
+   0.5411
+  ],
+  "over25": 0.5725,
+  "btts": 0.5872,
+  "xg": [
+   1.32,
+   1.6
+  ],
+  "odds": [
+   5.44,
+   4.42,
+   1.52
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 5.44,
+   "X": 4.42,
+   "2": 1.52,
+   "ust": 1.55,
+   "alt": 2.36
+  },
+  "low_data": false,
+  "espn_id": "401878733",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.5411,
+   "odd": 1.39
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Liverpool Avrupa kupaları sırasında (4.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-26",
+  "date_tr": "2026-12-26",
+  "time_tr": "23:00",
+  "home": "Newcastle",
+  "away": "Man City",
+  "home_disp": "Newcastle",
+  "away_disp": "Manchester City",
+  "score": [
+   1,
+   2
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2716,
+   0.2492,
+   0.4791
+  ],
+  "over25": 0.571,
+  "btts": 0.5958,
+  "xg": [
+   1.32,
+   1.62
+  ],
+  "odds": [
+   3.72,
+   3.94,
+   1.84
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 3.72,
+   "X": 3.94,
+   "2": 1.84,
+   "ust": 1.51,
+   "alt": 2.48
+  },
+  "low_data": false,
+  "espn_id": "401878732",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4791,
+   "odd": 1.68
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Newcastle Avrupa sırasına 2 puan uzakta (8.) · Manchester City zirve yarışında (2., lidere 6 puan)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ }
+]

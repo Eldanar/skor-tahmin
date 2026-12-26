@@ -1178,5 +1178,164 @@
    "gercek_oran": 1.32,
    "raporlandi": true
   }
+ ],
+ "2026-12-26": [
+  {
+   "tur": "banko",
+   "oran": 1.45,
+   "p": 0.5891,
+   "legs": [
+    {
+     "id": "401879196",
+     "date_tr": "2026-12-26",
+     "time_tr": "18:00",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Brentford",
+     "sel": "ust",
+     "p": 0.5891,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 2.84,
+   "p": 0.1926,
+   "legs": [
+    {
+     "id": "401879196",
+     "date_tr": "2026-12-26",
+     "time_tr": "18:00",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Brentford",
+     "sel": "ust",
+     "p": 0.5891,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878733",
+     "date_tr": "2026-12-26",
+     "time_tr": "20:30",
+     "div": "E0",
+     "home": "Hull",
+     "away": "Liverpool",
+     "home_disp": "Hull City",
+     "away_disp": "Liverpool",
+     "sel": "ust",
+     "p": 0.5725,
+     "odd": 1.42,
+     "notlar": [
+      "📊 Liverpool Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878732",
+     "date_tr": "2026-12-26",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Newcastle",
+     "away": "Man City",
+     "home_disp": "Newcastle",
+     "away_disp": "Manchester City",
+     "sel": "ust",
+     "p": 0.571,
+     "odd": 1.38,
+     "notlar": [
+      "📊 Newcastle Avrupa sırasına 2 puan uzakta (8.) · Manchester City zirve yarışında (2., lidere 6 puan)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 4.4,
+   "p": 0.1076,
+   "legs": [
+    {
+     "id": "401879197",
+     "date_tr": "2026-12-26",
+     "time_tr": "18:00",
+     "div": "E0",
+     "home": "Everton",
+     "away": "Sunderland",
+     "home_disp": "Everton",
+     "away_disp": "Sunderland",
+     "sel": "alt",
+     "p": 0.5589,
+     "odd": 1.55,
+     "notlar": [
+      "📊 Sunderland düşme hattının 2 puan üstünde (16.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879196",
+     "date_tr": "2026-12-26",
+     "time_tr": "18:00",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Brentford",
+     "sel": "ust",
+     "p": 0.5891,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878733",
+     "date_tr": "2026-12-26",
+     "time_tr": "20:30",
+     "div": "E0",
+     "home": "Hull",
+     "away": "Liverpool",
+     "home_disp": "Hull City",
+     "away_disp": "Liverpool",
+     "sel": "ust",
+     "p": 0.5725,
+     "odd": 1.42,
+     "notlar": [
+      "📊 Liverpool Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878732",
+     "date_tr": "2026-12-26",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Newcastle",
+     "away": "Man City",
+     "home_disp": "Newcastle",
+     "away_disp": "Manchester City",
+     "sel": "ust",
+     "p": 0.571,
+     "odd": 1.38,
+     "notlar": [
+      "📊 Newcastle Avrupa sırasına 2 puan uzakta (8.) · Manchester City zirve yarışında (2., lidere 6 puan)"
+     ],
+     "tek": true
+    }
+   ]
+  }
  ]
 }
