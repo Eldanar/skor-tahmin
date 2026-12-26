@@ -756,7 +756,10 @@
   },
   "low_data": false,
   "espn_id": "401878733",
-  "result": null,
+  "result": [
+   1,
+   1
+  ],
   "tip": {
    "sel": "2",
    "p": 0.5411,
@@ -775,7 +778,78 @@
     7
    ]
   },
-  "kontrol": true
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     1
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 4,
+      "sot": 1,
+      "poss": 28.7,
+      "corners": 1
+     },
+     "away": {
+      "shots": 12,
+      "sot": 6,
+      "poss": 71.3,
+      "corners": 7
+     },
+     "goals": 1
+    },
+    "xg_live": [
+     1.13,
+     2.21
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     1
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 9,
+      "sot": 3,
+      "poss": 34.3,
+      "corners": 2
+     },
+     "away": {
+      "shots": 13,
+      "sot": 6,
+      "poss": 65.7,
+      "corners": 7
+     },
+     "goals": 2
+    },
+    "xg_live": [
+     1.29,
+     1.92
+    ],
+    "kind": [
+     "next",
+     "2",
+     1,
+     1
+    ],
+    "prob": 0.344,
+    "hit": false
+   }
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": true,
+  "bitti": true
  },
  {
   "div": "E0",
@@ -821,7 +895,10 @@
   },
   "low_data": false,
   "espn_id": "401878732",
-  "result": null,
+  "result": [
+   1,
+   2
+  ],
   "tip": {
    "sel": "2",
    "p": 0.4791,
@@ -839,6 +916,84 @@
     7,
     7
    ]
-  }
+  },
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     1,
+     2
+    ],
+    "market": "MS 2",
+    "stats": {
+     "home": {
+      "shots": 5,
+      "sot": 3,
+      "poss": 46.7,
+      "corners": 3
+     },
+     "away": {
+      "shots": 5,
+      "sot": 4,
+      "poss": 53.3,
+      "corners": 1
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     1.48,
+     1.88
+    ],
+    "kind": [
+     "ms",
+     "2"
+    ],
+    "prob": 0.719,
+    "hit": true
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     1,
+     2
+    ],
+    "market": "Sıradaki gol: deplasman",
+    "stats": {
+     "home": {
+      "shots": 10,
+      "sot": 4,
+      "poss": 50.7,
+      "corners": 5
+     },
+     "away": {
+      "shots": 8,
+      "sot": 5,
+      "poss": 49.3,
+      "corners": 2
+     },
+     "goals": 3
+    },
+    "xg_live": [
+     1.44,
+     1.78
+    ],
+    "kind": [
+     "next",
+     "2",
+     1,
+     2
+    ],
+    "prob": 0.319,
+    "hit": false
+   }
+  ],
+  "hit_1x2": true,
+  "hit_score": true,
+  "hit_ou": true,
+  "hit_btts": true,
+  "bitti": true
  }
 ]
