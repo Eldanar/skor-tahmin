@@ -476,7 +476,10 @@
   },
   "low_data": false,
   "espn_id": "401878735",
-  "result": null,
+  "result": [
+   1,
+   1
+  ],
   "tip": {
    "sel": "ust",
    "p": 0.5541,
@@ -495,6 +498,77 @@
     7
    ]
   },
-  "kontrol": true
+  "kontrol": true,
+  "canli": [
+   {
+    "cp": "İY",
+    "minute": 45,
+    "score": [
+     0,
+     0
+    ],
+    "market": null,
+    "stats": {
+     "home": {
+      "shots": 3,
+      "sot": 0,
+      "poss": 31.2,
+      "corners": 0
+     },
+     "away": {
+      "shots": 5,
+      "sot": 4,
+      "poss": 68.8,
+      "corners": 4
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     0.71,
+     2.06
+    ]
+   },
+   {
+    "cp": "70'",
+    "minute": 70,
+    "score": [
+     0,
+     0
+    ],
+    "market": "Gol olmaz",
+    "stats": {
+     "home": {
+      "shots": 5,
+      "sot": 0,
+      "poss": 33.2,
+      "corners": 1
+     },
+     "away": {
+      "shots": 5,
+      "sot": 4,
+      "poss": 66.8,
+      "corners": 4
+     },
+     "goals": 0
+    },
+    "xg_live": [
+     0.61,
+     1.79
+    ],
+    "kind": [
+     "next",
+     "0",
+     0,
+     0
+    ],
+    "prob": 0.527,
+    "hit": false
+   }
+  ],
+  "hit_1x2": false,
+  "hit_score": false,
+  "hit_ou": false,
+  "hit_btts": true,
+  "bitti": true
  }
 ]
