@@ -1,0 +1,256 @@
+[
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-27",
+  "date_tr": "2026-12-27",
+  "time_tr": "17:00",
+  "home": "Coventry",
+  "away": "Chelsea",
+  "home_disp": "Coventry City",
+  "away_disp": "Chelsea",
+  "score": [
+   1,
+   2
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2347,
+   0.2288,
+   0.5366
+  ],
+  "over25": 0.6571,
+  "btts": 0.6562,
+  "xg": [
+   1.44,
+   1.91
+  ],
+  "odds": [
+   4.62,
+   4.27,
+   1.63
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 4.62,
+   "X": 4.27,
+   "2": 1.63,
+   "ust": 1.5,
+   "alt": 2.48
+  },
+  "low_data": false,
+  "espn_id": "401878736",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.5366,
+   "odd": 1.48
+  },
+  "analiz": {
+   "notlar": [],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    8,
+    6
+   ]
+  }
+ },
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-27",
+  "date_tr": "2026-12-27",
+  "time_tr": "18:30",
+  "home": "Santa Clara",
+  "away": "Estrela",
+  "home_disp": "Santa Clara",
+  "away_disp": "Estrela",
+  "score": [
+   1,
+   0
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4789,
+   0.2693,
+   0.2518
+  ],
+  "over25": 0.4054,
+  "btts": 0.4481,
+  "xg": [
+   1.41,
+   0.91
+  ],
+  "odds": [
+   1.97,
+   3.37,
+   3.65
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.97,
+   "X": 3.37,
+   "2": 3.65,
+   "ust": 1.98,
+   "alt": 1.75
+  },
+  "low_data": false,
+  "espn_id": "401885351",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4789,
+   "odd": 1.82
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-27",
+  "date_tr": "2026-12-27",
+  "time_tr": "19:30",
+  "home": "Man United",
+  "away": "Nott'm Forest",
+  "home_disp": "Manchester United",
+  "away_disp": "Nottingham Forest",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4638,
+   0.2566,
+   0.2796
+  ],
+  "over25": 0.5815,
+  "btts": 0.6078,
+  "xg": [
+   1.71,
+   1.31
+  ],
+  "odds": [
+   2.0,
+   3.68,
+   3.38
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 2.0,
+   "X": 3.68,
+   "2": 3.38,
+   "ust": 1.61,
+   "alt": 2.23
+  },
+  "low_data": false,
+  "espn_id": "401879195",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4638,
+   "odd": 1.82
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Manchester United düşme hattında (20.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-27",
+  "date_tr": "2026-12-27",
+  "time_tr": "22:00",
+  "home": "Crystal Palace",
+  "away": "Arsenal",
+  "home_disp": "Crystal Palace",
+  "away_disp": "Arsenal",
+  "score": [
+   0,
+   2
+  ],
+  "pick": "2",
+  "tier": "orta",
+  "p": [
+   0.1564,
+   0.216,
+   0.6276
+  ],
+  "over25": 0.5541,
+  "btts": 0.5276,
+  "xg": [
+   0.97,
+   1.87
+  ],
+  "odds": [
+   6.69,
+   4.76,
+   1.41
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 6.69,
+   "X": 4.76,
+   "2": 1.41,
+   "ust": 1.55,
+   "alt": 2.34
+  },
+  "low_data": false,
+  "espn_id": "401878735",
+  "result": null,
+  "tip": {
+   "sel": "ust",
+   "p": 0.5541,
+   "odd": 1.42
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Crystal Palace düşme hattında (19.) · Arsenal lider"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    7,
+    7
+   ]
+  }
+ }
+]

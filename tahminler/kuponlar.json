@@ -1200,9 +1200,17 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 1.45,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -1224,7 +1232,12 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401878733",
@@ -1241,7 +1254,12 @@
      "notlar": [
       "📊 Liverpool Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401878732",
@@ -1258,9 +1276,17 @@
      "notlar": [
       "📊 Newcastle Avrupa sırasına 2 puan uzakta (8.) · Manchester City zirve yarışında (2., lidere 6 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.84,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -1282,7 +1308,12 @@
      "notlar": [
       "📊 Sunderland düşme hattının 2 puan üstünde (16.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      0,
+      2
+     ]
     },
     {
      "id": "401879196",
@@ -1299,7 +1330,12 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (19.) · Brentford Avrupa sırasına 2 puan uzakta (6.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401878733",
@@ -1316,7 +1352,12 @@
      "notlar": [
       "📊 Liverpool Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
     },
     {
      "id": "401878732",
@@ -1332,6 +1373,167 @@
      "odd": 1.38,
      "notlar": [
       "📊 Newcastle Avrupa sırasına 2 puan uzakta (8.) · Manchester City zirve yarışında (2., lidere 6 puan)"
+     ],
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 4.4,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-27": [
+  {
+   "tur": "banko",
+   "oran": 1.37,
+   "p": 0.6571,
+   "legs": [
+    {
+     "id": "401878736",
+     "date_tr": "2026-12-27",
+     "time_tr": "17:00",
+     "div": "E0",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "home_disp": "Coventry City",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6571,
+     "odd": 1.37,
+     "notlar": [],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 3.24,
+   "p": 0.2272,
+   "legs": [
+    {
+     "id": "401878736",
+     "date_tr": "2026-12-27",
+     "time_tr": "17:00",
+     "div": "E0",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "home_disp": "Coventry City",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6571,
+     "odd": 1.37,
+     "notlar": [],
+     "tek": true
+    },
+    {
+     "id": "401885351",
+     "date_tr": "2026-12-27",
+     "time_tr": "18:30",
+     "div": "P1",
+     "home": "Santa Clara",
+     "away": "Estrela",
+     "home_disp": "Santa Clara",
+     "away_disp": "Estrela",
+     "sel": "alt",
+     "p": 0.5946,
+     "odd": 1.61,
+     "notlar": [
+      "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879195",
+     "date_tr": "2026-12-27",
+     "time_tr": "19:30",
+     "div": "E0",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "home_disp": "Manchester United",
+     "away_disp": "Nottingham Forest",
+     "sel": "ust",
+     "p": 0.5815,
+     "odd": 1.47,
+     "notlar": [
+      "📊 Manchester United düşme hattında (20.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 4.6,
+   "p": 0.1259,
+   "legs": [
+    {
+     "id": "401878736",
+     "date_tr": "2026-12-27",
+     "time_tr": "17:00",
+     "div": "E0",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "home_disp": "Coventry City",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6571,
+     "odd": 1.37,
+     "notlar": [],
+     "tek": true
+    },
+    {
+     "id": "401885351",
+     "date_tr": "2026-12-27",
+     "time_tr": "18:30",
+     "div": "P1",
+     "home": "Santa Clara",
+     "away": "Estrela",
+     "home_disp": "Santa Clara",
+     "away_disp": "Estrela",
+     "sel": "alt",
+     "p": 0.5946,
+     "odd": 1.61,
+     "notlar": [
+      "📊 Santa Clara Avrupa kupaları sırasında (4.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879195",
+     "date_tr": "2026-12-27",
+     "time_tr": "19:30",
+     "div": "E0",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "home_disp": "Manchester United",
+     "away_disp": "Nottingham Forest",
+     "sel": "ust",
+     "p": 0.5815,
+     "odd": 1.47,
+     "notlar": [
+      "📊 Manchester United düşme hattında (20.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401878735",
+     "date_tr": "2026-12-27",
+     "time_tr": "22:00",
+     "div": "E0",
+     "home": "Crystal Palace",
+     "away": "Arsenal",
+     "home_disp": "Crystal Palace",
+     "away_disp": "Arsenal",
+     "sel": "ust",
+     "p": 0.5541,
+     "odd": 1.42,
+     "notlar": [
+      "📊 Crystal Palace düşme hattında (19.) · Arsenal lider"
      ],
      "tek": true
     }
