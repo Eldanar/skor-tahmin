@@ -1406,9 +1406,17 @@
      "p": 0.6571,
      "odd": 1.37,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      3
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.37,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -1428,7 +1436,12 @@
      "p": 0.6571,
      "odd": 1.37,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      3
+     ]
     },
     {
      "id": "401885351",
@@ -1445,7 +1458,12 @@
      "notlar": [
       "📊 Santa Clara Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      4,
+      0
+     ]
     },
     {
      "id": "401879195",
@@ -1462,9 +1480,17 @@
      "notlar": [
       "📊 Manchester United düşme hattında (20.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      2,
+      0
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 3.24,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -1484,7 +1510,12 @@
      "p": 0.6571,
      "odd": 1.37,
      "notlar": [],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      3
+     ]
     },
     {
      "id": "401885351",
@@ -1501,7 +1532,12 @@
      "notlar": [
       "📊 Santa Clara Avrupa kupaları sırasında (4.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      4,
+      0
+     ]
     },
     {
      "id": "401879195",
@@ -1518,7 +1554,12 @@
      "notlar": [
       "📊 Manchester United düşme hattında (20.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      2,
+      0
+     ]
     },
     {
      "id": "401878735",
@@ -1535,6 +1576,38 @@
      "notlar": [
       "📊 Crystal Palace düşme hattında (19.) · Arsenal lider"
      ],
+     "tek": true,
+     "hit": false,
+     "result": [
+      1,
+      1
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 4.6,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-28": [
+  {
+   "tur": "banko",
+   "oran": 1.57,
+   "p": 0.601,
+   "legs": [
+    {
+     "id": "401885355",
+     "date_tr": "2026-12-28",
+     "time_tr": "21:45",
+     "div": "P1",
+     "home": "Gil Vicente",
+     "away": "Arouca",
+     "home_disp": "Gil Vicente",
+     "away_disp": "Arouca",
+     "sel": "alt",
+     "p": 0.601,
+     "odd": 1.57,
+     "notlar": [],
      "tek": true
     }
    ]
