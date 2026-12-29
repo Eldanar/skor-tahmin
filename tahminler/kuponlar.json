@@ -1624,8 +1624,8 @@
  "2026-12-29": [
   {
    "tur": "banko",
-   "oran": 1.35,
-   "p": 0.6397,
+   "oran": 1.43,
+   "p": 0.6365,
    "legs": [
     {
      "id": "401885350",
@@ -1637,8 +1637,8 @@
      "home_disp": "Benfica",
      "away_disp": "Sporting CP",
      "sel": "ust",
-     "p": 0.6397,
-     "odd": 1.35,
+     "p": 0.6365,
+     "odd": 1.43,
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
      ],
@@ -1648,8 +1648,8 @@
   },
   {
    "tur": "standart",
-   "oran": 3.03,
-   "p": 0.2025,
+   "oran": 3.15,
+   "p": 0.2015,
    "legs": [
     {
      "id": "401885357",
@@ -1661,8 +1661,8 @@
      "home_disp": "Casa Pia",
      "away_disp": "FC Famalicao",
      "sel": "alt",
-     "p": 0.5771,
-     "odd": 1.57,
+     "p": 0.5772,
+     "odd": 1.55,
      "notlar": [
       "📊 Casa Pia düşme hattında (16.)"
      ],
@@ -1678,8 +1678,8 @@
      "home_disp": "Everton",
      "away_disp": "Manchester City",
      "sel": "ust",
-     "p": 0.5484,
-     "odd": 1.43,
+     "p": 0.5485,
+     "odd": 1.42,
      "notlar": [
       "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
      ],
@@ -1695,8 +1695,8 @@
      "home_disp": "Benfica",
      "away_disp": "Sporting CP",
      "sel": "ust",
-     "p": 0.6397,
-     "odd": 1.35,
+     "p": 0.6365,
+     "odd": 1.43,
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
      ],
@@ -1706,8 +1706,8 @@
   },
   {
    "tur": "yuksek",
-   "oran": 4.79,
-   "p": 0.1061,
+   "oran": 5.04,
+   "p": 0.1055,
    "legs": [
     {
      "id": "401885357",
@@ -1719,8 +1719,8 @@
      "home_disp": "Casa Pia",
      "away_disp": "FC Famalicao",
      "sel": "alt",
-     "p": 0.5771,
-     "odd": 1.57,
+     "p": 0.5772,
+     "odd": 1.55,
      "notlar": [
       "📊 Casa Pia düşme hattında (16.)"
      ],
@@ -1736,8 +1736,8 @@
      "home_disp": "Hull City",
      "away_disp": "Leeds",
      "sel": "alt",
-     "p": 0.524,
-     "odd": 1.58,
+     "p": 0.5235,
+     "odd": 1.6,
      "notlar": [
       "📊 Leeds Avrupa sırasına 1 puan uzakta (6.)"
      ],
@@ -1753,8 +1753,8 @@
      "home_disp": "Everton",
      "away_disp": "Manchester City",
      "sel": "ust",
-     "p": 0.5484,
-     "odd": 1.43,
+     "p": 0.5485,
+     "odd": 1.42,
      "notlar": [
       "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
      ],
@@ -1770,8 +1770,8 @@
      "home_disp": "Benfica",
      "away_disp": "Sporting CP",
      "sel": "ust",
-     "p": 0.6397,
-     "odd": 1.35,
+     "p": 0.6365,
+     "odd": 1.43,
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
      ],
