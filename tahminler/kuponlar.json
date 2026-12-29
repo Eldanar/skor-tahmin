@@ -1608,6 +1608,173 @@
      "p": 0.601,
      "odd": 1.57,
      "notlar": [],
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      1
+     ]
+    }
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.57,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-29": [
+  {
+   "tur": "banko",
+   "oran": 1.35,
+   "p": 0.6397,
+   "legs": [
+    {
+     "id": "401885350",
+     "date_tr": "2026-12-29",
+     "time_tr": "23:45",
+     "div": "P1",
+     "home": "Benfica",
+     "away": "Sp Lisbon",
+     "home_disp": "Benfica",
+     "away_disp": "Sporting CP",
+     "sel": "ust",
+     "p": 0.6397,
+     "odd": 1.35,
+     "notlar": [
+      "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 3.03,
+   "p": 0.2025,
+   "legs": [
+    {
+     "id": "401885357",
+     "date_tr": "2026-12-29",
+     "time_tr": "21:45",
+     "div": "P1",
+     "home": "Casa Pia",
+     "away": "Famalicao",
+     "home_disp": "Casa Pia",
+     "away_disp": "FC Famalicao",
+     "sel": "alt",
+     "p": 0.5771,
+     "odd": 1.57,
+     "notlar": [
+      "📊 Casa Pia düşme hattında (16.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879192",
+     "date_tr": "2026-12-29",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Everton",
+     "away": "Man City",
+     "home_disp": "Everton",
+     "away_disp": "Manchester City",
+     "sel": "ust",
+     "p": 0.5484,
+     "odd": 1.43,
+     "notlar": [
+      "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401885350",
+     "date_tr": "2026-12-29",
+     "time_tr": "23:45",
+     "div": "P1",
+     "home": "Benfica",
+     "away": "Sp Lisbon",
+     "home_disp": "Benfica",
+     "away_disp": "Sporting CP",
+     "sel": "ust",
+     "p": 0.6397,
+     "odd": 1.35,
+     "notlar": [
+      "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 4.79,
+   "p": 0.1061,
+   "legs": [
+    {
+     "id": "401885357",
+     "date_tr": "2026-12-29",
+     "time_tr": "21:45",
+     "div": "P1",
+     "home": "Casa Pia",
+     "away": "Famalicao",
+     "home_disp": "Casa Pia",
+     "away_disp": "FC Famalicao",
+     "sel": "alt",
+     "p": 0.5771,
+     "odd": 1.57,
+     "notlar": [
+      "📊 Casa Pia düşme hattında (16.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879190",
+     "date_tr": "2026-12-29",
+     "time_tr": "22:30",
+     "div": "E0",
+     "home": "Hull",
+     "away": "Leeds",
+     "home_disp": "Hull City",
+     "away_disp": "Leeds",
+     "sel": "alt",
+     "p": 0.524,
+     "odd": 1.58,
+     "notlar": [
+      "📊 Leeds Avrupa sırasına 1 puan uzakta (6.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879192",
+     "date_tr": "2026-12-29",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Everton",
+     "away": "Man City",
+     "home_disp": "Everton",
+     "away_disp": "Manchester City",
+     "sel": "ust",
+     "p": 0.5484,
+     "odd": 1.43,
+     "notlar": [
+      "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401885350",
+     "date_tr": "2026-12-29",
+     "time_tr": "23:45",
+     "div": "P1",
+     "home": "Benfica",
+     "away": "Sp Lisbon",
+     "home_disp": "Benfica",
+     "away_disp": "Sporting CP",
+     "sel": "ust",
+     "p": 0.6397,
+     "odd": 1.35,
+     "notlar": [
+      "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
+     ],
      "tek": true
     }
    ]

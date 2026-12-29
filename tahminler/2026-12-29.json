@@ -1,0 +1,322 @@
+[
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-29",
+  "date_tr": "2026-12-29",
+  "time_tr": "21:45",
+  "home": "Casa Pia",
+  "away": "Famalicao",
+  "home_disp": "Casa Pia",
+  "away_disp": "FC Famalicao",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.3099,
+   0.2798,
+   0.4104
+  ],
+  "over25": 0.4229,
+  "btts": 0.4784,
+  "xg": [
+   1.01,
+   1.39
+  ],
+  "odds": [
+   3.02,
+   3.44,
+   2.65
+  ],
+  "odds_src": "oddsapi:20",
+  "bahis": {
+   "1": 2.8,
+   "X": 3.19,
+   "2": 2.46,
+   "ust": 2.05,
+   "alt": 1.71
+  },
+  "low_data": false,
+  "espn_id": "401885357",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4104,
+   "odd": 2.26
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Casa Pia düşme hattında (16.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    null,
+    8
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-29",
+  "date_tr": "2026-12-29",
+  "time_tr": "22:30",
+  "home": "Hull",
+  "away": "Leeds",
+  "home_disp": "Hull City",
+  "away_disp": "Leeds",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2662,
+   0.2795,
+   0.4542
+  ],
+  "over25": 0.476,
+  "btts": 0.5305,
+  "xg": [
+   1.26,
+   1.3
+  ],
+  "odds": [
+   4.64,
+   3.72,
+   1.94
+  ],
+  "odds_src": "oddsapi:25",
+  "bahis": {
+   "1": 4.42,
+   "X": 3.54,
+   "2": 1.84,
+   "ust": 2.06,
+   "alt": 1.74
+  },
+  "low_data": false,
+  "espn_id": "401879190",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4542,
+   "odd": 1.65
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Leeds Avrupa sırasına 1 puan uzakta (6.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    3,
+    3
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-29",
+  "date_tr": "2026-12-29",
+  "time_tr": "22:30",
+  "home": "Tottenham",
+  "away": "Brighton",
+  "home_disp": "Tottenham",
+  "away_disp": "Brighton",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.3041,
+   0.2858,
+   0.4101
+  ],
+  "over25": 0.4802,
+  "btts": 0.5366,
+  "xg": [
+   1.2,
+   1.39
+  ],
+  "odds": [
+   3.33,
+   3.55,
+   2.39
+  ],
+  "odds_src": "oddsapi:25",
+  "bahis": {
+   "1": 3.16,
+   "X": 3.38,
+   "2": 2.27,
+   "ust": 1.81,
+   "alt": 2.01
+  },
+  "low_data": false,
+  "espn_id": "401879186",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4101,
+   "odd": 2.04
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Brighton zirve yarışında (3., lidere 5 puan)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    3,
+    3
+   ]
+  }
+ },
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-29",
+  "date_tr": "2026-12-29",
+  "time_tr": "23:15",
+  "home": "Everton",
+  "away": "Man City",
+  "home_disp": "Everton",
+  "away_disp": "Manchester City",
+  "score": [
+   1,
+   2
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.2158,
+   0.2419,
+   0.5423
+  ],
+  "over25": 0.5484,
+  "btts": 0.5637,
+  "xg": [
+   1.18,
+   1.64
+  ],
+  "odds": [
+   5.4,
+   4.5,
+   1.69
+  ],
+  "odds_src": "oddsapi:25",
+  "bahis": {
+   "1": 5.15,
+   "X": 4.28,
+   "2": 1.61,
+   "ust": 1.58,
+   "alt": 2.36
+  },
+  "low_data": false,
+  "espn_id": "401879192",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.5423,
+   "odd": 1.44
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    3,
+    3
+   ]
+  }
+ },
+ {
+  "div": "P1",
+  "slug": "por.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2026-12-29",
+  "date_tr": "2026-12-29",
+  "time_tr": "23:45",
+  "home": "Benfica",
+  "away": "Sp Lisbon",
+  "home_disp": "Benfica",
+  "away_disp": "Sporting CP",
+  "score": [
+   2,
+   1
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.5352,
+   0.2223,
+   0.2424
+  ],
+  "over25": 0.6397,
+  "btts": 0.642,
+  "xg": [
+   1.8,
+   1.49
+  ],
+  "odds": [
+   1.7,
+   4.49,
+   5.32
+  ],
+  "odds_src": "oddsapi:19",
+  "bahis": {
+   "1": 1.57,
+   "X": 4.16,
+   "2": 4.94,
+   "ust": 1.45,
+   "alt": 2.5
+  },
+  "low_data": false,
+  "espn_id": "401885350",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.5352,
+   "odd": 1.45
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    8,
+    7
+   ]
+  }
+ }
+]
