@@ -1642,9 +1642,17 @@
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      1
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.43,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -1666,7 +1674,12 @@
      "notlar": [
       "📊 Casa Pia düşme hattında (16.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      2,
+      2
+     ]
     },
     {
      "id": "401879192",
@@ -1683,7 +1696,12 @@
      "notlar": [
       "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401885350",
@@ -1700,9 +1718,17 @@
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      1
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 3.15,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -1724,7 +1750,12 @@
      "notlar": [
       "📊 Casa Pia düşme hattında (16.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      2,
+      2
+     ]
     },
     {
      "id": "401879190",
@@ -1741,7 +1772,12 @@
      "notlar": [
       "📊 Leeds Avrupa sırasına 1 puan uzakta (6.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      5
+     ]
     },
     {
      "id": "401879192",
@@ -1758,7 +1794,12 @@
      "notlar": [
       "📊 Manchester City zirve yarışında (2., lidere 4 puan)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      0
+     ]
     },
     {
      "id": "401885350",
@@ -1774,6 +1815,173 @@
      "odd": 1.43,
      "notlar": [
       "📊 Benfica zirve yarışında (2., lidere 6 puan) · Sporting CP Avrupa kupaları sırasında (3.)"
+     ],
+     "tek": true,
+     "hit": true,
+     "result": [
+      3,
+      1
+     ]
+    }
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 5.04,
+   "raporlandi": true
+  }
+ ],
+ "2026-12-30": [
+  {
+   "tur": "banko",
+   "oran": 1.45,
+   "p": 0.6195,
+   "legs": [
+    {
+     "id": "401879189",
+     "date_tr": "2026-12-30",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Chelsea",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6195,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (20.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "standart",
+   "oran": 2.81,
+   "p": 0.2139,
+   "legs": [
+    {
+     "id": "401879193",
+     "date_tr": "2026-12-30",
+     "time_tr": "22:30",
+     "div": "E0",
+     "home": "Crystal Palace",
+     "away": "Bournemouth",
+     "home_disp": "Crystal Palace",
+     "away_disp": "Bournemouth",
+     "sel": "ust",
+     "p": 0.5805,
+     "odd": 1.49,
+     "notlar": [
+      "📊 Crystal Palace düşme hattında (19.) · Bournemouth orta sırada, baskısız (12.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879194",
+     "date_tr": "2026-12-30",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Aston Villa",
+     "away": "Liverpool",
+     "home_disp": "Aston Villa",
+     "away_disp": "Liverpool",
+     "sel": "ust",
+     "p": 0.5949,
+     "odd": 1.3,
+     "notlar": [
+      "📊 Aston Villa Avrupa sırasına 2 puan uzakta (6.) · Liverpool Avrupa kupaları sırasında (5.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879189",
+     "date_tr": "2026-12-30",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Chelsea",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6195,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (20.)"
+     ],
+     "tek": true
+    }
+   ]
+  },
+  {
+   "tur": "yuksek",
+   "oran": 3.76,
+   "p": 0.1238,
+   "legs": [
+    {
+     "id": "401879193",
+     "date_tr": "2026-12-30",
+     "time_tr": "22:30",
+     "div": "E0",
+     "home": "Crystal Palace",
+     "away": "Bournemouth",
+     "home_disp": "Crystal Palace",
+     "away_disp": "Bournemouth",
+     "sel": "ust",
+     "p": 0.5805,
+     "odd": 1.49,
+     "notlar": [
+      "📊 Crystal Palace düşme hattında (19.) · Bournemouth orta sırada, baskısız (12.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879191",
+     "date_tr": "2026-12-30",
+     "time_tr": "22:30",
+     "div": "E0",
+     "home": "Fulham",
+     "away": "Arsenal",
+     "home_disp": "Fulham",
+     "away_disp": "Arsenal",
+     "sel": "2",
+     "p": 0.5789,
+     "odd": 1.34,
+     "notlar": [
+      "📊 Fulham düşme hattında (18.) · Arsenal lider"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879194",
+     "date_tr": "2026-12-30",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Aston Villa",
+     "away": "Liverpool",
+     "home_disp": "Aston Villa",
+     "away_disp": "Liverpool",
+     "sel": "ust",
+     "p": 0.5949,
+     "odd": 1.3,
+     "notlar": [
+      "📊 Aston Villa Avrupa sırasına 2 puan uzakta (6.) · Liverpool Avrupa kupaları sırasında (5.)"
+     ],
+     "tek": true
+    },
+    {
+     "id": "401879189",
+     "date_tr": "2026-12-30",
+     "time_tr": "23:15",
+     "div": "E0",
+     "home": "Ipswich",
+     "away": "Chelsea",
+     "home_disp": "Ipswich Town",
+     "away_disp": "Chelsea",
+     "sel": "ust",
+     "p": 0.6195,
+     "odd": 1.45,
+     "notlar": [
+      "📊 Ipswich Town düşme hattında (20.)"
      ],
      "tek": true
     }
