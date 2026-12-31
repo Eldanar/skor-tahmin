@@ -1850,9 +1850,17 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (20.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      0,
+      4
+     ]
     }
-   ]
+   ],
+   "sonuc": "tuttu",
+   "gercek_oran": 1.45,
+   "raporlandi": true
   },
   {
    "tur": "standart",
@@ -1874,7 +1882,12 @@
      "notlar": [
       "📊 Crystal Palace düşme hattında (19.) · Bournemouth orta sırada, baskısız (12.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      2
+     ]
     },
     {
      "id": "401879194",
@@ -1891,7 +1904,12 @@
      "notlar": [
       "📊 Aston Villa Avrupa sırasına 2 puan uzakta (6.) · Liverpool Avrupa kupaları sırasında (5.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      5
+     ]
     },
     {
      "id": "401879189",
@@ -1908,9 +1926,17 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (20.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      0,
+      4
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 2.81,
+   "raporlandi": true
   },
   {
    "tur": "yuksek",
@@ -1932,7 +1958,12 @@
      "notlar": [
       "📊 Crystal Palace düşme hattında (19.) · Bournemouth orta sırada, baskısız (12.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": false,
+     "result": [
+      0,
+      2
+     ]
     },
     {
      "id": "401879191",
@@ -1949,7 +1980,12 @@
      "notlar": [
       "📊 Fulham düşme hattında (18.) · Arsenal lider"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      1,
+      2
+     ]
     },
     {
      "id": "401879194",
@@ -1966,7 +2002,12 @@
      "notlar": [
       "📊 Aston Villa Avrupa sırasına 2 puan uzakta (6.) · Liverpool Avrupa kupaları sırasında (5.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      2,
+      5
+     ]
     },
     {
      "id": "401879189",
@@ -1983,9 +2024,17 @@
      "notlar": [
       "📊 Ipswich Town düşme hattında (20.)"
      ],
-     "tek": true
+     "tek": true,
+     "hit": true,
+     "result": [
+      0,
+      4
+     ]
     }
-   ]
+   ],
+   "sonuc": "yattı",
+   "gercek_oran": 3.76,
+   "raporlandi": true
   }
  ]
 }

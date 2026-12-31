@@ -1,0 +1,64 @@
+[
+ {
+  "div": "por.taca.portugal",
+  "slug": "por.taca.portugal",
+  "cup": true,
+  "source": "oran",
+  "date": "2026-12-31",
+  "date_tr": "2026-12-31",
+  "time_tr": "14:00",
+  "home": "Felgueiras 1932",
+  "away": "Estrela",
+  "home_disp": "Felgueiras 1932",
+  "away_disp": "Estrela",
+  "score": [
+   0,
+   1
+  ],
+  "pick": "2",
+  "tier": "düşük",
+  "p": [
+   0.282,
+   0.3107,
+   0.4073
+  ],
+  "over25": 0.4066,
+  "btts": 0.4808,
+  "xg": [
+   1.05,
+   1.29
+  ],
+  "odds": [
+   3.25,
+   2.95,
+   2.25
+  ],
+  "odds_src": "espn",
+  "bahis": {
+   "1": 3.25,
+   "X": 2.95,
+   "2": 2.25,
+   "ust": 2.15,
+   "alt": 1.59
+  },
+  "low_data": false,
+  "espn_id": "401931826",
+  "result": null,
+  "tip": {
+   "sel": "2",
+   "p": 0.4073,
+   "odd": 2.02
+  },
+  "analiz": {
+   "notlar": [],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    null,
+    4
+   ]
+  }
+ }
+]
