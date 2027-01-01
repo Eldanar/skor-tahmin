@@ -2036,5 +2036,31 @@
    "gercek_oran": 3.76,
    "raporlandi": true
   }
+ ],
+ "2027-01-01": [
+  {
+   "tur": "banko",
+   "oran": 1.6,
+   "p": 0.5486,
+   "legs": [
+    {
+     "id": "401879182",
+     "date_tr": "2027-01-01",
+     "time_tr": "23:00",
+     "div": "E0",
+     "home": "Leeds",
+     "away": "Everton",
+     "home_disp": "Leeds",
+     "away_disp": "Everton",
+     "sel": "alt",
+     "p": 0.5486,
+     "odd": 1.6,
+     "notlar": [
+      "📊 Leeds Avrupa kupaları sırasında (5.)"
+     ],
+     "tek": true
+    }
+   ]
+  }
  ]
 }

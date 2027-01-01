@@ -1,0 +1,66 @@
+[
+ {
+  "div": "E0",
+  "slug": "eng.1",
+  "cup": false,
+  "source": "model+oran",
+  "date": "2027-01-01",
+  "date_tr": "2027-01-01",
+  "time_tr": "23:00",
+  "home": "Leeds",
+  "away": "Everton",
+  "home_disp": "Leeds",
+  "away_disp": "Everton",
+  "score": [
+   1,
+   0
+  ],
+  "pick": "1",
+  "tier": "düşük",
+  "p": [
+   0.4948,
+   0.2803,
+   0.2249
+  ],
+  "over25": 0.4514,
+  "btts": 0.4973,
+  "xg": [
+   1.44,
+   1.01
+  ],
+  "odds": [
+   1.79,
+   3.5,
+   4.5
+  ],
+  "odds_src": "football-data",
+  "bahis": {
+   "1": 1.79,
+   "X": 3.5,
+   "2": 4.5,
+   "ust": 2.01,
+   "alt": 1.75
+  },
+  "low_data": false,
+  "espn_id": "401879182",
+  "result": null,
+  "tip": {
+   "sel": "1",
+   "p": 0.4948,
+   "odd": 1.63
+  },
+  "analiz": {
+   "notlar": [
+    "📊 Leeds Avrupa kupaları sırasında (5.)"
+   ],
+   "dez": {
+    "1": [],
+    "2": []
+   },
+   "dinlenme": [
+    3,
+    3
+   ]
+  }
+ }
+]
